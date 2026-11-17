@@ -1,0 +1,39 @@
+{{- /*
+  Rewrite Obsidian wiki image embeds into HTML.
+
+  The vault writes screenshots as `![[Pasted image 2026….png]]`. That is not
+  Markdown, so Hugo would render the literal text and the image would never
+  appear. This partial substitutes them before the content is rendered:
+
+    * names that exist (scripts/New-WikiMap.ps1 → data/wikimap.json) become a
+      real <img> served from the mounted image folder
+    * names whose file was never copied into the vault (data/wikimap-missing.json)
+      become the same "missing image" placeholder the render hook uses, so no raw
+      `![[…]]` syntax survives into the page
+
+  Returning the whole string from a partial keeps the substitution correct: an
+  in-place reassignment inside a nested `with`/`range` in the calling template
+  does not reliably propagate back out.
+
+  Call with: {{ partial "wiki-embeds.html" (dict "body" .Content) }}
+*/ -}}
+{{- $body := .body -}}
+{{- if strings.Contains $body "![[" -}}
+  {{- range $name, $url := hugo.Data.wikimap -}}
+    {{- $needle := printf "![[%s]]" $name -}}
+    {{- if strings.Contains $body $needle -}}
+      {{- $img := printf "<img src=\"%s\" alt=\"%s\" loading=\"lazy\">" $url $name -}}
+      {{- $body = replace $body $needle $img -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with index hugo.Data "wikimap-missing" -}}
+    {{- range $name := . -}}
+      {{- $needle := printf "![[%s]]" $name -}}
+      {{- if strings.Contains $body $needle -}}
+        {{- $ph := printf "<span class=\"md-img-missing\" title=\"%s\">图片缺失：%s</span>" $name $name -}}
+        {{- $body = replace $body $needle $ph -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $body -}}

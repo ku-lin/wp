@@ -1,8 +1,3 @@
-﻿---
-title: "C-反编译对应"
-lastmod: 2026-03-26T18:13:35+08:00
-draft: false
----
 # C-反编译对应
 
 | **类别** | **IDA 反编译代码（伪代码）** | **对应的 C 语言代码** | **说明与备注** |
@@ -44,4 +39,3 @@ draft: false
 | 结构体指针 | </code>struct\_402000 \*v5`|`struct MyStruct \*ptr<code> | 默认以 “struct_地址” 命名，导入结构体定义后可显示成员名（如</code>ptr->id<code><br/>） |
 | 结构体成员 | </code>v5->field\_0<code><br/> / </code>v5->field\_4`|`ptr->id<code><br/> / </code>ptr->length` | 未导入结构体时显示偏移（`field\_0<code><br/>即偏移 0 处），导入后替换为成员名 |
 | 枚举类型 | </code>v6 = 1<code><br/> / </code>if (v6 == 2)`|`enum Status status = SUCCESS;<code><br/> / </code>if (status == FAIL)` | 反编译不直接显示枚举名，需根据值的含义手动标注（如`// 1=成功，2=失败\`<br/>） |
-

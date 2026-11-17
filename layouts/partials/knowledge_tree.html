@@ -7,7 +7,7 @@
 
 <details class="knowledge-tree-group" {{ if $shouldOpen }}open{{ end }}>
   <summary class="knowledge-tree-summary">
-    <a class="knowledge-nav-node {{ if $isCurrentSection }}is-active{{ end }}" href="{{ $node.RelPermalink }}">{{ $node.Title }}</a>
+    <a class="knowledge-nav-node {{ if $isCurrentSection }}is-active{{ end }}" href="{{ $node.RelPermalink }}">{{ partial "page-title.html" $node }}</a>
   </summary>
 
   <div class="knowledge-nav-children">
@@ -16,7 +16,7 @@
     {{- end }}
 
     {{- range $node.RegularPages.ByTitle }}
-    <a class="knowledge-nav-node knowledge-nav-file {{ if eq $page.RelPermalink .RelPermalink }}is-current{{ end }}" href="{{ .RelPermalink }}">{{ .Title }}</a>
+    <a class="knowledge-nav-node knowledge-nav-file {{ if eq $page.RelPermalink .RelPermalink }}is-current{{ end }}" href="{{ .RelPermalink }}">{{ partial "page-title.html" . }}</a>
     {{- end }}
   </div>
 </details>

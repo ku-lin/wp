@@ -4,6 +4,29 @@ title: ku-lin's blog
 theme:
   - PaperMod
 
+# ---------------------------------------------------------------------------
+# Content sources
+#
+# The knowledge base is the Obsidian vault at D:\wp\ctf. Hugo cannot read that
+# directly on GitHub Pages — the CI runner is a clean Ubuntu box with no D: drive,
+# and a mount there would publish a site with an empty knowledge base.
+#
+# So the vault is mirrored into the repository by scripts/Sync-Vault.ps1:
+
+#     D:\wp\ctf\**\*.md       -> content\knowledge\**\*.md
+#     D:\wp\ctf\**\ (folders) -> content\knowledge\**\_index.md
+#     D:\wp\ctf\assets\img\** -> static\knowledge-assets\**
+#     D:\wp\assets\img\ctf\** -> static\img\**
+
+# With everything inside the project, Hugo's default mounts are exactly right, so
+# no `module.mounts` block is needed. That also means the local build and the CI
+# build resolve identical paths, which is what makes a local `hugo` run a reliable
+# preview of the deployed site.
+#
+# The update loop is therefore: edit on D:, run scripts\Build-Site.ps1 (syncs,
+# regenerates metadata, builds), commit, push.
+# ---------------------------------------------------------------------------
+
 enableRobotsTXT: true
 ignoreLogs:
   - warning-goldmark-raw-html
@@ -50,8 +73,9 @@ menu:
 
 params:
   env: production
-  description: ku-lin 的 Hugo 博客
-  defaultTheme: auto
+  description: 记录技术、写作和折腾过程。
+  defaultTheme: dark
+  disableThemeToggle: true
   ShowReadingTime: true
   ShowShareButtons: true
   ShowPostNavLinks: true
@@ -84,7 +108,7 @@ frontmatter:
     - publishDate
 
 cascade:
-  - _target:
+  - target:
       path: /knowledge/**
     ShowToc: true
     TocOpen: true

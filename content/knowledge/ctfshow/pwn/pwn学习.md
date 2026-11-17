@@ -1,8 +1,3 @@
-﻿---
-title: "pwn学习"
-lastmod: 2026-06-15T14:41:39+08:00
-draft: false
----
 [[libc-database使用说明]]
 [[one_gadget]]
 [[ROPgadget 1]]
@@ -2210,4 +2205,3 @@ fastbin会检测chunk的size是不是符合来让自己显得不是太蠢
 ## 看雪《PWN入门-22-FastBin与DoubleFree降妖》：补 FastBin、Double Free 的中文直觉。
 
 <https://bbs.kanxue.com/thread-286597.htm>
-

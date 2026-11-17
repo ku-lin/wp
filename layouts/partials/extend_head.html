@@ -1,0 +1,32 @@
+{{- /*
+  Background pipeline.
+
+  The artwork itself lives outside the repo (see scripts/prepare-hero-bg.py);
+  only the derived, web-sized copies under static/images are shipped. The CSS
+  layer reads the URL from --hero-bg, so the baseURL prefix stays correct when
+  the site is built for a subpath.
+*/ -}}
+{{- $wide := "images/bg-wide.webp" | relURL -}}
+{{- $tall := "images/bg-tall.webp" | relURL -}}
+
+<link
+  rel="preload"
+  as="image"
+  href="{{ $wide }}"
+  imagesrcset="{{ $tall }} 1200w, {{ $wide }} 2400w"
+  imagesizes="100vw"
+  fetchpriority="high">
+
+<style>
+  :root {
+    --hero-bg: url("{{ $wide }}");
+  }
+
+  @media (max-width: 760px) {
+    :root {
+      --hero-bg: url("{{ $tall }}");
+    }
+  }
+</style>
+
+<meta name="theme-color" content="#05090f">

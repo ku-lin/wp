@@ -1,8 +1,3 @@
-﻿---
-title: "ROPgadget"
-lastmod: 2026-04-06T23:00:28+08:00
-draft: false
----
 # ROPgadget 中文 README
 
 这是一份面向 CTF/Pwn 初学者和进阶选手的 `ROPgadget` 中文说明文档，兼顾命令参考与实战思路。
@@ -703,5 +698,4 @@ ROPgadget --binary ./libc.so.6 --only "pop|ret" --offset 0x7ffff7dcf000
 - `ROPgadget + pwntools 联动实战`
 - `ret2libc 常见 gadget 模板`
 - `栈迁移 gadget 专题`
-
 

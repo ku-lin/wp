@@ -1,15 +1,38 @@
 {{- define "main" -}}
-{{- $knowledgePages := where site.RegularPages "Section" "knowledge" -}}
-{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $knowledge := where site.RegularPages "Section" "knowledge" -}}
+
+{{- /* Top-level knowledge folders, used for the topic grid. */ -}}
+{{- $topics := slice -}}
+{{- with site.GetPage "/knowledge" -}}
+  {{- $topics = .Sections.ByTitle -}}
+{{- end -}}
+
+{{- /* Notes come in with no front matter, so Hugo's own Lastmod sort would order
+       everything by the zero time. Build a list paired with the resolved date
+       (front matter, else the recorded file mtime) and sort on that. */ -}}
+{{- $dated := slice -}}
+{{- range $knowledge -}}
+  {{- $dated = $dated | append (dict "page" . "date" (partial "page-dates.html" .)) -}}
+{{- end -}}
+{{- $dated = sort $dated "date" "desc" -}}
+{{- $recent := first 6 $dated -}}
+
+{{- /* Most recent real edit, used as the third hero metric. A zero date must not
+       become the label "0001-01-01". */ -}}
+{{- $latest := "" -}}
+{{- range $dated -}}
+  {{- if and (not .date.IsZero) (eq $latest "") -}}
+    {{- $latest = .date.Format "2006-01-02" -}}
+  {{- end -}}
+{{- end -}}
 
 <section class="portal-hero portal-cover">
   <div class="portal-hero-copy">
     <span class="portal-kicker">ku-lin workspace</span>
-    <h1>{{ site.Title }}</h1>
-    <p>{{ site.Params.description }}</p>
+    <h1>{{ site.Params.description }}</h1>
+    <p>CTF 题解、电子取证、Kali 与 Windows 工具手册、课程笔记——都收在这里。</p>
     <div class="portal-actions">
-      <a class="portal-btn portal-btn-primary" href="{{ "knowledge/" | relLangURL }}">知识库</a>
-      <a class="portal-btn" href="{{ "posts/" | relLangURL }}">文章</a>
+      <a class="portal-btn portal-btn-primary" href="{{ "knowledge/" | relLangURL }}">进入知识库</a>
       <a class="portal-btn" href="{{ "archives/" | relLangURL }}">归档</a>
       <a class="portal-btn" href="{{ "search/" | relLangURL }}">搜索</a>
     </div>
@@ -18,16 +41,74 @@
   <div class="portal-metrics">
     <article>
       <span>知识库条目</span>
-      <strong>{{ len $knowledgePages }}</strong>
+      <strong>{{ len $knowledge }}</strong>
     </article>
     <article>
-      <span>独立文章</span>
-      <strong>{{ len $posts }}</strong>
+      <span>专题方向</span>
+      <strong>{{ len $topics }}</strong>
     </article>
+    {{- /* Notes mounted from the vault have no dates at all, so this card is only
+           shown when a real last-modified stamp exists. An empty "0001-01-01"
+           would be worse than a two-card layout. */ -}}
+    {{- with $latest }}
     <article>
-      <span>入口模式</span>
-      <strong>知识库 / 文章 / 归档</strong>
+      <span>最近更新</span>
+      <strong>{{ . }}</strong>
     </article>
+    {{- end }}
   </div>
 </section>
+
+{{- if $topics }}
+<section class="portal-section">
+  <div class="portal-section-heading">
+    <h2>专题</h2>
+    <a href="{{ "knowledge/" | relLangURL }}">全部目录 →</a>
+  </div>
+  <div class="portal-grid">
+    {{- range $topics }}
+    {{- /* The generated section index pages carry a placeholder body
+           ("<name> 目录。"), so a child listing is a far more useful preview
+           than the summary. */ -}}
+    {{- $children := first 4 (.Pages.ByTitle) -}}
+    <a class="portal-card tone-blue" href="{{ .RelPermalink }}">
+      <div>
+        <h3>{{ partial "page-title.html" . }}</h3>
+        <p class="portal-card-meta">
+          {{- range $i, $child := $children -}}
+            {{- if $i }}<span class="portal-dot">·</span>{{ end -}}
+            {{- partial "page-title.html" $child -}}
+          {{- end -}}
+          {{- if gt (len .Pages) 4 }}<span class="portal-dot">·</span>…{{ end -}}
+        </p>
+      </div>
+      <span>{{ len .RegularPagesRecursive }} 篇</span>
+    </a>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+{{- if $recent }}
+<section class="portal-section portal-recent">
+  <div class="portal-section-heading">
+    <h2>最近更新</h2>
+    <a href="{{ "archives/" | relLangURL }}">查看归档 →</a>
+  </div>
+  <div class="portal-list">
+    {{- range $recent }}
+    {{- $p := .page -}}
+    <a class="portal-list-item" href="{{ $p.RelPermalink }}">
+      {{- if not .date.IsZero }}
+      <span>{{ .date.Format "2006-01-02" }}</span>
+      {{- end }}
+      <h3>{{ partial "page-title.html" $p }}</h3>
+      {{- with $p.Summary }}
+      <p>{{ . | plainify | truncate 120 }}</p>
+      {{- end }}
+    </a>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
 {{- end -}}

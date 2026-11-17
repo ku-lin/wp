@@ -1,8 +1,3 @@
-﻿---
-title: "XSS学习靶场1"
-lastmod: 2026-06-21T23:51:48+08:00
-draft: false
----
 github仓库：ArtSecTest/artsec-xss-labs
 # 1
 **Defenses:** None — your input is reflected directly into HTML with zero filtering.
@@ -18,7 +13,7 @@ github仓库：ArtSecTest/artsec-xss-labs
 <script>alert(1);</script>
 ```
 # 3
-**Defenses:** `&lt;script>` tags are stripped (case-insensitive regex).
+**Defenses:** `<script>` tags are stripped (case-insensitive regex).
 这个标签被禁用了，我们还能用img标签
 ```
 <img src=1 onerror=alert(1);>
@@ -71,7 +66,7 @@ alert(1)必须单独作为一个语句才能注入，不能直接注入
 ';alert(1);//
 ```
 # 6
-**Defenses:** `&lt;script>` tags stripped. Common event handlers (`onerror, onload, onclick, onmouseover, onfocus, onblur, oninput, onchange, onsubmit, onkeydown, onkeyup, onkeypress`) are stripped.
+**Defenses:** `<script>` tags stripped. Common event handlers (`onerror, onload, onclick, onmouseover, onfocus, onblur, oninput, onchange, onsubmit, onkeydown, onkeyup, onkeypress`) are stripped.
 找一个姿势绕过就行
 ```
 <details ontoggle=alert(1);>
@@ -123,8 +118,8 @@ Use the URL hash (#) to inject content.
 innerhtml会把字符串当作html解析，所以真的会解析成一张图片
 innerhtml会把script直接当成字符串执行，所以我们其实是不能通过alert解析的
 # 9
-**Defenses:** `&lt;script>` stripped, event handlers stripped, `javascript:` protocol blocked (case-insensitive check).
-他写了`&lt;script>`被禁用了，事件处理程序也被禁用了，javascript协议被阻塞了。
+**Defenses:** `<script>` stripped, event handlers stripped, `javascript:` protocol blocked (case-insensitive check).
+他写了`<script>`被禁用了，事件处理程序也被禁用了，javascript协议被阻塞了。
 出现了一个新的协议：`javascript`
 使用场景是类似`<a href="https://example.com">打开网站</a>`
 这个里面href被认为是需要解析后面的协议，如果是http协议就打开网站
@@ -169,16 +164,16 @@ Interesting: there's an API endpoint at `/api/jsonp?callback=myFunction` on th
 ```
 通过这个直接访问同域名下的这个，注意使用script标签包裹
 # 11
-**Defenses:** A WAF decodes your input once and checks for dangerous patterns (`&lt;script>`, event handlers, `javascript:`). If the WAF passes it, the application decodes **again** before rendering.
+**Defenses:** A WAF decodes your input once and checks for dangerous patterns (`<script>`, event handlers, `javascript:`). If the WAF passes it, the application decodes **again** before rendering.
 不是，应用和WAF双重验证吗
 因为这个是双重验证，而两重验证都解析了一遍url编码
 所以你可以通过两层url编码绕过
 注意一下，你浏览器直接输入的话不需要两重url，浏览器会帮助你自己url一下
 然后后面的application绕过就简单了，直接照片就行了
 # 12
-All HTML tags are stripped server-side. But the page uses a naive client(客户)-side template(模板) engine that evaluates `&#123;&#123;expressions&#125;&#125;`.
-所有的html标签都被禁用了，但是他说用了一个模板能解析&#123;&#123;expressions&#125;&#125;
-尝试一下`<scrip&#123;&#123;t>alert(1)</scr&#125;&#125;ipt>`
+All HTML tags are stripped server-side. But the page uses a naive client(客户)-side template(模板) engine that evaluates `{{expressions}}`.
+所有的html标签都被禁用了，但是他说用了一个模板能解析{{expressions}}
+尝试一下`<scrip{{t>alert(1)</scr}}ipt>`
 发现不行，难受
 换成img尝试一下
 还是不行
@@ -205,7 +200,7 @@ eval会把里面的东西单程js语言执行
 ```
 ( constructor.constructor )('alert(1)')()
 ```
-所以可以`&#123;&#123;constructor.constructor('alert(1)')()&#125;&#125;`来进行绕过
+所以可以`{{constructor.constructor('alert(1)')()}}`来进行绕过
 # 13
 **Defenses:** No server-side reflection at all. The page listens for `window.postMessage()` events and renders content without origin validation.
 This page listens for cross-window messages. There's no form here — find the vulnerable message handler in the source.
@@ -261,7 +256,7 @@ window.addEventListener('message', function(e) { ... })
 - 当这种事件发生时，执行后面的函数
 然后innerHTML的注入就行了
 # 14
-**Defenses:** File upload accepts SVG content. `&lt;script>` tags are stripped from uploads, but SVGs are rendered inline.
+**Defenses:** File upload accepts SVG content. `<script>` tags are stripped from uploads, but SVGs are rendered inline.
 考的是一个svg标签，禁用了直接script的upload，但是直接用svg可以绕过
 感觉和其他的方法没有区别，都是直接放在姿势总结里面一个个尝试的
 # 15
@@ -290,7 +285,7 @@ output.querySelectorAll('template').forEach(function(tmpl) {
 <template><img src=x onerror=alert(1)></template>
 ```
 # 16
-**Defenses:** The filter runs in a **loop** until no more changes occur. Strips: `&lt;script>`, event handlers (`on*=`), `javascript:`, `alert`, `eval`, `prompt`, `confirm`, `Function`. Nesting tricks won't work here.
+**Defenses:** The filter runs in a **loop** until no more changes occur. Strips: `<script>`, event handlers (`on*=`), `javascript:`, `alert`, `eval`, `prompt`, `confirm`, `Function`. Nesting tricks won't work here.
 ```javascript
 do {
   q = q.replace(/<\/?script\b[^>]*>/gi, '');
@@ -314,7 +309,7 @@ alert需要进行拼接，通过`top[al+ert](1)`拼接成`alert(1)`
 `<iframe srcdoc="&lt;script&gt;top[`al`+`ert`](1)&lt;/script&gt;"></iframe>`
 这个可以，用这个，原理是一样的
 # 17
-**Defenses:** `&lt;script>` tags stripped. Double quotes are HTML-encoded. Your input appears in **three different contexts simultaneously**: HTML body, an HTML attribute, and a JavaScript string.
+**Defenses:** `<script>` tags stripped. Double quotes are HTML-encoded. Your input appears in **three different contexts simultaneously**: HTML body, an HTML attribute, and a JavaScript string.
 你的注入会同时进入三个地方
 ```javascript
 <p>HTML context: ${q}</p>
@@ -328,7 +323,7 @@ alert需要进行拼接，通过`top[al+ert](1)`拼接成`alert(1)`
 这个里面通过'先闭合字符串，然后绕过，最后通过注释忽略后面的输出
 标准解法就是`';alert(1)//`，但是我的靶场坏掉了，出不来
 # 18
-**Defenses:** `&lt;script>` tags stripped, event handlers stripped, `javascript:` stripped. The page uses named DOM elements to configure behavior.
+**Defenses:** `<script>` tags stripped, event handlers stripped, `javascript:` stripped. The page uses named DOM elements to configure behavior.
 The page reads `window.config.href` to create a navigation link. Your HTML injection could overwrite `window.config`...
 CONCEPT: DOM Clobbering
 In browsers, HTML elements with an `id` or `name` attribute automatically become properties of the `window` object. For example, `<div id="foo">` makes `window.foo` reference that element. This is called **DOM clobbering** — injected HTML can overwrite global JavaScript variables without any script execution. If application code reads properties from `window.someVar` (e.g., `window.config`, `window.settings`), an attacker can inject HTML elements with matching IDs to hijack those values. Nested clobbering (using `<form>` + child elements, or `<a>` for `.href`) allows overwriting dot-notation paths like `config.href`. The `<a>` element's `.href` property is special — the browser resolves HTML entities and returns the full URL, making it a powerful clobber target.
@@ -375,7 +370,7 @@ if (config.html) {
 只要能让`config.html`取到你的恶意的代码，就能注入
 payload:
 ```json
-{"__proto__":{"html":"<img src=x onerror=alert(1)>"&#125;&#125;
+{"__proto__":{"html":"<img src=x onerror=alert(1)>"}}
 ```
 `__proto__`指向的是这个对象的原型
 对于一个对象，如果在他执行的时候查询函数，如果没有查询到，就会到他的原型里面去查询
@@ -394,7 +389,7 @@ var config = { title: 'Widget' };
 这个里面会把`target`的原型链也覆盖进去
 这两个的原型是同一个，所以能污染。
 # 20
-**Defenses:** CSP: `script-src 'nonce-...' 'self'`. `&lt;script>` tags stripped, event handlers stripped, `javascript:` stripped. But your input is injected **before** the page's script tags.
+**Defenses:** CSP: `script-src 'nonce-...' 'self'`. `<script>` tags stripped, event handlers stripped, `javascript:` stripped. But your input is injected **before** the page's script tags.
 这道题目的关键点在base这个标签
 查看源代码
 ```js'
@@ -403,8 +398,8 @@ var config = { title: 'Widget' };
 <script src="[level20-app.js](http://192.168.70.145:3000/level/level20-app.js)"></script>
 ```
 这个里面会在output这个类型后面加上你输入的值
-程序运行的时候会从`&lt;script src="[level20-app.js](http://192.168.70.145:3000/level/level20-app.js)">&lt;/script&gt;`里加载程序
-实际的语句中可以忽略url，所以就是`&lt;script src="[level20-app.js]">&lt;/script&gt;`
+程序运行的时候会从`<script src="[level20-app.js](http://192.168.70.145:3000/level/level20-app.js)"></script>`里加载程序
+实际的语句中可以忽略url，所以就是`<script src="[level20-app.js]"></script>`
 `<base>`的作用是把给你程序自动读取的相对基址上面加上一串东西
 在这道题目里直接输入
 ```js
@@ -414,7 +409,7 @@ var config = { title: 'Widget' };
 这样就造成了找到的程序不同
 这道题目很贴心的给了这个程序，所以你可以直接找到这个地址，用payload绕过/
 # 21
-**Defenses:** `&lt;script>`, event handlers, `javascript:`, `<iframe>`, `<object>`, `<embed>`, `<base>` all stripped. A CSRF token is hidden in the page source.
+**Defenses:** `<script>`, event handlers, `javascript:`, `<iframe>`, `<object>`, `<embed>`, `<base>` all stripped. A CSRF token is hidden in the page source.
 ```js
 <form action="/level/21" method="GET" id="profileForm">
   <p>Bio: 你的输入</p>
@@ -448,7 +443,7 @@ formaction="/api/leak"
 那么最终的代码就是如果你点这个按钮，那么他的信息会上传到这个地址上面，就完成了token泄露
 这个因为是服务器放的token，所以BP抓不到
 # 22
-**Defenses:** Input is embedded inside a JSON object in a `&lt;script>` block. Angle brackets are Unicode-escaped (`\u003c`). CSP blocks inline scripts without the nonce.
+**Defenses:** Input is embedded inside a JSON object in a `<script>` block. Angle brackets are Unicode-escaped (`\u003c`). CSP blocks inline scripts without the nonce.
 把程序注入到json里面`var appConfig = {"name": "${escaped}", "role": "user", "theme": "dark"};`
 过滤了`<>`两个字符，但是这个是注入到字典里面
 所以你可以直接通过`"`直接闭合这个字典然后通过//注销掉后面的所用东西
@@ -456,7 +451,7 @@ formaction="/api/leak"
 "};alert(1);//
 ```
 # 23
-**Defenses:** `&lt;script>` stripped, event handlers stripped, `javascript:` blocked (case-insensitive). Input is placed into an `<a href>`.
+**Defenses:** `<script>` stripped, event handlers stripped, `javascript:` blocked (case-insensitive). Input is placed into an `<a href>`.
 这道题目是直接把你的输入塞进href
 但是javascript被过滤了
 那么你加一个html编码就行了

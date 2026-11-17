@@ -1,0 +1,1929 @@
+/* ==========================================================================
+   Frosted · site visual layer
+   --------------------------------------------------------------------------
+   One deliberate look: the site sits on a fixed photographic backdrop, and
+   every surface is a pane of frosted glass over it. This file is the last one
+   Hugo concatenates, so it is allowed to override the theme and the older
+   knowledge-* layers.
+
+   Palette is sampled from the artwork itself: storm navy, ice blue, snow
+   silver, and the pale gold of the bells.
+   ========================================================================== */
+
+:root,
+:root[data-theme="dark"],
+:root[data-theme="light"] {
+  /* --- palette ---------------------------------------------------------- */
+  --ink-950: #05090f;
+  --ink-900: #08111c;
+  --ink-800: #0d1a29;
+  --ink-700: #132438;
+
+  --ice: #8fc4ef;
+  --ice-bright: #d3e8fb;
+  --gold: #dcc08a;
+
+  /* --- text ------------------------------------------------------------- */
+  --primary: #e9f0f8;
+  --content: #d7e2ee;
+  --secondary: #a3b5c9;
+  /* Measured on the live pages: the previous #6d8299 sat at 2.1:1 for post meta,
+     3.15:1 for archive dates and 3.83:1 for breadcrumbs whenever it landed on a
+     translucent pane. Lightened so tertiary text clears AA on every surface this
+     palette uses, while staying clearly quieter than --secondary. */
+  --tertiary: #93a9c1;
+
+  /* --- surfaces --------------------------------------------------------- */
+  --theme: transparent;
+  --entry: rgba(11, 20, 32, 0.52);
+  --code-bg: rgba(6, 12, 20, 0.55);
+  --code-block-bg: rgba(4, 9, 16, 0.82);
+  --border: rgba(255, 255, 255, 0.09);
+
+  /* --- glass ------------------------------------------------------------ */
+  --glass: rgba(10, 18, 30, 0.52);
+  --glass-strong: rgba(8, 15, 25, 0.74);
+  /* Dense reading surfaces. Bright snow and light shafts shine through a 74%
+     pane and make body text look smudged, so text-heavy containers use this
+     near-solid value instead. The artwork stays readable in the gutters. */
+  --surface: rgba(7, 13, 22, 0.93);
+  --glass-hairline: rgba(255, 255, 255, 0.1);
+  --glass-hairline-hi: rgba(255, 255, 255, 0.2);
+  --blur: 22px;
+
+  --radius: 14px;
+  --radius-lg: 22px;
+  --shadow-lift: 0 18px 40px -18px rgba(0, 0, 0, 0.75);
+  --ring: rgba(143, 196, 239, 0.55);
+
+  --font-sans: "Inter", "Segoe UI Variable Text", "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas,
+    "Liberation Mono", monospace;
+
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   1. Backdrop
+   ========================================================================== */
+
+/* The artwork + scrim live on <html>, not <body>.
+
+   PaperMod ships `[data-theme="dark"] .list { background: var(--theme) }`, and
+   that shorthand (specificity 0,2,0) beats any plain `body.list` rule and
+   resets background-image to none — which silently ate the photograph. The root
+   element has no competing declaration, so the layers are declared once here and
+   the body is left fully transparent on every page kind. */
+html {
+  min-height: 100%;
+  background-color: var(--ink-950);
+  background-image:
+    radial-gradient(
+      130% 105% at 50% 26%,
+      rgba(5, 9, 15, 0.14) 0%,
+      rgba(5, 9, 15, 0.4) 46%,
+      rgba(5, 9, 15, 0.8) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(5, 9, 15, 0.58) 0%,
+      rgba(5, 9, 15, 0.06) 26%,
+      rgba(5, 9, 15, 0.2) 66%,
+      rgba(5, 9, 15, 0.7) 100%
+    ),
+    var(--hero-bg, none);
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-size: cover, cover, cover;
+  /* Focal point leans up and slightly left onto the figure and the light
+     shafts, instead of the dark lower half of the composition. */
+  background-position: center, center, 42% 22%;
+  background-attachment: fixed, fixed, fixed;
+}
+
+body,
+body.list,
+body.single {
+  position: relative;
+  min-height: 100vh;
+  color: var(--content);
+  font-family: var(--font-sans);
+  background-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Phones handle fixed backgrounds poorly; let the image scroll there. */
+@media (max-width: 760px) {
+  html {
+    background-attachment: scroll, scroll, scroll;
+    background-position: center, center, 38% 16%;
+  }
+}
+
+/* ==========================================================================
+   2. Shell / layout
+   ========================================================================== */
+
+.main {
+  /* Widened so the centre pane of the three-pane reading layout gets real room;
+     at 1440px it goes from ~648px to ~1000px. */
+  max-width: 1480px;
+  padding: 0 var(--gap);
+}
+
+.post-single,
+.list {
+  background: transparent;
+}
+
+/* ==========================================================================
+   3. Header
+   ========================================================================== */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--glass-hairline);
+  background: rgba(6, 12, 20, 0.62);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(140%);
+  backdrop-filter: blur(var(--blur)) saturate(140%);
+}
+
+.header-nav {
+  max-width: 1480px;
+  line-height: 1.5;
+}
+
+.logo a {
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--ice-bright);
+}
+
+.logo a:hover {
+  color: #fff;
+}
+
+.logo-switches {
+  color: var(--secondary);
+}
+
+#theme-toggle {
+  color: var(--secondary);
+}
+
+#menu {
+  gap: 0.15rem;
+}
+
+#menu li + li {
+  margin-inline-start: 0.15rem;
+}
+
+#menu a {
+  display: inline-block;
+  padding: 0.42rem 0.78rem;
+  border-radius: 999px;
+  color: var(--secondary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: color 140ms ease, background 140ms ease;
+}
+
+#menu a:hover {
+  color: var(--ice-bright);
+  background: rgba(143, 196, 239, 0.1);
+}
+
+#menu a span.active {
+  color: var(--ice-bright);
+  background: rgba(143, 196, 239, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(143, 196, 239, 0.24);
+}
+
+#menu a span {
+  padding: 0.42rem 0.78rem;
+  border-radius: 999px;
+}
+
+/* ==========================================================================
+   4. Shared glass primitives
+   ========================================================================== */
+
+.portal-hero,
+.portal-card,
+.portal-list-item,
+.portal-intro,
+.portal-metrics article,
+.explorer-header,
+.explorer-table,
+.portal-section,
+.search-hero,
+.search-result-card,
+.search-result-item,
+.knowledge-nav-panel,
+.reading-toc,
+.archives-card {
+  border: 1px solid var(--glass-hairline);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(135%);
+  backdrop-filter: blur(var(--blur)) saturate(135%);
+  box-shadow: var(--shadow-lift);
+}
+
+/* The article header is deliberately NOT part of the shared glass group above.
+   It holds the title, breadcrumbs and date/reading meta — the densest small type
+   on the site — and on the 52% glass the meta measured 2.1:1 against the bright
+   part of the artwork. It gets the near-opaque reading surface instead. Setting
+   this here, at the same specificity as the original group member
+   `.post-single-main > .post-header`, is what makes the override stick; a plain
+   `.post-header` rule loses to it whatever its source order. */
+.post-single-main > .post-header,
+.post-header {
+  border: 1px solid var(--glass-hairline);
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(130%);
+  backdrop-filter: blur(var(--blur)) saturate(130%);
+  box-shadow: var(--shadow-lift);
+}
+
+/* ==========================================================================
+   5. Homepage
+   ========================================================================== */
+
+.portal-hero.portal-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  align-items: center;
+  gap: clamp(1.6rem, 4vw, 3.4rem);
+
+  margin: clamp(1.2rem, 3vw, 2.2rem) 0 1.4rem;
+  padding: clamp(1.6rem, 4vw, 3rem);
+  min-height: min(52vh, 430px);
+
+  border-radius: clamp(20px, 2.4vw, 30px);
+  /* No backdrop-blur here: blurring a detailed illustration just produces mush.
+     Instead a directional scrim darkens the text column and lets the artwork
+     stay crisp on the open side. */
+  border-color: rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background:
+    linear-gradient(
+      100deg,
+      rgba(4, 9, 15, 0.88) 0%,
+      rgba(5, 11, 18, 0.74) 34%,
+      rgba(6, 12, 20, 0.34) 66%,
+      rgba(6, 12, 20, 0.1) 100%
+    );
+}
+
+.portal-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.36rem 0.8rem;
+  border: 1px solid rgba(143, 196, 239, 0.28);
+  border-radius: 999px;
+  background: rgba(143, 196, 239, 0.1);
+  color: var(--ice-bright);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.portal-kicker::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ice);
+  box-shadow: 0 0 10px 1px rgba(143, 196, 239, 0.9);
+}
+
+/* The hero headline is a sentence, not a wordmark, so it is sized for CJK line
+   wrapping rather than for tight Latin display type. */
+.portal-hero-copy h1 {
+  margin: 1rem 0 0.9rem;
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  font-weight: 680;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  background: linear-gradient(180deg, #ffffff 0%, #d8e8f8 58%, #9dc0dd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 16px rgba(0, 0, 0, 0.5));
+}
+
+.portal-hero-copy p {
+  max-width: 34rem;
+  margin: 0;
+  color: #c3d4e6;
+  font-size: clamp(0.98rem, 1.4vw, 1.08rem);
+  line-height: 1.75;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+}
+
+.portal-actions {
+  gap: 0.7rem;
+  margin-top: 1.9rem;
+}
+
+.portal-btn {
+  min-width: 0;
+  padding: 0.72rem 1.35rem;
+  border: 1px solid var(--glass-hairline-hi);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--primary);
+  font-size: 0.94rem;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.portal-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(143, 196, 239, 0.5);
+  background: rgba(143, 196, 239, 0.12);
+  color: #fff;
+}
+
+.portal-btn-primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, #2f6ea8, #4a8dc6);
+  color: #fff;
+  box-shadow: 0 10px 26px -12px rgba(74, 141, 198, 0.9);
+}
+
+.portal-btn-primary:hover {
+  background: linear-gradient(135deg, #3a7fbd, #5aa0d8);
+}
+
+/* metrics column ---------------------------------------------------------- */
+
+.portal-metrics {
+  gap: 0.7rem;
+}
+
+.portal-metrics article {
+  display: block;
+  padding: 1.05rem 1.2rem;
+  border-radius: var(--radius);
+  /* These sit over the bright half of the artwork, so unlike the rest of the
+     hero they need a real surface to keep the numbers legible. */
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(5, 11, 18, 0.66);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(16px) saturate(135%);
+  box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.9);
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.portal-metrics article:hover {
+  background: rgba(9, 19, 31, 0.78);
+  border-color: rgba(143, 196, 239, 0.32);
+}
+
+.portal-metrics span {
+  color: var(--tertiary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.portal-metrics strong {
+  margin-top: 0.4rem;
+  color: var(--ice-bright);
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+/* sections ---------------------------------------------------------------- */
+
+.portal-section {
+  margin-top: 1.1rem;
+  padding: clamp(1.2rem, 2.4vw, 1.9rem);
+  border-radius: var(--radius-lg);
+}
+
+.portal-section-heading {
+  align-items: baseline;
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.portal-section-heading h2 {
+  font-size: 1.06rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--primary);
+}
+
+.portal-section-heading span,
+.portal-section-heading a {
+  color: var(--secondary);
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+}
+
+.portal-section-heading a:hover {
+  color: var(--ice);
+}
+
+.portal-grid {
+  gap: 0.75rem;
+}
+
+.portal-card {
+  position: relative;
+  align-items: flex-end;
+  min-height: 132px;
+  padding: 1.15rem 1.2rem;
+  border-radius: var(--radius);
+  /* Measured on the live page: at rgba(255,255,255,.03) the snowy highlights of
+     the artwork came straight through and the card title hit 1.78:1 and the child
+     preview 1.35:1 against their own backdrop — well under the 4.5:1 needed for
+     body text. Cards now carry a real surface so the type owns its ground. */
+  background: var(--surface);
+  box-shadow: none;
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.portal-card::after {
+  content: "→";
+  position: absolute;
+  top: 1.05rem;
+  right: 1.2rem;
+  color: var(--tertiary);
+  font-size: 0.95rem;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.portal-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(143, 196, 239, 0.34);
+  background: rgba(12, 24, 38, 0.95);
+}
+
+.portal-card:hover::after {
+  opacity: 1;
+  transform: translateX(0);
+  color: var(--ice);
+}
+
+.portal-card h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.portal-card p {
+  color: var(--secondary);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+/* Child preview inside a topic card: a quiet single line, not a paragraph, but
+   still readable — 12.8px at --tertiary was too faint to survive the artwork. */
+.portal-card p.portal-card-meta {
+  color: var(--secondary);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  letter-spacing: 0.005em;
+}
+
+.portal-dot {
+  margin: 0 0.4em;
+  color: rgba(143, 196, 239, 0.5);
+}
+
+.portal-card span {
+  color: var(--ice);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* The old tone-* classes painted coloured washes; over glass they read as
+   smudges. They must not re-lighten the card surface, or they undo the contrast
+   fix above — so they only tint the hairline now. */
+.tone-red,
+.tone-blue,
+.tone-green,
+.tone-gold,
+.tone-purple,
+.tone-slate {
+  background: var(--surface);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* recent list ------------------------------------------------------------- */
+
+.portal-list {
+  gap: 0.5rem;
+}
+
+.portal-list-item {
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.025);
+  box-shadow: none;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.portal-list-item:hover {
+  background: rgba(143, 196, 239, 0.07);
+  border-color: rgba(143, 196, 239, 0.26);
+}
+
+.portal-list-item span {
+  margin-bottom: 0.3rem;
+  color: var(--tertiary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+}
+
+.portal-list-item h3 {
+  font-size: 0.98rem;
+  font-weight: 550;
+  color: var(--primary);
+}
+
+.portal-list-item p {
+  margin-top: 0.5rem;
+  color: var(--secondary);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   6. Knowledge explorer (section pages)
+   ========================================================================== */
+
+/* The artwork should stay visible down the sides of the reading column, so only
+   the panels carry a surface and the page floor stays fully transparent
+   (the backdrop itself lives on <html>). */
+body.list,
+body.single {
+  background: transparent;
+}
+
+.explorer-shell {
+  max-width: 100%;
+  margin-top: clamp(1rem, 2.5vw, 1.8rem);
+}
+
+.explorer-header {
+  margin-bottom: 0.85rem;
+  border-radius: var(--radius-lg);
+  /* Directory listings carry dense text, so they get the more opaque glass;
+     the hero keeps the see-through treatment. */
+  background: var(--surface);
+}
+
+.explorer-table {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.explorer-toolbar {
+  padding: 0.7rem 1.15rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.explorer-crumbs {
+  color: var(--tertiary);
+  font-size: 0.86rem;
+}
+
+.explorer-crumbs a {
+  color: var(--secondary);
+}
+
+.explorer-crumbs a:hover {
+  color: var(--ice);
+}
+
+.explorer-drive {
+  color: var(--ice);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.explorer-meta {
+  color: var(--tertiary);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.explorer-titlebar {
+  padding: 1.25rem 1.15rem 1.35rem;
+}
+
+.explorer-titlebar h1 {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+
+.explorer-titlebar p {
+  margin-top: 0.5rem;
+  color: var(--secondary);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.explorer-row {
+  grid-template-columns: minmax(0, 1fr) 110px 70px;
+  gap: 1rem;
+  padding: 0.78rem 1.15rem;
+}
+
+.explorer-head {
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--tertiary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.explorer-entry {
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+  transition: background 140ms ease;
+}
+
+.explorer-entry::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--ice);
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.explorer-entry:hover {
+  background: rgba(143, 196, 239, 0.07);
+}
+
+.explorer-entry:hover::before {
+  opacity: 1;
+}
+
+.explorer-name {
+  color: var(--primary);
+  font-size: 0.94rem;
+}
+
+/* Line icons instead of the old skeuomorphic yellow folders. */
+.explorer-icon {
+  flex: 0 0 auto;
+  position: relative;
+  width: 16px;
+  height: 16px;
+  background: none !important;
+  border-radius: 0;
+  opacity: 0.75;
+}
+
+.explorer-icon::before,
+.explorer-icon::after {
+  content: "";
+  position: absolute;
+  background: none;
+  border: 1.5px solid currentColor;
+}
+
+.explorer-icon-folder {
+  color: var(--ice);
+}
+
+.explorer-icon-folder::before {
+  inset: 3px 0 0 0;
+  border-radius: 3px;
+}
+
+.explorer-icon-folder::after {
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 4px;
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+}
+
+.explorer-icon-file {
+  color: var(--secondary);
+}
+
+.explorer-icon-file::before {
+  inset: 0 3px 0 0;
+  border-radius: 2px;
+}
+
+.explorer-icon-file::after {
+  top: 3px;
+  left: 4px;
+  width: 6px;
+  height: 1.5px;
+  border: 0;
+  background: currentColor;
+  box-shadow: 0 4px 0 currentColor;
+}
+
+.explorer-type,
+.explorer-count {
+  color: var(--tertiary);
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+}
+
+/* ==========================================================================
+   7. Reading view
+   ========================================================================== */
+
+.post-single.post-single-knowledge {
+  width: 100%;
+  max-width: none;
+  margin: clamp(1rem, 2.5vw, 1.8rem) 0 0;
+  gap: 1.1rem;
+  /* Side rails trimmed slightly; the 1fr centre is what gained the width. */
+  grid-template-columns: 220px minmax(0, 1fr);
+}
+
+.post-single.post-single-knowledge.post-single-has-toc {
+  grid-template-columns: 220px minmax(0, 1fr) 200px;
+}
+
+.post-single-main {
+  /* Was 820px, which left the centre pane visibly narrower than the panes beside
+     it once the shell widened. The grid still caps it on smaller screens. */
+  max-width: 1080px;
+}
+
+.post-header {
+  padding: clamp(1.3rem, 3vw, 2.2rem) clamp(1.2rem, 3vw, 2.2rem);
+  border-radius: var(--radius-lg);
+}
+
+.post-title {
+  margin: 0.4rem 0 0;
+  font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+  font-weight: 680;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.post-description {
+  margin-top: 0.7rem;
+  color: var(--secondary);
+  line-height: 1.7;
+}
+
+.post-meta {
+  margin-top: 0.9rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+  color: var(--tertiary);
+  font-size: 0.82rem;
+}
+
+/* Breadcrumbs mix Latin labels ("Home") with CJK folder names. Forcing
+   uppercase turned `kali` into KALI next to 知识库 and read as shouting; keep
+   the original casing and separate the crumbs by spacing instead. */
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.breadcrumbs a {
+  color: var(--tertiary);
+  font-size: 0.82rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.breadcrumbs svg {
+  width: 12px;
+  height: 12px;
+  opacity: 0.55;
+}
+
+/* PaperMod's breadcrumb partial emits a trailing chevron after the last crumb,
+   which renders a chevron pointing at nothing (`kali › `). Drop it. */
+.breadcrumbs > svg:last-child {
+  display: none;
+}
+
+.breadcrumbs a:hover {
+  color: var(--ice);
+}
+
+/* article body ------------------------------------------------------------ */
+
+.post-content {
+  margin-top: 1.1rem;
+  padding: clamp(1.3rem, 3vw, 2.4rem) clamp(1.2rem, 3vw, 2.4rem);
+  border: 1px solid var(--glass-hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(130%);
+  backdrop-filter: blur(var(--blur)) saturate(130%);
+  box-shadow: var(--shadow-lift);
+  overflow-wrap: break-word;
+}
+
+.md-content {
+  color: var(--content);
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+.md-content > *:first-child {
+  margin-top: 0;
+}
+
+.md-content p {
+  margin: 0 0 1.05em;
+}
+
+.md-content h1,
+.md-content h2,
+.md-content h3,
+.md-content h4,
+.md-content h5,
+.md-content h6 {
+  margin: 2em 0 0.7em;
+  color: #fff;
+  font-weight: 640;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  scroll-margin-top: 5rem;
+}
+
+/* The imported notes start with an `# <title>` that repeats the page title, and
+   it was styled at near-display size, so article bodies opened with two competing
+   headings. The in-body h1 is now a quiet section lead, clearly subordinate to
+   .post-title. */
+.md-content h1 {
+  margin-top: 0.2em;
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ice-bright);
+}
+
+/* First heading in a body sits right under the pane's top padding; a full 2em
+   gap there read as a seam between two documents. */
+.md-content > h1:first-child,
+.md-content > h2:first-child,
+.md-content > h3:first-child {
+  margin-top: 0;
+}
+
+.md-content h2 {
+  margin-top: 2.1em;
+  padding-bottom: 0.42em;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.22rem;
+  letter-spacing: -0.01em;
+}
+
+.md-content h3 {
+  margin-top: 1.8em;
+  font-size: 1.05rem;
+  color: var(--ice-bright);
+}
+
+.md-content h4,
+.md-content h5,
+.md-content h6 {
+  margin-top: 1.6em;
+  font-size: 0.96rem;
+  color: var(--ice-bright);
+}
+
+/* PaperMod hides the heading anchor until hover, but its selector is
+   `.md-content h2:hover .anchor` at (0,2,1) and the frosted background on the
+   heading rule reset it to none on touch and keyboard focus. Restore it, and make
+   it visible when the heading is keyboard-focused. */
+.md-content h1:hover .anchor,
+.md-content h2:hover .anchor,
+.md-content h3:hover .anchor,
+.md-content h4:hover .anchor,
+.md-content h5:hover .anchor,
+.md-content h6:hover .anchor,
+.md-content h1:focus-within .anchor,
+.md-content h2:focus-within .anchor,
+.md-content h3:focus-within .anchor {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: 0.45em;
+  color: var(--tertiary);
+  font-weight: 400;
+  font-size: 0.72em;
+  user-select: none;
+}
+
+.md-content .anchor:hover {
+  color: var(--ice);
+}
+
+.md-content a {
+  color: var(--ice);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(143, 196, 239, 0.32);
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.md-content a:hover {
+  color: var(--ice-bright);
+  border-bottom-color: var(--ice-bright);
+}
+
+.md-content strong {
+  color: #fff;
+  font-weight: 620;
+}
+
+.md-content ul,
+.md-content ol {
+  margin: 0 0 1.05em;
+  padding-inline-start: 1.5em;
+}
+
+.md-content li {
+  margin: 0.32em 0;
+}
+
+.md-content li::marker {
+  color: var(--ice);
+}
+
+.md-content hr {
+  margin: 2.2em 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.md-content blockquote {
+  margin: 1.4em 0;
+  padding: 0.85em 1.1em;
+  border-left: 2px solid var(--ice);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: rgba(143, 196, 239, 0.07);
+  color: var(--secondary);
+}
+
+.md-content blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* code -------------------------------------------------------------------- */
+
+.md-content code {
+  padding: 0.14em 0.42em;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
+  background: rgba(143, 196, 239, 0.1);
+  color: #cfe4f8;
+  font-family: var(--font-mono);
+  font-size: 0.87em;
+}
+
+.md-content pre {
+  margin: 1.3em 0;
+  padding: 1.05rem 1.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--radius);
+  background: var(--code-block-bg);
+  overflow-x: auto;
+  line-height: 1.6;
+}
+
+.md-content pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 0.855rem;
+}
+
+.post-content .highlight:not(table) {
+  margin: 1.3em 0;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--radius);
+  background: var(--code-block-bg);
+}
+
+.post-content .highlight:not(table) pre {
+  margin: 0;
+  border: 0;
+}
+
+/* tables ------------------------------------------------------------------ */
+
+.md-content table {
+  display: block;
+  width: 100%;
+  margin: 1.4em 0;
+  border-collapse: collapse;
+  overflow-x: auto;
+  font-size: 0.92rem;
+}
+
+.md-content th,
+.md-content td {
+  padding: 0.6em 0.85em;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.md-content th {
+  background: rgba(143, 196, 239, 0.08);
+  color: var(--ice-bright);
+  font-weight: 600;
+}
+
+.md-content tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* images ------------------------------------------------------------------ */
+
+.md-content img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--glass-hairline);
+  border-radius: var(--radius);
+}
+
+/* ==========================================================================
+   8. Sidebar navigation + table of contents
+   ========================================================================== */
+
+.knowledge-nav,
+.post-single-aside {
+  top: calc(60px + 1rem);
+  /* The three-column reading grid already reserves 232px / 216px tracks. Without
+     align-self these asides stretched to the grid row and their inner panel had
+     nothing to grip, so the file tree drifted to the viewport edge. */
+  align-self: start;
+  min-width: 0;
+}
+
+.knowledge-nav-panel,
+.reading-toc {
+  padding: 0.9rem 0.85rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  /* The knowledge tree can be taller than the viewport; scroll it inside the
+     pane instead of letting it run off the bottom of the page. */
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Deep trees shrink text to nothing once it is nested four levels in. Cap the
+   indentation and let long names wrap or ellipsize instead of being crushed. */
+.knowledge-nav-children {
+  padding-inline-start: 0.55rem;
+}
+
+/* The tree now scrolls inside a 232px pane; a full-width chrome scrollbar cut a
+   slab out of the glass. Slim it and keep it transparent until hovered. */
+.knowledge-nav-panel,
+.reading-toc {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(143, 196, 239, 0.22) transparent;
+}
+
+.knowledge-nav-panel::-webkit-scrollbar,
+.reading-toc::-webkit-scrollbar {
+  width: 6px;
+}
+
+.knowledge-nav-panel::-webkit-scrollbar-track,
+.reading-toc::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.knowledge-nav-panel::-webkit-scrollbar-thumb,
+.reading-toc::-webkit-scrollbar-thumb {
+  border: 0;
+  border-radius: 99px;
+  background: rgba(143, 196, 239, 0.22);
+  background-clip: border-box;
+}
+
+.knowledge-nav-panel:hover::-webkit-scrollbar-thumb,
+.reading-toc:hover::-webkit-scrollbar-thumb {
+  background: rgba(143, 196, 239, 0.4);
+}
+
+.knowledge-nav-node {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.knowledge-nav-file {
+  font-size: 0.82rem;
+}
+
+.knowledge-nav-root,
+.reading-toc-head {
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--tertiary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.knowledge-tree-summary::before {
+  color: var(--tertiary);
+  font-size: 0.7rem;
+}
+
+.knowledge-nav-node,
+.reading-toc-body a {
+  padding: 0.26rem 0.5rem;
+  border-radius: 7px;
+  color: var(--secondary);
+  font-size: 0.855rem;
+  line-height: 1.5;
+  transition: color 130ms ease, background 130ms ease;
+}
+
+.knowledge-nav-node:hover,
+.reading-toc-body a:hover {
+  background: rgba(143, 196, 239, 0.09);
+  color: var(--ice-bright);
+}
+
+.knowledge-nav-node.is-active,
+.knowledge-nav-node.is-current {
+  background: rgba(143, 196, 239, 0.13);
+  box-shadow: inset 2px 0 0 var(--ice);
+  color: #fff;
+}
+
+.knowledge-nav-children,
+.reading-toc-body li ul {
+  border-left: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* The reading TOC nests a bare <ul> inside an <li> (Hugo's default TOC output),
+   which inherited the browser's 40px list padding at every level and pushed the
+   second level visibly right of its parent. Reset it and hang the marker off the
+   depth instead, so each level indents by a consistent 0.7rem. */
+.reading-toc-body ul {
+  margin: 0;
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.reading-toc-body > nav > ul,
+.reading-toc-body > ul {
+  padding-inline-start: 0;
+}
+
+.reading-toc-body li ul {
+  margin-inline-start: 0.7rem;
+  padding-inline-start: 0.55rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.reading-toc-body li {
+  margin: 0.1rem 0;
+}
+
+.knowledge-nav-file::before {
+  color: var(--tertiary);
+}
+
+/* ==========================================================================
+   9. Search + archives
+   ========================================================================== */
+
+.search-hero {
+  margin: clamp(1rem, 2.5vw, 1.8rem) 0 1rem;
+  padding: clamp(1.3rem, 3vw, 2rem);
+  border-radius: var(--radius-lg);
+}
+
+.search-hero h1 {
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.search-hero p {
+  color: var(--secondary);
+  line-height: 1.7;
+}
+
+.search-kicker {
+  border: 1px solid rgba(143, 196, 239, 0.28);
+  background: rgba(143, 196, 239, 0.1);
+  color: var(--ice-bright);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+}
+
+#searchInput {
+  width: 100%;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid var(--glass-hairline-hi);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 0.98rem;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+#searchInput::placeholder {
+  color: var(--tertiary);
+}
+
+#searchInput:focus {
+  border-color: rgba(143, 196, 239, 0.55);
+  background: rgba(255, 255, 255, 0.08);
+  outline: none;
+}
+
+.searchResults-enhanced {
+  gap: 0.65rem;
+}
+
+.search-result-card,
+.search-result-item {
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: transform 150ms ease, background 150ms ease, border-color 150ms ease;
+}
+
+.search-result-card:hover,
+.search-result-card.focus,
+.search-result-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(143, 196, 239, 0.34);
+  background: rgba(143, 196, 239, 0.08);
+}
+
+.search-result-title {
+  color: var(--primary);
+  font-size: 1rem;
+  font-weight: 550;
+}
+
+.search-result-meta {
+  color: var(--tertiary);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.search-result-preview {
+  color: var(--secondary);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.search-result-preview mark,
+.search-result-preview mark * {
+  border-radius: 3px;
+  background: rgba(220, 192, 138, 0.3);
+  color: #ffe9bf;
+}
+
+/* archives ---------------------------------------------------------------- */
+
+.archives-card {
+  margin-top: clamp(1rem, 2.5vw, 1.8rem);
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border-radius: var(--radius-lg);
+}
+
+.archive-year {
+  color: var(--tertiary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.archive-month {
+  color: var(--ice);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+}
+
+.archives-entry a,
+.archive-entry a {
+  color: var(--content);
+}
+
+.archives-entry a:hover,
+.archive-entry a:hover {
+  color: var(--ice-bright);
+}
+
+/* post entries on list pages ---------------------------------------------- */
+
+.post-entry {
+  margin-bottom: 0.7rem;
+  padding: 1.05rem 1.2rem;
+  border: 1px solid var(--glass-hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(var(--blur));
+  backdrop-filter: blur(var(--blur));
+  transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.post-entry:hover {
+  transform: translateY(-2px);
+  border-color: rgba(143, 196, 239, 0.3);
+  background: rgba(143, 196, 239, 0.07);
+}
+
+.entry-header h2 {
+  color: var(--primary);
+}
+
+.entry-content,
+.entry-footer {
+  color: var(--secondary);
+}
+
+/* ==========================================================================
+   10. Footer, misc chrome
+   ========================================================================== */
+
+.footer {
+  max-width: 1480px;
+  margin-top: 2rem;
+  border-top: 1px solid var(--glass-hairline);
+  color: var(--tertiary);
+  font-size: 0.84rem;
+}
+
+.footer a {
+  color: var(--secondary);
+}
+
+.footer a:hover {
+  color: var(--ice);
+}
+
+.top-link {
+  border: 1px solid var(--glass-hairline-hi);
+  background: rgba(8, 15, 25, 0.8);
+  color: var(--ice-bright);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 99px;
+  background: rgba(143, 196, 239, 0.28);
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(143, 196, 239, 0.45);
+  background-clip: content-box;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   11. Responsive
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+  .post-single.post-single-knowledge,
+  .post-single.post-single-knowledge.post-single-has-toc {
+    grid-template-columns: 208px minmax(0, 1fr);
+    grid-template-areas: "nav main";
+  }
+
+  .post-single-aside {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .portal-hero.portal-cover {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 1.6rem;
+  }
+
+  .portal-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .portal-metrics article {
+    padding: 0.85rem 0.9rem;
+  }
+
+  .portal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .post-single.post-single-knowledge,
+  .post-single.post-single-knowledge.post-single-has-toc {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "nav"
+      "main";
+  }
+}
+
+@media (max-width: 640px) {
+  .main {
+    padding: 0 1rem;
+  }
+
+  .portal-hero.portal-cover {
+    padding: 1.4rem 1.2rem;
+    border-radius: 18px;
+  }
+
+  .portal-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .explorer-row {
+    grid-template-columns: minmax(0, 1fr) 70px;
+    padding: 0.7rem 0.9rem;
+  }
+
+  .explorer-head span:nth-child(2),
+  .explorer-entry .explorer-type {
+    display: none;
+  }
+
+  .post-header,
+  .post-content {
+    padding: 1.15rem 1rem;
+    border-radius: 16px;
+  }
+
+  .md-content {
+    font-size: 0.96rem;
+  }
+}
+
+/* Users who ask for less motion get no lifts. */
+@media (prefers-reduced-motion: reduce) {
+  .portal-btn,
+  .portal-card,
+  .explorer-entry,
+  .post-entry,
+  .search-result-card,
+  .portal-metrics article {
+    transition: none;
+  }
+
+  .portal-btn:hover,
+  .portal-card:hover,
+  .post-entry:hover,
+  .search-result-card:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   12. Code blocks
+   --------------------------------------------------------------------------
+   PaperMod ships `.md-content pre code { display: grid; ... background: ...!important }`
+   and `chroma-mod.css` adds `.chroma .hl { display: flex }`. On this Hugo version the
+   combination lays every highlighted line out as a flex item of a grid-templated
+   parent, so multi-line snippets lose their text and render as an empty dark slab.
+   The rules below are duplicated at the same specificity (so they win on source
+   order, being concatenated last) and put the line stack back to plain flow.
+   ========================================================================== */
+
+.md-content .highlight:not(table) pre,
+.md-content pre,
+.md-content pre code,
+.md-content .highlight pre code {
+  display: block;
+  margin: 0;
+  /* Tight padding on purpose: most snippets in this knowledge base are one or two
+     commands, and generous padding turned them into tall empty slabs. */
+  padding: 0.62rem 1rem;
+  background: transparent !important;
+  color: #d6e4f2;
+  font-family: var(--font-mono);
+  font-size: 0.855rem;
+  line-height: 1.62;
+  white-space: pre;
+  overflow-x: auto;
+  word-break: normal;
+  overflow-wrap: normal;
+  tab-size: 4;
+}
+
+.md-content .chroma,
+.md-content .chroma .line,
+.md-content .chroma .cl {
+  display: block;
+  background: none !important;
+}
+
+.md-content .chroma .hl,
+.md-content .chroma .lnt {
+  display: block;
+}
+
+.md-content .highlight:not(table) {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--code-block-bg) !important;
+  /* Long code lines must scroll inside the block. The tokens are inline spans
+     with `white-space: pre`, so without a scroll container on the nearest
+     block box they paint past the viewport edge. `contain: paint` keeps that
+     scrollable region from leaking into the page layout. */
+  max-width: 100%;
+  contain: paint;
+  overflow: hidden;
+}
+
+.md-content .highlight:not(table) pre.chroma,
+.md-content .highlight:not(table) pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Consecutive one-line snippets read as a single command list, so they close up
+   instead of each floating in its own padded card. */
+.md-content .highlight + .highlight {
+  margin-top: -0.68rem;
+}
+
+/* The empty `<div class="chroma">` wrapper and the grid-templated `<pre>` in
+   chroma-mod.css can leave stray inline rows; collapse them. */
+.md-content .highlight:not(table) > .chroma,
+.md-content pre.chroma {
+  display: block;
+  padding: 0;
+  margin: 0;
+}
+
+/* A hairline of ice along the leading edge ties the block to the palette without
+   competing with the syntax colours. */
+.md-content .highlight:not(table)::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    rgba(143, 196, 239, 0.55),
+    rgba(143, 196, 239, 0.12)
+  );
+}
+
+.md-content code {
+  border-color: rgba(143, 196, 239, 0.16);
+  background: rgba(143, 196, 239, 0.1);
+  color: #cfe4f8;
+}
+
+.md-content .highlight .chroma .lnt {
+  padding: 0 0.9rem 0 0;
+  color: rgba(143, 196, 239, 0.5);
+  user-select: none;
+}
+
+/* ==========================================================================
+   13. Page headers on /archives/ and /search/
+   --------------------------------------------------------------------------
+   These two templates only emit `.page-header` plus their own structures; the
+   `.archives-card` / `.search-hero` containers this sheet used before never
+   existed in the markup, so the pages sat straight on the artwork with no
+   surface and body text became unreadable over the snow highlights. The
+   templates now carry both classes; these rules give the real headers a pane
+   and keep the archive/search bodies legible.
+   ========================================================================== */
+
+.page-header.archives-card,
+.page-header.search-hero {
+  margin-top: clamp(1rem, 2.5vw, 1.8rem);
+  padding: clamp(1.2rem, 2.8vw, 1.9rem) clamp(1.2rem, 3vw, 2rem);
+  border: 1px solid var(--glass-hairline);
+  border-radius: var(--radius-lg);
+  /* Dense text lives here, so use the near-opaque reading surface. */
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(130%);
+  backdrop-filter: blur(var(--blur)) saturate(130%);
+  box-shadow: var(--shadow-lift);
+}
+
+.page-header.archives-card h1,
+.page-header.search-hero h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+
+/* The archive header carries an inline RSS <a> with a 23px svg; without a
+   line-height reset it opens a phantom second line under the title. */
+.page-header.archives-card h1 a {
+  display: inline-flex;
+  align-items: center;
+  color: var(--tertiary);
+  line-height: 1;
+}
+
+.page-header.archives-card h1 a:hover {
+  color: var(--ice);
+}
+
+.page-header.search-hero .post-meta {
+  display: none;
+}
+
+.page-header.search-hero h1 svg,
+.page-header.archives-card h1 svg {
+  color: var(--ice);
+}
+
+.page-header.archives-card .post-description,
+.page-header.search-hero .post-description {
+  margin-top: 0.5rem;
+  color: var(--secondary);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+/* The archive body is a long list; a single pane behind it keeps the artwork
+   visible at the gutter without letting article text cross the bright half. */
+.archives-year-group {
+  margin-top: 0.85rem;
+  padding: clamp(1rem, 2.4vw, 1.5rem) clamp(1.1rem, 2.6vw, 1.7rem);
+  border: 1px solid var(--glass-hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(130%);
+  backdrop-filter: blur(var(--blur)) saturate(130%);
+  box-shadow: var(--shadow-lift);
+}
+
+.archive-year-header a,
+.archive-month-header a {
+  color: var(--ice-bright);
+}
+
+.archive-year-header a:hover,
+.archive-month-header a:hover {
+  color: #fff;
+}
+
+.archive-count {
+  color: var(--tertiary);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.archive-entry {
+  position: relative;
+  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+  transition: background 150ms ease;
+}
+
+.archive-entry:hover {
+  background: rgba(143, 196, 239, 0.08);
+}
+
+.archive-entry-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 550;
+  color: var(--primary);
+}
+
+.archive-meta {
+  color: var(--tertiary);
+  font-size: 0.8rem;
+}
+
+/* /search/ --------------------------------------------------------------- */
+
+.searchbox {
+  margin-top: 0.9rem;
+  padding: clamp(1rem, 2.4vw, 1.5rem);
+  border: 1px solid var(--glass-hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(130%);
+  backdrop-filter: blur(var(--blur)) saturate(130%);
+  box-shadow: var(--shadow-lift);
+}
+
+.searchbox #searchInput {
+  border-radius: 12px;
+}
+
+#searchResults {
+  margin-top: 0.9rem;
+}
+
+.searchResults li {
+  margin-bottom: 0.4rem;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--glass-hairline);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.searchResults li:hover,
+.searchResults li.focus {
+  border-color: rgba(143, 196, 239, 0.32);
+  background: rgba(143, 196, 239, 0.08);
+}
+
+.searchResults li a,
+.searchResults li .search-result-title {
+  color: var(--primary);
+}
+
+/* ==========================================================================
+   14. Narrow screens
+   --------------------------------------------------------------------------
+   The base layer gives `.portal-btn { min-width: 9rem }`. Three fixed 144px
+   pills plus gaps cannot fit a 360–414px phone, so the row pushed past the
+   viewport and the whole page scrolled sideways. Below the phone breakpoint the
+   buttons share the row evenly instead of each demanding 9rem.
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  /* On phones the reading grid stacks the file tree above the article. With the
+     desktop cap (100vh − 100px) the tree alone filled the entire first screen,
+     so every article opened on a wall of links. Keep it to a glanceable panel. */
+  .knowledge-nav-panel,
+  .reading-toc {
+    max-height: 46vh;
+  }
+
+  .knowledge-nav {
+    position: static;
+  }
+
+  .main {
+    padding: 0 0.9rem;
+  }
+
+  .portal-actions {
+    gap: 0.5rem;
+  }
+
+  .portal-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0.7rem 0.5rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .portal-hero-copy h1 {
+    font-size: clamp(1.5rem, 6.4vw, 2rem);
+    line-height: 1.32;
+    letter-spacing: -0.01em;
+  }
+
+  .portal-hero-copy p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .portal-metrics strong {
+    font-size: 1.25rem;
+  }
+
+  .portal-section-heading {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  /* Long code lines must scroll inside their block, never widen the page. */
+  .md-content .highlight:not(table),
+  .md-content pre {
+    max-width: 100%;
+  }
+
+  .post-title,
+  .explorer-titlebar h1,
+  .page-header.archives-card h1,
+  .page-header.search-hero h1 {
+    font-size: clamp(1.35rem, 5.6vw, 1.8rem);
+  }
+}
+
+/* Frosted panes are expensive; when the OS says the user prefers more
+   contrast or no transparency, fall back to solid panels. */
+@media (prefers-reduced-transparency: reduce) {
+  .portal-hero,
+  .portal-section,
+  .explorer-header,
+  .explorer-table,
+  .post-header,
+  .post-content,
+  .knowledge-nav-panel,
+  .reading-toc,
+  .search-hero,
+  .search-result-card,
+  .post-entry,
+  .archives-card {
+    background: rgba(8, 15, 25, 0.94);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+
+/* ==========================================================================
+   Missing images
+   --------------------------------------------------------------------------
+   Some notes reference screenshots that were never copied into the vault. The
+   render hook emits this placeholder instead of an <img> so the reader sees a
+   named gap rather than a broken-image icon.
+   ========================================================================== */
+.md-img-missing {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.25rem 0;
+  padding: 0.28rem 0.6rem;
+  border: 1px dashed rgba(220, 192, 138, 0.45);
+  border-radius: 8px;
+  background: rgba(220, 192, 138, 0.08);
+  color: var(--gold);
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  line-height: 1.5;
+  word-break: break-all;
+}

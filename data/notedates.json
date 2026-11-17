@@ -1,0 +1,1414 @@
+{
+    "knowledge/04-tools-systems/kali/按使用领域整理/04-Pwn与二进制利用/gdb-multiarch.md":  {
+                                                                                  "mtime":  "2026-04-24 14:52",
+                                                                                  "date":  "2026-04-24T14:52:30+08:00"
+                                                                              },
+    "knowledge/01-competition/competitions/forensics/美亚21团体.md":  {
+                                                                      "mtime":  "2026-03-26 18:12",
+                                                                      "date":  "2026-03-26T18:12:42+08:00"
+                                                                  },
+    "knowledge/04-tools-systems/windows/总结.md":  {
+                                                     "mtime":  "2026-04-12 00:41",
+                                                     "date":  "2026-04-12T00:41:21+08:00"
+                                                 },
+    "knowledge/01-competition/competitions/forensics/exe取证总结.md":  {
+                                                                       "mtime":  "2026-04-24 14:21",
+                                                                       "date":  "2026-04-24T14:21:39+08:00"
+                                                                   },
+    "knowledge/class/1_2025MOE/动态/00-入门指北-hellopwn.md":  {
+                                                             "mtime":  "2026-10-28 11:57",
+                                                             "date":  "2026-10-28T11:57:04+08:00"
+                                                         },
+    "knowledge/01-competition/competitions/forensics/邮件取证.md":  {
+                                                                    "mtime":  "2026-04-24 15:07",
+                                                                    "date":  "2026-04-24T15:07:11+08:00"
+                                                                },
+    "knowledge/04-tools-systems/kali/file.md":  {
+                                                    "mtime":  "2026-04-12 00:36",
+                                                    "date":  "2026-04-12T00:36:55+08:00"
+                                                },
+    "knowledge/04-tools-systems/kali/按使用领域整理/04-Pwn与二进制利用/checksec.md":  {
+                                                                             "mtime":  "2026-04-24 14:52",
+                                                                             "date":  "2026-04-24T14:52:30+08:00"
+                                                                         },
+    "knowledge/00-handbook/tool/wordlists.md":  {
+                                                    "mtime":  "2026-04-03 00:11",
+                                                    "date":  "2026-04-03T00:11:21+08:00"
+                                                },
+    "knowledge/00-handbook/tool/gobuster.md":  {
+                                                   "mtime":  "2026-04-02 23:59",
+                                                   "date":  "2026-04-02T23:59:55+08:00"
+                                               },
+    "knowledge/04-tools-systems/kali/按使用领域整理/07-密码学与口令攻击/john-the-ripper.md":  {
+                                                                                   "mtime":  "2026-04-24 14:56",
+                                                                                   "date":  "2026-04-24T14:56:22+08:00"
+                                                                               },
+    "knowledge/04-tools-systems/windows/sqlmap-dev.md":  {
+                                                             "mtime":  "2026-04-12 00:37",
+                                                             "date":  "2026-04-12T00:37:39+08:00"
+                                                         },
+    "knowledge/04-tools-systems/kali/impacket-scripts.md":  {
+                                                                "mtime":  "2026-04-12 00:37",
+                                                                "date":  "2026-04-12T00:37:24+08:00"
+                                                            },
+    "knowledge/00-handbook/tool/hashid.md":  {
+                                                 "mtime":  "2026-04-03 00:08",
+                                                 "date":  "2026-04-03T00:08:59+08:00"
+                                             },
+    "knowledge/assets/img/assets/pwn/实验八_WEB攻防实验报告.md":  {
+                                                             "mtime":  "2026-06-15 14:41",
+                                                             "date":  "2026-06-15T14:41:35+08:00"
+                                                         },
+    "knowledge/00-handbook/tool/gdb.md":  {
+                                              "mtime":  "2026-04-03 00:03",
+                                              "date":  "2026-04-03T00:03:00+08:00"
+                                          },
+    "knowledge/04-tools-systems/kali/按使用领域整理/04-Pwn与二进制利用/ropgadget.md":  {
+                                                                              "mtime":  "2026-04-24 14:52",
+                                                                              "date":  "2026-04-24T14:52:30+08:00"
+                                                                          },
+    "knowledge/04-tools-systems/windows/Sandboxie-Plus.md":  {
+                                                                 "mtime":  "2026-04-12 00:37",
+                                                                 "date":  "2026-04-12T00:37:38+08:00"
+                                                             },
+    "knowledge/04-tools-systems/kali/按使用领域整理/05-逆向与移动安全/adb.md":  {
+                                                                      "mtime":  "2026-04-24 14:52",
+                                                                      "date":  "2026-04-24T14:52:30+08:00"
+                                                                  },
+    "knowledge/04-tools-systems/kali/rlwrap.md":  {
+                                                      "mtime":  "2026-04-12 00:37",
+                                                      "date":  "2026-04-12T00:37:33+08:00"
+                                                  },
+    "knowledge/04-tools-systems/kali/按使用领域整理/02-内网与AD/impacket-scripts.md":  {
+                                                                                 "mtime":  "2026-04-24 14:56",
+                                                                                 "date":  "2026-04-24T14:56:06+08:00"
+                                                                             },
+    "knowledge/01-competition/practice/web/nssctf/nssctf.md":  {
+                                                                   "mtime":  "2026-03-26 18:13",
+                                                                   "date":  "2026-03-26T18:13:00+08:00"
+                                                               },
+    "knowledge/04-tools-systems/kali/按使用领域整理/09-字典与资源库/wordlists.md":  {
+                                                                           "mtime":  "2026-04-24 14:52",
+                                                                           "date":  "2026-04-24T14:52:30+08:00"
+                                                                       },
+    "knowledge/04-tools-systems/kali/按使用领域整理/04-Pwn与二进制利用/one-gadget.md":  {
+                                                                               "mtime":  "2026-04-24 14:52",
+                                                                               "date":  "2026-04-24T14:52:30+08:00"
+                                                                           },
+    "knowledge/04-tools-systems/kali/jadx.md":  {
+                                                    "mtime":  "2026-04-12 00:37",
+                                                    "date":  "2026-04-12T00:37:24+08:00"
+                                                },
+    "knowledge/01-competition/competitions/forensics/2026平航杯.md":  {
+                                                                       "mtime":  "2026-04-15 10:52",
+                                                                       "date":  "2026-04-15T10:52:07+08:00"
+                                                                   },
+    "knowledge/04-tools-systems/kali/hashid.md":  {
+                                                      "mtime":  "2026-04-12 00:37",
+                                                      "date":  "2026-04-12T00:37:21+08:00"
+                                                  },
+    "knowledge/04-tools-systems/kali/checksec.md":  {
+                                                        "mtime":  "2026-04-12 00:36",
+                                                        "date":  "2026-04-12T00:36:55+08:00"
+                                                    },
+    "knowledge/01-competition/big-data/第二届大数据智能警务挑战赛.md":  {
+                                                               "mtime":  "2026-03-26 18:12",
+                                                               "date":  "2026-03-26T18:12:06+08:00"
+                                                           },
+    "knowledge/01-competition/practice/web/nssctf/CVE.md":  {
+                                                                "mtime":  "2026-04-15 10:51",
+                                                                "date":  "2026-04-15T10:51:11+08:00"
+                                                            },
+    "knowledge/00-handbook/tool/AwdPwnPatcher.md":  {
+                                                        "mtime":  "2026-03-26 18:10",
+                                                        "date":  "2026-03-26T18:10:55+08:00"
+                                                    },
+    "knowledge/04-tools-systems/kali/按使用领域整理/04-Pwn与二进制利用/rlwrap.md":  {
+                                                                           "mtime":  "2026-04-24 14:52",
+                                                                           "date":  "2026-04-24T14:52:30+08:00"
+                                                                       },
+    "knowledge/04-tools-systems/kali/按使用领域整理/01-Web渗透与接口测试/curl.md":  {
+                                                                          "mtime":  "2026-04-27 15:10",
+                                                                          "date":  "2026-04-27T15:10:35+08:00"
+                                                                      },
+    "knowledge/04-tools-systems/kali/john.md":  {
+                                                    "mtime":  "2026-04-12 00:37",
+                                                    "date":  "2026-04-12T00:37:25+08:00"
+                                                },
+    "knowledge/04-tools-systems/kali/按使用领域整理/04-Pwn与二进制利用/gdb.md":  {
+                                                                        "mtime":  "2026-04-24 14:52",
+                                                                        "date":  "2026-04-24T14:52:30+08:00"
+                                                                    },
+    "knowledge/00-handbook/tool/AwdPwnPatcherREADME.md":  {
+                                                              "mtime":  "2026-03-26 18:10",
+                                                              "date":  "2026-03-26T18:10:54+08:00"
+                                                          },
+    "knowledge/00-handbook/tool/socat.md":  {
+                                                "mtime":  "2026-04-03 00:03",
+                                                "date":  "2026-04-03T00:03:00+08:00"
+                                            },
+    "knowledge/00-handbook/比赛环境总览.md":  {
+                                            "mtime":  "2026-03-30 19:44",
+                                            "date":  "2026-03-30T19:44:12+08:00"
+                                        },
+    "knowledge/01-competition/practice/pwn/ctf-plus/misc.md":  {
+                                                                   "mtime":  "2026-03-26 18:13",
+                                                                   "date":  "2026-03-26T18:13:26+08:00"
+                                                               },
+    "knowledge/04-tools-systems/windows/7zr.md":  {
+                                                      "mtime":  "2026-04-12 00:37",
+                                                      "date":  "2026-04-12T00:37:40+08:00"
+                                                  },
+    "knowledge/00-handbook/tool/john.md":  {
+                                               "mtime":  "2026-04-03 00:08",
+                                               "date":  "2026-04-03T00:08:59+08:00"
+                                           },
+    "knowledge/01-competition/competitions/forensics/ssh.md":  {
+                                                                   "mtime":  "2026-04-24 14:14",
+                                                                   "date":  "2026-04-24T14:14:31+08:00"
+                                                               },
+    "knowledge/ctfshow/pwn/C-反编译对应.md":  {
+                                             "mtime":  "2026-03-26 18:13",
+                                             "date":  "2026-03-26T18:13:35+08:00"
+                                         },
+    "knowledge/04-tools-systems/kali/bloodhound.md":  {
+                                                          "mtime":  "2026-04-12 00:36",
+                                                          "date":  "2026-04-12T00:36:54+08:00"
+                                                      },
+    "knowledge/01-competition/competitions/forensics/美亚21个人.md":  {
+                                                                      "mtime":  "2026-03-26 18:12",
+                                                                      "date":  "2026-03-26T18:12:41+08:00"
+                                                                  },
+    "knowledge/04-tools-systems/kali/libimage-exiftool-perl.md":  {
+                                                                      "mtime":  "2026-04-12 00:37",
+                                                                      "date":  "2026-04-12T00:37:25+08:00"
+                                                                  },
+    "knowledge/04-tools-systems/windows/Dokany.md":  {
+                                                         "mtime":  "2026-04-12 00:37",
+                                                         "date":  "2026-04-12T00:37:37+08:00"
+                                                     },
+    "knowledge/00-handbook/tool/bloodhound.md":  {
+                                                     "mtime":  "2026-04-03 00:08",
+                                                     "date":  "2026-04-03T00:08:59+08:00"
+                                                 },
+    "knowledge/ctfshow/pwn/pwn学习.md":  {
+                                           "mtime":  "2026-06-15 14:41",
+                                           "date":  "2026-06-15T14:41:39+08:00"
+                                       },
+    "knowledge/class/1_2025MOE/静态/1_MOEctf.md":  {
+                                                     "mtime":  "2026-10-28 12:14",
+                                                     "date":  "2026-10-28T12:14:04+08:00"
+                                                 },
+    "knowledge/04-tools-systems/kali/patchelf.md":  {
+                                                        "mtime":  "2026-04-12 00:37",
+                                                        "date":  "2026-04-12T00:37:30+08:00"
+                                                    },
+    "knowledge/04-tools-systems/windows/环境变量挂载.md":  {
+                                                         "mtime":  "2026-04-12 00:41",
+                                                         "date":  "2026-04-12T00:41:21+08:00"
+                                                     },
+    "knowledge/04-tools-systems/kali/testdisk.md":  {
+                                                        "mtime":  "2026-04-12 00:37",
+                                                        "date":  "2026-04-12T00:37:36+08:00"
+                                                    },
+    "knowledge/00-handbook/tool/ldapsearch.md":  {
+                                                     "mtime":  "2026-04-03 00:08",
+                                                     "date":  "2026-04-03T00:08:59+08:00"
+                                                 },
+    "knowledge/00-handbook/tool/objdump.md":  {
+                                                  "mtime":  "2026-04-02 23:54",
+                                                  "date":  "2026-04-02T23:54:26+08:00"
+                                              },
+    "knowledge/01-competition/competitions/forensics/MeiyaCup2025Group_questions.md":  {
+                                                                                           "mtime":  "2026-04-24 14:37",
+                                                                                           "date":  "2026-04-24T14:37:48+08:00"
+                                                                                       },
+    "knowledge/04-tools-systems/kali/按使用领域整理/07-密码学与口令攻击/hydra.md":  {
+                                                                         "mtime":  "2026-04-27 15:13",
+                                                                         "date":  "2026-04-27T15:13:47+08:00"
+                                                                     },
+    "knowledge/00-handbook/tool/tshark.md":  {
+                                                 "mtime":  "2026-04-02 23:54",
+                                                 "date":  "2026-04-02T23:54:26+08:00"
+                                             },
+    "knowledge/04-tools-systems/kali/按使用领域整理/07-密码学与口令攻击/openssl.md":  {
+                                                                           "mtime":  "2026-04-24 14:52",
+                                                                           "date":  "2026-04-24T14:52:30+08:00"
+                                                                       },
+    "knowledge/04-tools-systems/kali/adb.md":  {
+                                                   "mtime":  "2026-04-12 00:36",
+                                                   "date":  "2026-04-12T00:36:54+08:00"
+                                               },
+    "knowledge/00-handbook/tool/curl.md":  {
+                                               "mtime":  "2026-04-02 23:54",
+                                               "date":  "2026-04-02T23:54:26+08:00"
+                                           },
+    "knowledge/04-tools-systems/windows/BongoCat.md":  {
+                                                           "mtime":  "2026-04-12 00:37",
+                                                           "date":  "2026-04-12T00:37:40+08:00"
+                                                       },
+    "knowledge/class/1_2025MOE/动态/04-ezshellcode.md":  {
+                                                           "mtime":  "2026-10-28 11:58",
+                                                           "date":  "2026-10-28T11:58:34+08:00"
+                                                       },
+    "knowledge/00-handbook/01-Web/Web渗透与利用.md":  {
+                                                     "mtime":  "2026-03-30 19:44",
+                                                     "date":  "2026-03-30T19:44:12+08:00"
+                                                 },
+    "knowledge/00-handbook/tool/nmap.md":  {
+                                               "mtime":  "2026-04-02 23:54",
+                                               "date":  "2026-04-02T23:54:26+08:00"
+                                           },
+    "knowledge/04-tools-systems/kali/wireguard-tools.md":  {
+                                                               "mtime":  "2026-04-12 00:37",
+                                                               "date":  "2026-04-12T00:37:37+08:00"
+                                                           },
+    "knowledge/04-tools-systems/kali/按使用领域整理/01-Web渗透与接口测试/sqlmap.md":  {
+                                                                            "mtime":  "2026-05-04 14:03",
+                                                                            "date":  "2026-05-04T14:03:15+08:00"
+                                                                        },
+    "knowledge/01-competition/competitions/forensics/25数证初赛.md":  {
+                                                                      "mtime":  "2026-05-07 21:18",
+                                                                      "date":  "2026-05-07T21:18:50+08:00"
+                                                                  },
+    "knowledge/02-awdp/02-awdp.md":  {
+                                         "mtime":  "2026-03-26 18:10",
+                                         "date":  "2026-03-26T18:10:51+08:00"
+                                     },
+    "knowledge/04-tools-systems/kali/总结.md":  {
+                                                  "mtime":  "2026-04-24 14:47",
+                                                  "date":  "2026-04-24T14:47:24+08:00"
+                                              },
+    "knowledge/04-tools-systems/kali/按使用领域整理/05-逆向与移动安全/file.md":  {
+                                                                       "mtime":  "2026-04-24 14:52",
+                                                                       "date":  "2026-04-24T14:52:30+08:00"
+                                                                   },
+    "knowledge/03-knowledge/网络攻防技术.md":  {
+                                             "mtime":  "2026-03-26 18:11",
+                                             "date":  "2026-03-26T18:11:20+08:00"
+                                         },
+    "knowledge/04-tools-systems/kali/yara.md":  {
+                                                    "mtime":  "2026-04-12 00:37",
+                                                    "date":  "2026-04-12T00:37:37+08:00"
+                                                },
+    "knowledge/00-handbook/tool/impacket-scripts.md":  {
+                                                           "mtime":  "2026-04-03 00:08",
+                                                           "date":  "2026-04-03T00:08:59+08:00"
+                                                       },
+    "knowledge/04-tools-systems/kali/按使用领域整理/03-网络扫描与隧道VPN/nmap.md":  {
+                                                                          "mtime":  "2026-07-12 19:20",
+                                                                          "date":  "2026-07-12T19:20:12+08:00"
+                                                                      },
+    "knowledge/00-handbook/tool/seclists.md":  {
+                                                   "mtime":  "2026-04-03 00:11",
+                                                   "date":  "2026-04-03T00:11:21+08:00"
+                                               },
+    "knowledge/00-handbook/tool/yara.md":  {
+                                               "mtime":  "2026-04-03 00:11",
+                                               "date":  "2026-04-03T00:11:21+08:00"
+                                           },
+    "knowledge/00-handbook/tool/openssl.md":  {
+                                                  "mtime":  "2026-04-02 23:54",
+                                                  "date":  "2026-04-02T23:54:26+08:00"
+                                              },
+    "knowledge/00-handbook/tool/PyLingual.md":  {
+                                                    "mtime":  "2026-04-08 20:24",
+                                                    "date":  "2026-04-08T20:24:20+08:00"
+                                                },
+    "knowledge/04-tools-systems/windows/LosslessCut.md":  {
+                                                              "mtime":  "2026-04-12 00:37",
+                                                              "date":  "2026-04-12T00:37:40+08:00"
+                                                          },
+    "knowledge/04-tools-systems/kali/objdump.md":  {
+                                                       "mtime":  "2026-04-12 00:37",
+                                                       "date":  "2026-04-12T00:37:30+08:00"
+                                                   },
+    "knowledge/04-tools-systems/kali/按使用领域整理/06-取证与流量分析/testdisk.md":  {
+                                                                           "mtime":  "2026-04-24 14:52",
+                                                                           "date":  "2026-04-24T14:52:30+08:00"
+                                                                       },
+    "knowledge/00-handbook/tool/hydra.md":  {
+                                                "mtime":  "2026-04-03 00:08",
+                                                "date":  "2026-04-03T00:08:59+08:00"
+                                            },
+    "knowledge/00-handbook/tool/readelf.md":  {
+                                                  "mtime":  "2026-04-02 23:54",
+                                                  "date":  "2026-04-02T23:54:26+08:00"
+                                              },
+    "knowledge/00-handbook/02-Pwn/Pwn利用与调试.md":  {
+                                                     "mtime":  "2026-03-30 19:44",
+                                                     "date":  "2026-03-30T19:44:12+08:00"
+                                                 },
+    "knowledge/04-tools-systems/windows/MemProcFS.md":  {
+                                                            "mtime":  "2026-04-12 00:37",
+                                                            "date":  "2026-04-12T00:37:37+08:00"
+                                                        },
+    "knowledge/04-tools-systems/kali/按使用领域整理/00-总览与环境/总结.md":  {
+                                                                   "mtime":  "2026-04-24 14:56",
+                                                                   "date":  "2026-04-24T14:56:03+08:00"
+                                                               },
+    "knowledge/01-competition/competitions/forensics/25上公决赛.md":  {
+                                                                      "mtime":  "2026-03-26 18:12",
+                                                                      "date":  "2026-03-26T18:12:56+08:00"
+                                                                  },
+    "knowledge/04-tools-systems/kali/按使用领域整理/02-内网与AD/README.md":  {
+                                                                       "mtime":  "2026-04-24 14:56",
+                                                                       "date":  "2026-04-24T14:56:16+08:00"
+                                                                   },
+    "knowledge/04-tools-systems/kali/seccomp-tools.md":  {
+                                                             "mtime":  "2026-04-12 00:37",
+                                                             "date":  "2026-04-12T00:37:34+08:00"
+                                                         },
+    "knowledge/04-tools-systems/kali/按使用领域整理/01-Web渗透与接口测试/feroxbuster.md":  {
+                                                                                 "mtime":  "2026-04-27 15:10",
+                                                                                 "date":  "2026-04-27T15:10:39+08:00"
+                                                                             },
+    "knowledge/04-tools-systems/kali/seclists.md":  {
+                                                        "mtime":  "2026-04-12 00:37",
+                                                        "date":  "2026-04-12T00:37:34+08:00"
+                                                    },
+    "knowledge/01-competition/competitions/ctf/青少年CTF2026S1.md":  {
+                                                                      "mtime":  "2026-03-26 18:14",
+                                                                      "date":  "2026-03-26T18:14:00+08:00"
+                                                                  },
+    "knowledge/ctfshow/pwn/pwn_stack_overflow_python_notes.md":  {
+                                                                     "mtime":  "2026-04-21 22:56",
+                                                                     "date":  "2026-04-21T22:56:42+08:00"
+                                                                 },
+    "knowledge/04-tools-systems/kali/按使用领域整理/06-取证与流量分析/the-sleuth-kit.md":  {
+                                                                                 "mtime":  "2026-04-24 14:52",
+                                                                                 "date":  "2026-04-24T14:52:30+08:00"
+                                                                             },
+    "knowledge/00-handbook/tool/responder.md":  {
+                                                    "mtime":  "2026-04-03 00:08",
+                                                    "date":  "2026-04-03T00:08:59+08:00"
+                                                },
+    "knowledge/04-tools-systems/kali/按使用领域整理/04-Pwn与二进制利用/seccomp-tools.md":  {
+                                                                                  "mtime":  "2026-04-24 14:52",
+                                                                                  "date":  "2026-04-24T14:52:30+08:00"
+                                                                              },
+    "knowledge/04-tools-systems/kali/按使用领域整理/07-密码学与口令攻击/hashid.md":  {
+                                                                          "mtime":  "2026-04-24 14:56",
+                                                                          "date":  "2026-04-24T14:56:17+08:00"
+                                                                      },
+    "knowledge/04-tools-systems/kali/按使用领域整理/08-通用脚本与系统运维/python3.md":  {
+                                                                            "mtime":  "2026-04-24 14:52",
+                                                                            "date":  "2026-04-24T14:52:30+08:00"
+                                                                        },
+    "knowledge/ctfshow/CTF_靶场通用解题流程.md":  {
+                                              "mtime":  "2026-07-12 18:53",
+                                              "date":  "2026-07-12T18:53:59+08:00"
+                                          },
+    "knowledge/01-competition/competitions/forensics/GRUB说明.md":  {
+                                                                      "mtime":  "2026-05-05 20:17",
+                                                                      "date":  "2026-05-05T20:17:54+08:00"
+                                                                  },
+    "knowledge/01-competition/competitions/forensics/平航24个人.md":  {
+                                                                      "mtime":  "2026-03-26 18:12",
+                                                                      "date":  "2026-03-26T18:12:44+08:00"
+                                                                  },
+    "knowledge/04-tools-systems/kali/按使用领域整理/06-取证与流量分析/foremost.md":  {
+                                                                           "mtime":  "2026-04-24 14:52",
+                                                                           "date":  "2026-04-24T14:52:30+08:00"
+                                                                       },
+    "knowledge/04-tools-systems/windows/pyinstxtractor.md":  {
+                                                                 "mtime":  "2026-04-12 00:37",
+                                                                 "date":  "2026-04-12T00:37:37+08:00"
+                                                             },
+    "knowledge/04-tools-systems/windows/malcat.md":  {
+                                                         "mtime":  "2026-04-12 00:37",
+                                                         "date":  "2026-04-12T00:37:37+08:00"
+                                                     },
+    "knowledge/04-tools-systems/windows/Arsenal-Image-Mounter.md":  {
+                                                                        "mtime":  "2026-04-12 00:37",
+                                                                        "date":  "2026-04-12T00:37:37+08:00"
+                                                                    },
+    "knowledge/01-competition/competitions/ctf/香港ai.md":  {
+                                                              "mtime":  "2026-07-04 18:41",
+                                                              "date":  "2026-07-04T18:41:16+08:00"
+                                                          },
+    "knowledge/04-tools-systems/kali/按使用领域整理/07-密码学与口令攻击/hashcat.md":  {
+                                                                           "mtime":  "2026-04-27 15:13",
+                                                                           "date":  "2026-04-27T15:13:55+08:00"
+                                                                       },
+    "knowledge/04-tools-systems/kali/按使用领域整理/03-网络扫描与隧道VPN/openvpn.md":  {
+                                                                             "mtime":  "2026-04-24 14:52",
+                                                                             "date":  "2026-04-24T14:52:30+08:00"
+                                                                         },
+    "knowledge/01-competition/practice/web/nssctf/pwntools 常用命令速查表.md":  {
+                                                                             "mtime":  "2026-05-10 22:25",
+                                                                             "date":  "2026-05-10T22:25:49+08:00"
+                                                                         },
+    "knowledge/00-handbook/tool/systemctl.md":  {
+                                                    "mtime":  "2026-04-03 00:08",
+                                                    "date":  "2026-04-03T00:08:59+08:00"
+                                                },
+    "knowledge/00-handbook/tool/feroxbuster.md":  {
+                                                      "mtime":  "2026-04-02 23:59",
+                                                      "date":  "2026-04-02T23:59:55+08:00"
+                                                  },
+    "knowledge/ctfshow/stega.md":  {
+                                       "mtime":  "2026-03-26 18:13",
+                                       "date":  "2026-03-26T18:13:37+08:00"
+                                   },
+    "knowledge/04-tools-systems/kali/按使用领域整理/06-取证与流量分析/tshark.md":  {
+                                                                         "mtime":  "2026-04-24 14:52",
+                                                                         "date":  "2026-04-24T14:52:30+08:00"
+                                                                     },
+    "knowledge/04-tools-systems/kali/hashcat.md":  {
+                                                       "mtime":  "2026-04-12 00:37",
+                                                       "date":  "2026-04-12T00:37:20+08:00"
+                                                   },
+    "knowledge/00-handbook/tool/seccomp-tools.md":  {
+                                                        "mtime":  "2026-04-05 17:04",
+                                                        "date":  "2026-04-05T17:04:49+08:00"
+                                                    },
+    "knowledge/04-tools-systems/kali/dirsearch.md":  {
+                                                         "mtime":  "2026-04-12 00:36",
+                                                         "date":  "2026-04-12T00:36:55+08:00"
+                                                     },
+    "knowledge/01-competition/competitions/forensics/美亚22团体.md":  {
+                                                                      "mtime":  "2026-03-26 18:12",
+                                                                      "date":  "2026-03-26T18:12:42+08:00"
+                                                                  },
+    "knowledge/04-tools-systems/kali/按使用领域整理/04-Pwn与二进制利用/readelf.md":  {
+                                                                            "mtime":  "2026-04-24 14:52",
+                                                                            "date":  "2026-04-24T14:52:30+08:00"
+                                                                        },
+    "knowledge/00-handbook/tool/rlwrap.md":  {
+                                                 "mtime":  "2026-04-03 00:11",
+                                                 "date":  "2026-04-03T00:11:21+08:00"
+                                             },
+    "knowledge/04-tools-systems/windows/commix.md":  {
+                                                         "mtime":  "2026-04-12 00:37",
+                                                         "date":  "2026-04-12T00:37:38+08:00"
+                                                     },
+    "knowledge/00-handbook/tool/httpie.md":  {
+                                                 "mtime":  "2026-04-02 23:59",
+                                                 "date":  "2026-04-02T23:59:55+08:00"
+                                             },
+    "knowledge/00-handbook/tool/foremost.md":  {
+                                                   "mtime":  "2026-04-03 00:11",
+                                                   "date":  "2026-04-03T00:11:21+08:00"
+                                               },
+    "knowledge/04-tools-systems/kali/libc-database使用说明.md":  {
+                                                                 "mtime":  "2026-04-16 22:17",
+                                                                 "date":  "2026-04-16T22:17:20+08:00"
+                                                             },
+    "knowledge/04-tools-systems/windows/D_Safe.md":  {
+                                                         "mtime":  "2026-04-12 00:37",
+                                                         "date":  "2026-04-12T00:37:40+08:00"
+                                                     },
+    "knowledge/00-handbook/tool/file.md":  {
+                                               "mtime":  "2026-04-03 00:11",
+                                               "date":  "2026-04-03T00:11:21+08:00"
+                                           },
+    "knowledge/04-tools-systems/kali/按使用领域整理/06-取证与流量分析/wireshark.md":  {
+                                                                            "mtime":  "2026-04-24 14:52",
+                                                                            "date":  "2026-04-24T14:52:30+08:00"
+                                                                        },
+    "knowledge/01-competition/competitions/ctf/2025上公ctf.md":  {
+                                                                   "mtime":  "2026-03-26 18:15",
+                                                                   "date":  "2026-03-26T18:15:31+08:00"
+                                                               },
+    "knowledge/00-handbook/07-Crypto-口令/Crypto与口令.md":  {
+                                                            "mtime":  "2026-03-30 19:44",
+                                                            "date":  "2026-03-30T19:44:12+08:00"
+                                                        },
+    "knowledge/01-competition/practice/web/nssctf/web.md":  {
+                                                                "mtime":  "2026-10-03 16:07",
+                                                                "date":  "2026-10-03T16:07:39+08:00"
+                                                            },
+    "knowledge/04-tools-systems/kali/wireshark.md":  {
+                                                         "mtime":  "2026-04-12 00:37",
+                                                         "date":  "2026-04-12T00:37:37+08:00"
+                                                     },
+    "knowledge/00-handbook/tool/patchelf.md":  {
+                                                   "mtime":  "2026-04-03 00:03",
+                                                   "date":  "2026-04-03T00:03:00+08:00"
+                                               },
+    "knowledge/00-handbook/06-AWDP-流量与加固/AWDP流量与加固.md":  {
+                                                             "mtime":  "2026-03-30 19:44",
+                                                             "date":  "2026-03-30T19:44:12+08:00"
+                                                         },
+    "knowledge/01-competition/competitions/ctf/VNCTF2026.md":  {
+                                                                   "mtime":  "2026-03-26 18:14",
+                                                                   "date":  "2026-03-26T18:14:01+08:00"
+                                                               },
+    "knowledge/04-tools-systems/windows/sleuthkit.md":  {
+                                                            "mtime":  "2026-04-12 00:37",
+                                                            "date":  "2026-04-12T00:37:38+08:00"
+                                                        },
+    "knowledge/04-tools-systems/kali/nmap.md":  {
+                                                    "mtime":  "2026-04-12 00:37",
+                                                    "date":  "2026-04-12T00:37:30+08:00"
+                                                },
+    "knowledge/04-tools-systems/kali/按使用领域整理/05-逆向与移动安全/apktool.md":  {
+                                                                          "mtime":  "2026-04-24 14:52",
+                                                                          "date":  "2026-04-24T14:52:30+08:00"
+                                                                      },
+    "knowledge/00-handbook/tool/Exeinfo_PE_中文使用说明.md":  {
+                                                            "mtime":  "2026-04-08 21:09",
+                                                            "date":  "2026-04-08T21:09:51+08:00"
+                                                        },
+    "knowledge/class/1_2025MOE/动态/05-认识libc.md":  {
+                                                      "mtime":  "2026-10-28 11:58",
+                                                      "date":  "2026-10-28T11:58:52+08:00"
+                                                  },
+    "knowledge/04-tools-systems/kali/gdb.md":  {
+                                                   "mtime":  "2026-04-12 00:36",
+                                                   "date":  "2026-04-12T00:36:56+08:00"
+                                               },
+    "knowledge/04-tools-systems/kali/按使用领域整理/06-取证与流量分析/pdfid.md":  {
+                                                                        "mtime":  "2026-04-24 14:49",
+                                                                        "date":  "2026-04-24T14:49:23+08:00"
+                                                                    },
+    "knowledge/04-tools-systems/kali/ffuf.md":  {
+                                                    "mtime":  "2026-04-12 00:36",
+                                                    "date":  "2026-04-12T00:36:55+08:00"
+                                                },
+    "knowledge/04-tools-systems/kali/按使用领域整理/05-逆向与移动安全/strings.md":  {
+                                                                          "mtime":  "2026-04-24 14:52",
+                                                                          "date":  "2026-04-24T14:52:30+08:00"
+                                                                      },
+    "knowledge/04-tools-systems/windows/DIE.md":  {
+                                                      "mtime":  "2026-04-12 00:37",
+                                                      "date":  "2026-04-12T00:37:37+08:00"
+                                                  },
+    "knowledge/ctfshow/crypto.md":  {
+                                        "mtime":  "2026-03-26 18:13",
+                                        "date":  "2026-03-26T18:13:36+08:00"
+                                    },
+    "knowledge/04-tools-systems/kali/按使用领域整理/08-通用脚本与系统运维/README.md":  {
+                                                                           "mtime":  "2026-04-24 14:52",
+                                                                           "date":  "2026-04-24T14:52:30+08:00"
+                                                                       },
+    "knowledge/ctfshow/pwn/IDA反编译失败情况总结.md":  {
+                                                  "mtime":  "2026-04-22 17:52",
+                                                  "date":  "2026-04-22T17:52:18+08:00"
+                                              },
+    "knowledge/00-handbook/tool/adb.md":  {
+                                              "mtime":  "2026-04-03 00:11",
+                                              "date":  "2026-04-03T00:11:21+08:00"
+                                          },
+    "knowledge/00-handbook/tool/ROPgadget.md":  {
+                                                    "mtime":  "2026-04-06 23:00",
+                                                    "date":  "2026-04-06T23:00:28+08:00"
+                                                },
+    "knowledge/01-competition/competitions/forensics/XD_Forensics_writeups题目合集.md":  {
+                                                                                         "mtime":  "2026-04-30 20:10",
+                                                                                         "date":  "2026-04-30T20:10:01+08:00"
+                                                                                     },
+    "knowledge/02-awdp/AWDPweb课程讲义.md":  {
+                                             "mtime":  "2026-03-26 18:10",
+                                             "date":  "2026-03-26T18:10:52+08:00"
+                                         },
+    "knowledge/04-tools-systems/kali/openssl.md":  {
+                                                       "mtime":  "2026-04-12 00:37",
+                                                       "date":  "2026-04-12T00:37:30+08:00"
+                                                   },
+    "knowledge/01-competition/competitions/ctf/26黄河流域.md":  {
+                                                                "mtime":  "2026-06-11 12:25",
+                                                                "date":  "2026-06-11T12:25:36+08:00"
+                                                            },
+    "knowledge/04-tools-systems/kali/按使用领域整理/02-内网与AD/smbclient.md":  {
+                                                                          "mtime":  "2026-04-24 14:52",
+                                                                          "date":  "2026-04-24T14:52:30+08:00"
+                                                                      },
+    "knowledge/ctfshow/web/XSS学习靶场1.md":  {
+                                              "mtime":  "2026-06-21 23:51",
+                                              "date":  "2026-06-21T23:51:48+08:00"
+                                          },
+    "knowledge/00-handbook/tool/jadx.md":  {
+                                               "mtime":  "2026-04-03 00:11",
+                                               "date":  "2026-04-03T00:11:21+08:00"
+                                           },
+    "knowledge/ctfshow/pwn/GDB常用命令.md":  {
+                                             "mtime":  "2026-05-26 22:20",
+                                             "date":  "2026-05-26T22:20:53+08:00"
+                                         },
+    "knowledge/01-competition/competitions/ctf/polaris.md":  {
+                                                                 "mtime":  "2026-03-29 14:52",
+                                                                 "date":  "2026-03-29T14:52:37+08:00"
+                                                             },
+    "knowledge/04-tools-systems/windows/libc-offset-utools-plugin.md":  {
+                                                                            "mtime":  "2026-04-12 00:37",
+                                                                            "date":  "2026-04-12T00:37:40+08:00"
+                                                                        },
+    "knowledge/04-tools-systems/kali/socat.md":  {
+                                                     "mtime":  "2026-04-12 00:37",
+                                                     "date":  "2026-04-12T00:37:35+08:00"
+                                                 },
+    "knowledge/04-tools-systems/kali/按使用领域整理/04-Pwn与二进制利用/libc-database.md":  {
+                                                                                  "mtime":  "2026-04-24 14:52",
+                                                                                  "date":  "2026-04-24T14:52:30+08:00"
+                                                                              },
+    "knowledge/04-tools-systems/windows/AIM_diff.md":  {
+                                                           "mtime":  "2026-04-12 00:37",
+                                                           "date":  "2026-04-12T00:37:37+08:00"
+                                                       },
+    "knowledge/01-competition/competitions/ctf/ctf.md":  {
+                                                             "mtime":  "2026-06-11 12:25",
+                                                             "date":  "2026-06-11T12:25:36+08:00"
+                                                         },
+    "knowledge/04-tools-systems/kali/tshark.md":  {
+                                                      "mtime":  "2026-04-12 00:37",
+                                                      "date":  "2026-04-12T00:37:36+08:00"
+                                                  },
+    "knowledge/00-handbook/09-AWD/awd-pwn-patch-guide.md":  {
+                                                                "mtime":  "2026-09-13 08:21",
+                                                                "date":  "2026-09-13T08:21:10+08:00"
+                                                            },
+    "knowledge/04-tools-systems/kali/radare2.md":  {
+                                                       "mtime":  "2026-04-12 00:37",
+                                                       "date":  "2026-04-12T00:37:33+08:00"
+                                                   },
+    "knowledge/04-tools-systems/kali/burpsuite.md":  {
+                                                         "mtime":  "2026-04-12 00:36",
+                                                         "date":  "2026-04-12T00:36:54+08:00"
+                                                     },
+    "knowledge/04-tools-systems/kali/按使用领域整理/04-Pwn与二进制利用/patchelf.md":  {
+                                                                             "mtime":  "2026-04-24 14:52",
+                                                                             "date":  "2026-04-24T14:52:30+08:00"
+                                                                         },
+    "knowledge/00-handbook/tool/hash-identifier.md":  {
+                                                          "mtime":  "2026-04-03 00:08",
+                                                          "date":  "2026-04-03T00:08:59+08:00"
+                                                      },
+    "knowledge/04-tools-systems/kali/hydra.md":  {
+                                                     "mtime":  "2026-04-12 00:37",
+                                                     "date":  "2026-04-12T00:37:21+08:00"
+                                                 },
+    "knowledge/03-knowledge/智能体.md":  {
+                                          "mtime":  "2026-03-26 18:11",
+                                          "date":  "2026-03-26T18:11:53+08:00"
+                                      },
+    "knowledge/04-tools-systems/windows/binwalk.md":  {
+                                                          "mtime":  "2026-04-12 00:37",
+                                                          "date":  "2026-04-12T00:37:37+08:00"
+                                                      },
+    "knowledge/04-tools-systems/kali/foremost.md":  {
+                                                        "mtime":  "2026-04-12 00:36",
+                                                        "date":  "2026-04-12T00:36:55+08:00"
+                                                    },
+    "knowledge/04-tools-systems/kali/按使用领域整理/README.md":  {
+                                                              "mtime":  "2026-04-24 14:53",
+                                                              "date":  "2026-04-24T14:53:41+08:00"
+                                                          },
+    "knowledge/04-tools-systems/windows/ExplorerTabUtility.md":  {
+                                                                     "mtime":  "2026-04-12 00:37",
+                                                                     "date":  "2026-04-12T00:37:40+08:00"
+                                                                 },
+    "knowledge/ctfshow/web/web入门.md":  {
+                                           "mtime":  "2026-10-26 15:22",
+                                           "date":  "2026-10-26T15:22:38+08:00"
+                                       },
+    "knowledge/00-handbook/tool/sqlmap.md":  {
+                                                 "mtime":  "2026-10-26 00:59",
+                                                 "date":  "2026-10-26T00:59:00+08:00"
+                                             },
+    "knowledge/class/1_2025MOE/动态/03-EZtext.md":  {
+                                                      "mtime":  "2026-10-28 11:58",
+                                                      "date":  "2026-10-28T11:58:34+08:00"
+                                                  },
+    "knowledge/04-tools-systems/kali/netexec.md":  {
+                                                       "mtime":  "2026-04-12 00:37",
+                                                       "date":  "2026-04-12T00:37:29+08:00"
+                                                   },
+    "knowledge/04-tools-systems/windows/血瞳插件.md":  {
+                                                       "mtime":  "2026-04-12 00:37",
+                                                       "date":  "2026-04-12T00:37:40+08:00"
+                                                   },
+    "knowledge/04-tools-systems/kali/按使用领域整理/06-取证与流量分析/README.md":  {
+                                                                         "mtime":  "2026-04-24 14:53",
+                                                                         "date":  "2026-04-24T14:53:41+08:00"
+                                                                     },
+    "knowledge/04-tools-systems/kali/按使用领域整理/03-网络扫描与隧道VPN/ss.md":  {
+                                                                        "mtime":  "2026-04-24 14:52",
+                                                                        "date":  "2026-04-24T14:52:30+08:00"
+                                                                    },
+    "knowledge/00-handbook/tool/netexec.md":  {
+                                                  "mtime":  "2026-04-03 00:08",
+                                                  "date":  "2026-04-03T00:08:59+08:00"
+                                              },
+    "knowledge/04-tools-systems/windows/焚靖.md":  {
+                                                     "mtime":  "2026-04-12 00:37",
+                                                     "date":  "2026-04-12T00:37:40+08:00"
+                                                 },
+    "knowledge/04-tools-systems/kali/按使用领域整理/01-Web渗透与接口测试/dirsearch.md":  {
+                                                                               "mtime":  "2026-09-13 12:00",
+                                                                               "date":  "2026-09-13T12:00:02+08:00"
+                                                                           },
+    "knowledge/00-handbook/tool/openvpn.md":  {
+                                                  "mtime":  "2026-04-03 00:08",
+                                                  "date":  "2026-04-03T00:08:59+08:00"
+                                              },
+    "knowledge/04-tools-systems/windows/dalfox.md":  {
+                                                         "mtime":  "2026-04-12 00:37",
+                                                         "date":  "2026-04-12T00:37:38+08:00"
+                                                     },
+    "knowledge/02-awdp/awdp-pwn.md":  {
+                                          "mtime":  "2026-03-26 18:10",
+                                          "date":  "2026-03-26T18:10:53+08:00"
+                                      },
+    "knowledge/00-handbook/tool/xxd.md":  {
+                                              "mtime":  "2026-04-03 00:04",
+                                              "date":  "2026-04-03T00:04:00+08:00"
+                                          },
+    "knowledge/00-handbook/05-AD-内网/AD与内网渗透.md":  {
+                                                      "mtime":  "2026-03-30 19:44",
+                                                      "date":  "2026-03-30T19:44:12+08:00"
+                                                  },
+    "knowledge/04-tools-systems/kali/responder.md":  {
+                                                         "mtime":  "2026-04-12 00:37",
+                                                         "date":  "2026-04-12T00:37:33+08:00"
+                                                     },
+    "knowledge/04-tools-systems/kali/按使用领域整理/05-逆向与移动安全/jadx.md":  {
+                                                                       "mtime":  "2026-04-24 14:52",
+                                                                       "date":  "2026-04-24T14:52:30+08:00"
+                                                                   },
+    "knowledge/04-tools-systems/kali/wordlists.md":  {
+                                                         "mtime":  "2026-04-12 00:37",
+                                                         "date":  "2026-04-12T00:37:37+08:00"
+                                                     },
+    "knowledge/01-competition/competitions/forensics/美亚23个人.md":  {
+                                                                      "mtime":  "2026-03-26 18:12",
+                                                                      "date":  "2026-03-26T18:12:43+08:00"
+                                                                  },
+    "knowledge/01-competition/competitions/forensics/25盘古石取证初赛.md":  {
+                                                                         "mtime":  "2026-04-29 21:51",
+                                                                         "date":  "2026-04-29T21:51:01+08:00"
+                                                                     },
+    "knowledge/04-tools-systems/kali/按使用领域整理/03-网络扫描与隧道VPN/wireguard-tools.md":  {
+                                                                                     "mtime":  "2026-04-24 14:52",
+                                                                                     "date":  "2026-04-24T14:52:30+08:00"
+                                                                                 },
+    "knowledge/01-competition/competitions/ctf/isctf.md":  {
+                                                               "mtime":  "2026-03-26 18:13",
+                                                               "date":  "2026-03-26T18:13:37+08:00"
+                                                           },
+    "knowledge/00-handbook/tool/journalctl.md":  {
+                                                     "mtime":  "2026-04-03 00:08",
+                                                     "date":  "2026-04-03T00:08:59+08:00"
+                                                 },
+    "knowledge/04-tools-systems/kali/按使用领域整理/06-取证与流量分析/binwalk.md":  {
+                                                                          "mtime":  "2026-05-10 19:15",
+                                                                          "date":  "2026-05-10T19:15:15+08:00"
+                                                                      },
+    "knowledge/00-handbook/tool/libimage-exiftool-perl.md":  {
+                                                                 "mtime":  "2026-04-03 00:11",
+                                                                 "date":  "2026-04-03T00:11:21+08:00"
+                                                             },
+    "knowledge/04-tools-systems/kali/按使用领域整理/06-取证与流量分析/tcpdump.md":  {
+                                                                          "mtime":  "2026-04-24 14:52",
+                                                                          "date":  "2026-04-24T14:52:30+08:00"
+                                                                      },
+    "knowledge/ctfshow/web/WEB.md":  {
+                                         "mtime":  "2026-06-17 14:40",
+                                         "date":  "2026-06-17T14:40:43+08:00"
+                                     },
+    "knowledge/04-tools-systems/kali/按使用领域整理/03-网络扫描与隧道VPN/socat.md":  {
+                                                                           "mtime":  "2026-04-24 14:52",
+                                                                           "date":  "2026-04-24T14:52:30+08:00"
+                                                                       },
+    "knowledge/01-competition/practice/pwn/ctf-plus/ctf-plus.md":  {
+                                                                       "mtime":  "2026-03-26 18:24",
+                                                                       "date":  "2026-03-26T18:24:26+08:00"
+                                                                   },
+    "knowledge/ctfshow/ctfshow.md":  {
+                                         "mtime":  "2026-10-28 11:37",
+                                         "date":  "2026-10-28T11:37:40+08:00"
+                                     },
+    "knowledge/03-knowledge/流量分析.md":  {
+                                           "mtime":  "2026-03-26 18:13",
+                                           "date":  "2026-03-26T18:13:00+08:00"
+                                       },
+    "knowledge/04-tools-systems/kali/按使用领域整理/08-通用脚本与系统运维/systemctl.md":  {
+                                                                              "mtime":  "2026-04-24 14:52",
+                                                                              "date":  "2026-04-24T14:52:30+08:00"
+                                                                          },
+    "knowledge/00-handbook/tool/gdb-multiarch.md":  {
+                                                        "mtime":  "2026-04-03 00:11",
+                                                        "date":  "2026-04-03T00:11:21+08:00"
+                                                    },
+    "knowledge/01-competition/big-data/big-data.md":  {
+                                                          "mtime":  "2026-03-26 18:11",
+                                                          "date":  "2026-03-26T18:11:54+08:00"
+                                                      },
+    "knowledge/04-tools-systems/windows/SSH-Terrapin-Attack.md":  {
+                                                                      "mtime":  "2026-04-12 00:37",
+                                                                      "date":  "2026-04-12T00:37:40+08:00"
+                                                                  },
+    "knowledge/04-tools-systems/kali/ldapsearch.md":  {
+                                                          "mtime":  "2026-04-12 00:37",
+                                                          "date":  "2026-04-12T00:37:25+08:00"
+                                                      },
+    "knowledge/00-handbook/tool/checksec.md":  {
+                                                   "mtime":  "2026-04-03 00:11",
+                                                   "date":  "2026-04-03T00:11:21+08:00"
+                                               },
+    "knowledge/ctfshow/pwn/ROPgadget.md":  {
+                                               "mtime":  "2026-04-06 23:00",
+                                               "date":  "2026-04-06T23:00:28+08:00"
+                                           },
+    "knowledge/00-handbook/tool/tcpdump.md":  {
+                                                  "mtime":  "2026-04-03 00:12",
+                                                  "date":  "2026-04-03T00:12:10+08:00"
+                                              },
+    "knowledge/ctfshow/pwn/pwn基础知识.md":  {
+                                             "mtime":  "2026-04-14 19:49",
+                                             "date":  "2026-04-14T19:49:17+08:00"
+                                         },
+    "knowledge/00-handbook/tool/binwalk.md":  {
+                                                  "mtime":  "2026-04-03 00:11",
+                                                  "date":  "2026-04-03T00:11:21+08:00"
+                                              },
+    "knowledge/00-handbook/tool/ffuf.md":  {
+                                               "mtime":  "2026-04-02 23:59",
+                                               "date":  "2026-04-02T23:59:55+08:00"
+                                           },
+    "knowledge/04-tools-systems/windows/hashcat.md":  {
+                                                          "mtime":  "2026-04-12 00:37",
+                                                          "date":  "2026-04-12T00:37:37+08:00"
+                                                      },
+    "knowledge/04-tools-systems/kali/按使用领域整理/06-取证与流量分析/journalctl.md":  {
+                                                                             "mtime":  "2026-04-24 14:52",
+                                                                             "date":  "2026-04-24T14:52:30+08:00"
+                                                                         },
+    "knowledge/04-tools-systems/windows/Gopherus.md":  {
+                                                           "mtime":  "2026-04-12 00:37",
+                                                           "date":  "2026-04-12T00:37:38+08:00"
+                                                       },
+    "knowledge/04-tools-systems/kali/journalctl.md":  {
+                                                          "mtime":  "2026-04-12 00:37",
+                                                          "date":  "2026-04-12T00:37:25+08:00"
+                                                      },
+    "knowledge/04-tools-systems/kali/binwalk.md":  {
+                                                       "mtime":  "2026-04-24 14:59",
+                                                       "date":  "2026-04-24T14:59:50+08:00"
+                                                   },
+    "knowledge/04-tools-systems/kali/按使用领域整理/05-逆向与移动安全/xxd.md":  {
+                                                                      "mtime":  "2026-04-24 14:52",
+                                                                      "date":  "2026-04-24T14:52:30+08:00"
+                                                                  },
+    "knowledge/00-handbook/tool/burpsuite.md":  {
+                                                    "mtime":  "2026-04-02 23:59",
+                                                    "date":  "2026-04-02T23:59:55+08:00"
+                                                },
+    "knowledge/04-tools-systems/kali/sqlmap.md":  {
+                                                      "mtime":  "2026-04-12 00:37",
+                                                      "date":  "2026-04-12T00:37:35+08:00"
+                                                  },
+    "knowledge/04-tools-systems/kali/python3.md":  {
+                                                       "mtime":  "2026-04-12 00:37",
+                                                       "date":  "2026-04-12T00:37:33+08:00"
+                                                   },
+    "knowledge/04-tools-systems/kali/按使用领域整理/00-总览与环境/README.md":  {
+                                                                       "mtime":  "2026-04-24 14:56",
+                                                                       "date":  "2026-04-24T14:56:05+08:00"
+                                                                   },
+    "knowledge/04-tools-systems/kali/ROPgadget 1.md":  {
+                                                           "mtime":  "2026-04-06 23:00",
+                                                           "date":  "2026-04-06T23:00:28+08:00"
+                                                       },
+    "knowledge/04-tools-systems/windows/awdp-user-vpnfile1-30.md":  {
+                                                                        "mtime":  "2026-04-12 00:37",
+                                                                        "date":  "2026-04-12T00:37:40+08:00"
+                                                                    },
+    "knowledge/04-tools-systems/kali/按使用领域整理/01-Web渗透与接口测试/wfuzz.md":  {
+                                                                           "mtime":  "2026-04-24 14:52",
+                                                                           "date":  "2026-04-24T14:52:30+08:00"
+                                                                       },
+    "knowledge/04-tools-systems/kali/按使用领域整理/03-网络扫描与隧道VPN/README.md":  {
+                                                                            "mtime":  "2026-04-24 14:52",
+                                                                            "date":  "2026-04-24T14:52:30+08:00"
+                                                                        },
+    "knowledge/01-competition/competitions/forensics/25fic决赛.md":  {
+                                                                       "mtime":  "2026-05-06 21:14",
+                                                                       "date":  "2026-05-06T21:14:42+08:00"
+                                                                   },
+    "knowledge/04-tools-systems/windows/nuclei.md":  {
+                                                         "mtime":  "2026-04-12 00:37",
+                                                         "date":  "2026-04-12T00:37:38+08:00"
+                                                     },
+    "knowledge/00-handbook/tool/pyinstxtractor.md":  {
+                                                         "mtime":  "2026-04-08 20:27",
+                                                         "date":  "2026-04-08T20:27:34+08:00"
+                                                     },
+    "knowledge/01-competition/practice/web/java反序列化/java反序列化配套题WP.md":  {
+                                                                            "mtime":  "2026-07-22 14:54",
+                                                                            "date":  "2026-07-22T14:54:37+08:00"
+                                                                        },
+    "knowledge/00-handbook/tool/wireguard-tools.md":  {
+                                                          "mtime":  "2026-04-03 00:08",
+                                                          "date":  "2026-04-03T00:08:59+08:00"
+                                                      },
+    "knowledge/03-knowledge/pandas使用方法.md":  {
+                                                 "mtime":  "2026-05-14 12:36",
+                                                 "date":  "2026-05-14T12:36:13+08:00"
+                                             },
+    "knowledge/04-tools-systems/kali/按使用领域整理/00-总览与环境/环境变量挂载.md":  {
+                                                                       "mtime":  "2026-04-24 14:56",
+                                                                       "date":  "2026-04-24T14:56:03+08:00"
+                                                                   },
+    "knowledge/01-competition/practice/web/java反序列化/java-deserialization-lab.md":  {
+                                                                                       "mtime":  "2026-10-22 16:32",
+                                                                                       "date":  "2026-10-22T16:32:32+08:00"
+                                                                                   },
+    "knowledge/04-tools-systems/windows/ngrok.md":  {
+                                                        "mtime":  "2026-04-12 00:37",
+                                                        "date":  "2026-04-12T00:37:38+08:00"
+                                                    },
+    "knowledge/04-tools-systems/kali/按使用领域整理/05-逆向与移动安全/README.md":  {
+                                                                         "mtime":  "2026-04-24 14:52",
+                                                                         "date":  "2026-04-24T14:52:30+08:00"
+                                                                     },
+    "knowledge/04-tools-systems/kali/ghidra.md":  {
+                                                      "mtime":  "2026-04-12 00:36",
+                                                      "date":  "2026-04-12T00:36:57+08:00"
+                                                  },
+    "knowledge/ctfshow/pwn/pwn栈溢出题型模板.md":  {
+                                                "mtime":  "2026-04-26 23:41",
+                                                "date":  "2026-04-26T23:41:31+08:00"
+                                            },
+    "knowledge/04-tools-systems/kali/按使用领域整理/01-Web渗透与接口测试/nikto.md":  {
+                                                                           "mtime":  "2026-04-24 14:52",
+                                                                           "date":  "2026-04-24T14:52:30+08:00"
+                                                                       },
+    "knowledge/ctfshow/pwn/pwn.md":  {
+                                         "mtime":  "2026-08-05 18:20",
+                                         "date":  "2026-08-05T18:20:54+08:00"
+                                     },
+    "knowledge/00-handbook/tool/ghidra.md":  {
+                                                 "mtime":  "2026-04-03 00:11",
+                                                 "date":  "2026-04-03T00:11:21+08:00"
+                                             },
+    "knowledge/04-tools-systems/windows/IDA-Pro.md":  {
+                                                          "mtime":  "2026-04-12 00:37",
+                                                          "date":  "2026-04-12T00:37:40+08:00"
+                                                      },
+    "knowledge/04-tools-systems/windows/Hello_CTF-Shell.md":  {
+                                                                  "mtime":  "2026-04-12 00:37",
+                                                                  "date":  "2026-04-12T00:37:40+08:00"
+                                                              },
+    "knowledge/04-tools-systems/kali/按使用领域整理/06-取证与流量分析/yara.md":  {
+                                                                       "mtime":  "2026-04-24 14:52",
+                                                                       "date":  "2026-04-24T14:52:30+08:00"
+                                                                   },
+    "knowledge/04-tools-systems/kali/curl.md":  {
+                                                    "mtime":  "2026-04-12 00:36",
+                                                    "date":  "2026-04-12T00:36:55+08:00"
+                                                },
+    "knowledge/04-tools-systems/kali/按使用领域整理/01-Web渗透与接口测试/README.md":  {
+                                                                            "mtime":  "2026-04-24 14:52",
+                                                                            "date":  "2026-04-24T14:52:30+08:00"
+                                                                        },
+    "knowledge/00-handbook/03-Reverse/Reverse逆向分析.md":  {
+                                                            "mtime":  "2026-03-30 19:44",
+                                                            "date":  "2026-03-30T19:44:12+08:00"
+                                                        },
+    "knowledge/04-tools-systems/kali/按使用领域整理/02-内网与AD/ldapsearch.md":  {
+                                                                           "mtime":  "2026-04-24 14:56",
+                                                                           "date":  "2026-04-24T14:56:06+08:00"
+                                                                       },
+    "knowledge/04-tools-systems/kali/按使用领域整理/05-逆向与移动安全/radare2.md":  {
+                                                                          "mtime":  "2026-04-24 14:52",
+                                                                          "date":  "2026-04-24T14:52:30+08:00"
+                                                                      },
+    "knowledge/ctfshow/pwn/常用命令.md":  {
+                                          "mtime":  "2026-03-26 18:13",
+                                          "date":  "2026-03-26T18:13:34+08:00"
+                                      },
+    "knowledge/04-tools-systems/kali/feroxbuster.md":  {
+                                                           "mtime":  "2026-04-12 00:36",
+                                                           "date":  "2026-04-12T00:36:55+08:00"
+                                                       },
+    "knowledge/04-tools-systems/kali/按使用领域整理/02-内网与AD/netexec.md":  {
+                                                                        "mtime":  "2026-04-24 14:56",
+                                                                        "date":  "2026-04-24T14:56:06+08:00"
+                                                                    },
+    "knowledge/04-tools-systems/kali/tcpdump.md":  {
+                                                       "mtime":  "2026-04-12 00:37",
+                                                       "date":  "2026-04-12T00:37:36+08:00"
+                                                   },
+    "knowledge/04-tools-systems/kali/按使用领域整理/05-逆向与移动安全/ghidra.md":  {
+                                                                         "mtime":  "2026-04-24 14:52",
+                                                                         "date":  "2026-04-24T14:52:30+08:00"
+                                                                     },
+    "knowledge/04-tools-systems/kali/按使用领域整理/02-内网与AD/bloodhound.md":  {
+                                                                           "mtime":  "2026-04-24 14:56",
+                                                                           "date":  "2026-04-24T14:56:05+08:00"
+                                                                       },
+    "knowledge/01-competition/competitions/forensics/PGS2025初赛服务器取证数据位置.md":  {
+                                                                                  "mtime":  "2026-04-27 23:13",
+                                                                                  "date":  "2026-04-27T23:13:35+08:00"
+                                                                              },
+    "knowledge/04-tools-systems/kali/按使用领域整理/03-网络扫描与隧道VPN/Nmap_详细使用手册.md":  {
+                                                                                 "mtime":  "2026-07-12 19:20",
+                                                                                 "date":  "2026-07-12T19:20:11+08:00"
+                                                                             },
+    "knowledge/04-tools-systems/kali/apktool.md":  {
+                                                       "mtime":  "2026-04-12 00:36",
+                                                       "date":  "2026-04-12T00:36:54+08:00"
+                                                   },
+    "knowledge/04-tools-systems/kali/strings.md":  {
+                                                       "mtime":  "2026-04-12 00:37",
+                                                       "date":  "2026-04-12T00:37:35+08:00"
+                                                   },
+    "knowledge/01-competition/competitions/forensics/forensics.md":  {
+                                                                         "mtime":  "2026-03-26 18:12",
+                                                                         "date":  "2026-03-26T18:12:29+08:00"
+                                                                     },
+    "knowledge/ctfshow/pwn/pwn常用系统调用.md":  {
+                                               "mtime":  "2026-04-20 21:20",
+                                               "date":  "2026-04-20T21:20:49+08:00"
+                                           },
+    "knowledge/01-competition/practice/web/nssctf/pwn.md":  {
+                                                                "mtime":  "2026-10-02 21:52",
+                                                                "date":  "2026-10-02T21:52:53+08:00"
+                                                            },
+    "knowledge/04-tools-systems/kali/按使用领域整理/01-Web渗透与接口测试/gobuster.md":  {
+                                                                              "mtime":  "2026-04-24 14:52",
+                                                                              "date":  "2026-04-24T14:52:30+08:00"
+                                                                          },
+    "knowledge/00-handbook/04-Forensics/Forensics取证分析.md":  {
+                                                                "mtime":  "2026-03-30 19:44",
+                                                                "date":  "2026-03-30T19:44:12+08:00"
+                                                            },
+    "knowledge/00-handbook/08-Mobile/Mobile分析.md":  {
+                                                        "mtime":  "2026-03-30 19:44",
+                                                        "date":  "2026-03-30T19:44:12+08:00"
+                                                    },
+    "knowledge/04-tools-systems/kali/按使用领域整理/09-字典与资源库/seclists.md":  {
+                                                                          "mtime":  "2026-04-24 14:52",
+                                                                          "date":  "2026-04-24T14:52:30+08:00"
+                                                                      },
+    "knowledge/00-handbook/tool/strings.md":  {
+                                                  "mtime":  "2026-04-02 23:54",
+                                                  "date":  "2026-04-02T23:54:26+08:00"
+                                              },
+    "knowledge/04-tools-systems/kali/ss.md":  {
+                                                  "mtime":  "2026-04-12 00:37",
+                                                  "date":  "2026-04-12T00:37:35+08:00"
+                                              },
+    "knowledge/class/1_2025MOE/动态/01-ez_u64.md":  {
+                                                      "mtime":  "2026-10-28 11:58",
+                                                      "date":  "2026-10-28T11:58:34+08:00"
+                                                  },
+    "knowledge/00-handbook/tool/testdisk.md":  {
+                                                   "mtime":  "2026-04-03 00:11",
+                                                   "date":  "2026-04-03T00:11:21+08:00"
+                                               },
+    "knowledge/01-competition/competitions/ctf/26iscc.md":  {
+                                                                "mtime":  "2026-05-10 20:06",
+                                                                "date":  "2026-05-10T20:06:07+08:00"
+                                                            },
+    "knowledge/04-tools-systems/kali/按使用领域整理/04-Pwn与二进制利用/pwntools.md":  {
+                                                                             "mtime":  "2026-04-24 14:52",
+                                                                             "date":  "2026-04-24T14:52:30+08:00"
+                                                                         },
+    "knowledge/04-tools-systems/kali/按使用领域整理/06-取证与流量分析/exiftool.md":  {
+                                                                           "mtime":  "2026-04-24 14:52",
+                                                                           "date":  "2026-04-24T14:52:30+08:00"
+                                                                       },
+    "knowledge/01-competition/practice/web/newstar/newstar.md":  {
+                                                                     "mtime":  "2026-03-26 18:13",
+                                                                     "date":  "2026-03-26T18:13:27+08:00"
+                                                                 },
+    "knowledge/04-tools-systems/windows/Struts2-Scan.md":  {
+                                                               "mtime":  "2026-04-12 00:37",
+                                                               "date":  "2026-04-12T00:37:39+08:00"
+                                                           },
+    "knowledge/04-tools-systems/windows/utools-task-planner.md":  {
+                                                                      "mtime":  "2026-04-12 00:37",
+                                                                      "date":  "2026-04-12T00:37:40+08:00"
+                                                                  },
+    "knowledge/04-tools-systems/kali/按使用领域整理/01-Web渗透与接口测试/httpie.md":  {
+                                                                            "mtime":  "2026-04-24 14:52",
+                                                                            "date":  "2026-04-24T14:52:30+08:00"
+                                                                        },
+    "knowledge/00-handbook/tool/python3-pwntools.md":  {
+                                                           "mtime":  "2026-04-03 00:03",
+                                                           "date":  "2026-04-03T00:03:00+08:00"
+                                                       },
+    "knowledge/00-handbook/tool/sleuthkit.md":  {
+                                                    "mtime":  "2026-04-03 00:11",
+                                                    "date":  "2026-04-03T00:11:21+08:00"
+                                                },
+    "knowledge/ctfshow/pwn/pwn小端序与payload顺序.md":  {
+                                                      "mtime":  "2026-04-22 23:17",
+                                                      "date":  "2026-04-22T23:17:29+08:00"
+                                                  },
+    "knowledge/01-competition/competitions/forensics/25美亚资格赛.md":  {
+                                                                       "mtime":  "2026-03-30 19:45",
+                                                                       "date":  "2026-03-30T19:45:17+08:00"
+                                                                   },
+    "knowledge/04-tools-systems/kali/systemctl.md":  {
+                                                         "mtime":  "2026-04-12 00:37",
+                                                         "date":  "2026-04-12T00:37:36+08:00"
+                                                     },
+    "knowledge/04-tools-systems/kali/xxd.md":  {
+                                                   "mtime":  "2026-04-12 00:37",
+                                                   "date":  "2026-04-12T00:37:37+08:00"
+                                               },
+    "knowledge/00-handbook/09-AWD/AWD-Pwn-改题速成.md":  {
+                                                         "mtime":  "2026-09-13 08:21",
+                                                         "date":  "2026-09-13T08:21:10+08:00"
+                                                     },
+    "knowledge/04-tools-systems/kali/smbclient.md":  {
+                                                         "mtime":  "2026-04-12 00:37",
+                                                         "date":  "2026-04-12T00:37:35+08:00"
+                                                     },
+    "knowledge/01-competition/competitions/ctf/2026黄鹤杯.md":  {
+                                                                 "mtime":  "2026-08-05 17:40",
+                                                                 "date":  "2026-08-05T17:40:43+08:00"
+                                                             },
+    "knowledge/ctfshow/pwn/文件标识符fd和FILE结构体.md":  {
+                                                     "mtime":  "2026-04-05 17:10",
+                                                     "date":  "2026-04-05T17:10:49+08:00"
+                                                 },
+    "knowledge/01-competition/practice/web/newstar/web.md":  {
+                                                                 "mtime":  "2026-03-26 18:13",
+                                                                 "date":  "2026-03-26T18:13:28+08:00"
+                                                             },
+    "knowledge/04-tools-systems/kali/按使用领域整理/07-密码学与口令攻击/README.md":  {
+                                                                          "mtime":  "2026-04-24 14:52",
+                                                                          "date":  "2026-04-24T14:52:30+08:00"
+                                                                      },
+    "knowledge/00-handbook/tool/nikto.md":  {
+                                                "mtime":  "2026-04-02 23:59",
+                                                "date":  "2026-04-02T23:59:55+08:00"
+                                            },
+    "knowledge/00-handbook/tool/radare2.md":  {
+                                                  "mtime":  "2026-04-03 00:11",
+                                                  "date":  "2026-04-03T00:11:21+08:00"
+                                              },
+    "knowledge/04-tools-systems/windows/ffuf.md":  {
+                                                       "mtime":  "2026-04-12 00:37",
+                                                       "date":  "2026-04-12T00:37:38+08:00"
+                                                   },
+    "knowledge/00-handbook/tool/ss.md":  {
+                                             "mtime":  "2026-04-03 00:08",
+                                             "date":  "2026-04-03T00:08:59+08:00"
+                                         },
+    "knowledge/04-tools-systems/kali/按使用领域整理/07-密码学与口令攻击/hash-identifier.md":  {
+                                                                                   "mtime":  "2026-04-24 14:56",
+                                                                                   "date":  "2026-04-24T14:56:17+08:00"
+                                                                               },
+    "knowledge/04-tools-systems/kali/gdb-multiarch.md":  {
+                                                             "mtime":  "2026-04-12 00:36",
+                                                             "date":  "2026-04-12T00:36:56+08:00"
+                                                         },
+    "knowledge/02-awdp/ida还原proto文件.md":  {
+                                              "mtime":  "2026-03-26 18:10",
+                                              "date":  "2026-03-26T18:10:53+08:00"
+                                          },
+    "knowledge/class/1_2025MOE/动态/02-find_it.md":  {
+                                                       "mtime":  "2026-10-28 11:58",
+                                                       "date":  "2026-10-28T11:58:34+08:00"
+                                                   },
+    "knowledge/04-tools-systems/kali/按使用领域整理/04-Pwn与二进制利用/glibc-all-in-one.md":  {
+                                                                                     "mtime":  "2026-04-24 14:52",
+                                                                                     "date":  "2026-04-24T14:52:30+08:00"
+                                                                                 },
+    "knowledge/04-tools-systems/kali/httpie.md":  {
+                                                      "mtime":  "2026-04-12 00:37",
+                                                      "date":  "2026-04-12T00:37:21+08:00"
+                                                  },
+    "knowledge/04-tools-systems/kali/按使用领域整理/01-Web渗透与接口测试/ffuf.md":  {
+                                                                          "mtime":  "2026-04-24 14:52",
+                                                                          "date":  "2026-04-24T14:52:30+08:00"
+                                                                      },
+    "knowledge/01-competition/competitions/ctf/Unictf2026.md":  {
+                                                                    "mtime":  "2026-03-26 18:14",
+                                                                    "date":  "2026-03-26T18:14:13+08:00"
+                                                                },
+    "knowledge/04-tools-systems/kali/glibc-all-in-one.md":  {
+                                                                "mtime":  "2026-04-12 00:36",
+                                                                "date":  "2026-04-12T00:36:57+08:00"
+                                                            },
+    "knowledge/00-handbook/tool/smbclient.md":  {
+                                                    "mtime":  "2026-04-03 00:08",
+                                                    "date":  "2026-04-03T00:08:59+08:00"
+                                                },
+    "knowledge/01-competition/competitions/ctf/solar应急响应26.3月赛.md":  {
+                                                                         "mtime":  "2026-03-28 17:53",
+                                                                         "date":  "2026-03-28T17:53:15+08:00"
+                                                                     },
+    "knowledge/04-tools-systems/windows/pwn-asm-utools-plugin.md":  {
+                                                                        "mtime":  "2026-04-12 00:37",
+                                                                        "date":  "2026-04-12T00:37:40+08:00"
+                                                                    },
+    "knowledge/04-tools-systems/kali/nikto.md":  {
+                                                     "mtime":  "2026-04-12 00:37",
+                                                     "date":  "2026-04-12T00:37:29+08:00"
+                                                 },
+    "knowledge/01-competition/competitions/forensics/服务器取证总结.md":  {
+                                                                       "mtime":  "2026-04-24 14:21",
+                                                                       "date":  "2026-04-24T14:21:39+08:00"
+                                                                   },
+    "knowledge/01-competition/competitions/ctf/星芒.md":  {
+                                                            "mtime":  "2026-04-26 11:33",
+                                                            "date":  "2026-04-26T11:33:36+08:00"
+                                                        },
+    "knowledge/04-tools-systems/kali/按使用领域整理/02-内网与AD/responder.md":  {
+                                                                          "mtime":  "2026-04-24 14:52",
+                                                                          "date":  "2026-04-24T14:52:30+08:00"
+                                                                      },
+    "knowledge/00-handbook/tool/python3.md":  {
+                                                  "mtime":  "2026-04-03 00:11",
+                                                  "date":  "2026-04-03T00:11:21+08:00"
+                                              },
+    "knowledge/00-handbook/tool/wireshark.md":  {
+                                                    "mtime":  "2026-04-02 23:54",
+                                                    "date":  "2026-04-02T23:54:26+08:00"
+                                                },
+    "knowledge/04-tools-systems/windows/utools-debug-cheatsheet.md":  {
+                                                                          "mtime":  "2026-04-12 00:37",
+                                                                          "date":  "2026-04-12T00:37:40+08:00"
+                                                                      },
+    "knowledge/04-tools-systems/kali/按使用领域整理/04-Pwn与二进制利用/objdump.md":  {
+                                                                            "mtime":  "2026-04-24 14:52",
+                                                                            "date":  "2026-04-24T14:52:30+08:00"
+                                                                        },
+    "knowledge/04-tools-systems/windows/PyLingual.md":  {
+                                                            "mtime":  "2026-04-12 00:37",
+                                                            "date":  "2026-04-12T00:37:38+08:00"
+                                                        },
+    "knowledge/04-tools-systems/windows/Detect-It-Easy.md":  {
+                                                                 "mtime":  "2026-04-12 00:37",
+                                                                 "date":  "2026-04-12T00:37:37+08:00"
+                                                             },
+    "knowledge/04-tools-systems/windows/Struts2扫描.md":  {
+                                                            "mtime":  "2026-04-12 00:37",
+                                                            "date":  "2026-04-12T00:37:39+08:00"
+                                                        },
+    "knowledge/04-tools-systems/windows/upx.md":  {
+                                                      "mtime":  "2026-04-12 00:37",
+                                                      "date":  "2026-04-12T00:37:38+08:00"
+                                                  },
+    "knowledge/04-tools-systems/kali/readelf.md":  {
+                                                       "mtime":  "2026-04-12 00:37",
+                                                       "date":  "2026-04-12T00:37:33+08:00"
+                                                   },
+    "knowledge/01-competition/competitions/forensics/K8s集群搭建与运维指南.md":  {
+                                                                            "mtime":  "2026-05-10 12:37",
+                                                                            "date":  "2026-05-10T12:37:11+08:00"
+                                                                        },
+    "knowledge/04-tools-systems/kali/环境变量挂载.md":  {
+                                                      "mtime":  "2026-04-12 00:41",
+                                                      "date":  "2026-04-12T00:41:34+08:00"
+                                                  },
+    "knowledge/04-tools-systems/windows/AwdPwnPatcher.md":  {
+                                                                "mtime":  "2026-04-12 00:37",
+                                                                "date":  "2026-04-12T00:37:40+08:00"
+                                                            },
+    "knowledge/00-handbook/tool/dirsearch.md":  {
+                                                    "mtime":  "2026-04-02 23:59",
+                                                    "date":  "2026-04-02T23:59:55+08:00"
+                                                },
+    "knowledge/04-tools-systems/kali/hash-identifier.md":  {
+                                                               "mtime":  "2026-04-12 00:37",
+                                                               "date":  "2026-04-12T00:37:20+08:00"
+                                                           },
+    "knowledge/04-tools-systems/kali/按使用领域整理/09-字典与资源库/README.md":  {
+                                                                        "mtime":  "2026-04-24 14:52",
+                                                                        "date":  "2026-04-24T14:52:30+08:00"
+                                                                    },
+    "knowledge/04-tools-systems/kali/sleuthkit.md":  {
+                                                         "mtime":  "2026-04-12 00:37",
+                                                         "date":  "2026-04-12T00:37:35+08:00"
+                                                     },
+    "knowledge/00-handbook/tool/apktool.md":  {
+                                                  "mtime":  "2026-04-03 00:11",
+                                                  "date":  "2026-04-03T00:11:21+08:00"
+                                              },
+    "knowledge/01-competition/competitions/forensics/Docker使用速查.md":  {
+                                                                          "mtime":  "2026-04-27 23:21",
+                                                                          "date":  "2026-04-27T23:21:55+08:00"
+                                                                      },
+    "knowledge/00-handbook/tool/wfuzz.md":  {
+                                                "mtime":  "2026-04-02 23:59",
+                                                "date":  "2026-04-02T23:59:55+08:00"
+                                            },
+    "knowledge/04-tools-systems/kali/one_gadget.md":  {
+                                                          "mtime":  "2026-04-16 16:45",
+                                                          "date":  "2026-04-16T16:45:40+08:00"
+                                                      },
+    "knowledge/00-handbook/tool/PEiD_中文使用文档.md":  {
+                                                      "mtime":  "2026-04-08 21:09",
+                                                      "date":  "2026-04-08T21:09:48+08:00"
+                                                  },
+    "knowledge/01-competition/practice/web/java反序列化/java反序列化.md":  {
+                                                                       "mtime":  "2026-09-16 13:47",
+                                                                       "date":  "2026-09-16T13:47:06+08:00"
+                                                                   },
+    "knowledge/04-tools-systems/kali/按使用领域整理/01-Web渗透与接口测试/burpsuite.md":  {
+                                                                               "mtime":  "2026-04-27 15:10",
+                                                                               "date":  "2026-04-27T15:10:34+08:00"
+                                                                           },
+    "knowledge/04-tools-systems/windows/Realm-Studio.md":  {
+                                                               "mtime":  "2026-04-12 00:37",
+                                                               "date":  "2026-04-12T00:37:40+08:00"
+                                                           },
+    "knowledge/00-handbook/09-AWD/AWD-Web-漏洞修补速成.md":  {
+                                                           "mtime":  "2026-09-13 08:21",
+                                                           "date":  "2026-09-13T08:21:10+08:00"
+                                                       },
+    "knowledge/04-tools-systems/kali/wfuzz.md":  {
+                                                     "mtime":  "2026-04-12 00:37",
+                                                     "date":  "2026-04-12T00:37:36+08:00"
+                                                 },
+    "knowledge/04-tools-systems/windows/browser_dbs.md":  {
+                                                              "mtime":  "2026-04-12 00:37",
+                                                              "date":  "2026-04-12T00:37:37+08:00"
+                                                          },
+    "knowledge/00-handbook/tool/PEiD_DIE_交叉检测壳.md":  {
+                                                         "mtime":  "2026-04-08 21:13",
+                                                         "date":  "2026-04-08T21:13:00+08:00"
+                                                     },
+    "knowledge/04-tools-systems/windows/PEiD.md":  {
+                                                       "mtime":  "2026-04-12 00:37",
+                                                       "date":  "2026-04-12T00:37:37+08:00"
+                                                   },
+    "knowledge/04-tools-systems/windows/OpenVPN-Connect.md":  {
+                                                                  "mtime":  "2026-04-12 00:37",
+                                                                  "date":  "2026-04-12T00:37:40+08:00"
+                                                              },
+    "knowledge/01-competition/competitions/forensics/美亚20个人.md":  {
+                                                                      "mtime":  "2026-03-26 18:12",
+                                                                      "date":  "2026-03-26T18:12:41+08:00"
+                                                                  },
+    "knowledge/04-tools-systems/kali/openvpn.md":  {
+                                                       "mtime":  "2026-04-12 00:37",
+                                                       "date":  "2026-04-12T00:37:30+08:00"
+                                                   },
+    "knowledge/03-knowledge/CVE.md":  {
+                                          "mtime":  "2026-03-26 18:14",
+                                          "date":  "2026-03-26T18:14:24+08:00"
+                                      },
+    "knowledge/04-tools-systems/kali/gobuster.md":  {
+                                                        "mtime":  "2026-04-12 00:36",
+                                                        "date":  "2026-04-12T00:36:58+08:00"
+                                                    },
+    "knowledge/00-handbook/tool/glibc-all-in-one.md":  {
+                                                           "mtime":  "2026-04-03 00:11",
+                                                           "date":  "2026-04-03T00:11:21+08:00"
+                                                       },
+    "knowledge/01-competition/competitions/ctf/lilacCTF2026.md":  {
+                                                                      "mtime":  "2026-03-26 18:14",
+                                                                      "date":  "2026-03-26T18:14:00+08:00"
+                                                                  },
+    "knowledge/04-tools-systems/kali/按使用领域整理/04-Pwn与二进制利用/README.md":  {
+                                                                           "mtime":  "2026-04-24 14:52",
+                                                                           "date":  "2026-04-24T14:52:30+08:00"
+                                                                       },
+    "knowledge/00-handbook/tool/hashcat.md":  {
+                                                  "mtime":  "2026-10-26 02:23",
+                                                  "date":  "2026-10-26T02:23:23+08:00"
+                                              },
+    "knowledge/04-tools-systems/kali/python3-pwntools.md":  {
+                                                                "mtime":  "2026-04-12 00:37",
+                                                                "date":  "2026-04-12T00:37:32+08:00"
+                                                            }
+}

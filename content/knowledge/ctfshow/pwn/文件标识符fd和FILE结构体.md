@@ -1,8 +1,3 @@
-﻿---
-title: "文件标识符fd和FILE结构体"
-lastmod: 2026-04-05T17:10:49+08:00
-draft: false
----
 # 文件标识符（fd）和 FILE 结构体
 
 > 整理说明：本文根据原文内容改写为 Markdown 笔记版，便于本地保存和阅读。
@@ -240,4 +235,3 @@ int main(void)
 - `dup` / `dup2` / `dup3`
 - 标准输入输出重定向
 - `fflush` 的作用
-

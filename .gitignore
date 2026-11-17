@@ -2,3 +2,5 @@
 /.hugo_build.lock
 /resources/_gen/
 
+/.generated/
+/.hugo-cache/

@@ -3,17 +3,53 @@
 {{- $headers := findRE "<h[1-6].*?>(.|\\n])+?</h[1-6]>" .Content -}}
 {{- $hasHeaders := ge (len $headers) 1 -}}
 {{- $tocHTML := .TableOfContents -}}
-{{- $tocContent := $tocHTML -}}
-{{- $contentH1ID := "" -}}
-{{- $contentH1Text := "" -}}
-{{- with index (findRE `(?s)<h1 id="[^"]+".*?>.*?<a hidden class="anchor".*?</h1>` .Content 1) 0 -}}
-  {{- $contentH1ID = replaceRE `(?s).*?<h1 id="([^"]+)".*` `$1` . -}}
-  {{- $contentH1Text = replaceRE `(?s).*?<h1 id="[^"]+".*?>(.*?)<a hidden class="anchor".*` `$1` . | plainify -}}
-{{- end -}}
-{{- if and $contentH1ID $tocHTML -}}
-  {{- $tocInner := replaceRE `(?s)^<nav id="TableOfContents">\s*<ul>(.*)</ul>\s*</nav>$` `$1` $tocHTML -}}
-  {{- if ne $tocInner $tocHTML -}}
-    {{- $tocContent = printf `<nav id="TableOfContents"><ul><li><a href="#%s">%s</a><ul>%s</ul></li></ul></nav>` $contentH1ID $contentH1Text $tocInner -}}
+{{- $tocContent := "" -}}
+{{- if $hasHeaders -}}
+  {{- $flat := slice -}}
+  {{- range findRE "(?s)<h[1-4][^>]*>.*?</h[1-4]>" .Content -}}
+    {{- if findRE " id=" . -}}
+      {{- $level := int (replaceRE "(?s)^<h([1-4]).*$" "$1" .) -}}
+      {{- $id := replaceRE "(?s)^<h[1-4][^>]*? id=\"([^\"]+)\".*$" "$1" . -}}
+      {{- $text := . -}}
+      {{- $text = replaceRE "(?s)^.*?<h[1-4][^>]*>" "" $text -}}
+      {{- $text = replaceRE "(?s)<a [^>]*class=.?anchor.*$" "" $text -}}
+      {{- $text = replaceRE "(?s)</h[1-4]>.*$" "" $text -}}
+      {{- $text = replaceRE "<[^>]+>" "" $text -}}
+      {{- $text = replaceRE "&nbsp;" " " $text -}}
+      {{- $text = trim $text " " -}}
+      {{- $isNumeric := findRE "^[0-9]+$" $text -}}
+      {{- if and $text (not $isNumeric) -}}
+        {{- $flat = $flat | append (dict "level" $level "id" $id "text" $text) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $flat -}}
+    {{- $out := slice -}}
+    {{- $open := slice -}}
+    {{- $prev := 0 -}}
+    {{- range $flat -}}
+      {{- $lvl := .level -}}
+      {{- $link := printf "<li><a href=\"#%s\">%s</a>" .id .text -}}
+      {{- if eq $prev 0 -}}
+        {{- $out = $out | append (printf "<ul>%s" $link) -}}
+        {{- $open = slice $lvl -}}
+      {{- else if gt $lvl $prev -}}
+        {{- $out = $out | append (printf "<ul>%s" $link) -}}
+        {{- $open = $open | append $lvl -}}
+      {{- else if eq $lvl $prev -}}
+        {{- $out = $out | append (printf "</li>%s" $link) -}}
+      {{- else -}}
+        {{- range $open -}}
+          {{- if gt . $lvl -}}{{- $out = $out | append "</li></ul>" -}}{{- end -}}
+        {{- end -}}
+        {{- $kept := slice -}}
+        {{- range $open -}}{{- if le . $lvl -}}{{- $kept = $kept | append . -}}{{- end -}}{{- end -}}
+        {{- $open = $kept -}}
+        {{- $out = $out | append (printf "</li>%s" $link) -}}
+      {{- end -}}
+      {{- $prev = $lvl -}}
+    {{- end -}}
+    {{- $tocContent = printf "<nav id=\"TableOfContents\">%s</li></ul></nav>" (delimit $out "") -}}
   {{- end -}}
 {{- end -}}
 {{- $root := site.GetPage "/knowledge" -}}
@@ -29,7 +65,7 @@
     <header class="post-header">
       {{ partial "breadcrumbs.html" . }}
       <h1 class="post-title entry-hint-parent">
-        {{ .Title }}
+        {{ partial "page-title.html" . }}
         {{- if .Draft }}
         <span class="entry-hint" title="Draft">
           <svg xmlns="http://www.w3.org/2000/svg" height="35" viewBox="0 -960 960 960" fill="currentColor">
@@ -58,10 +94,14 @@
     {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $isHidden) }}
 
     {{- if .Content }}
+    {{- /* Obsidian image embeds are rewritten to HTML by the wiki-embeds partial;
+           doing it there (rather than inline) keeps the string substitution
+           scoped correctly. */ -}}
+    {{- $body := partial "wiki-embeds.html" (dict "body" .Content) -}}
     <div class="post-content md-content">
       {{- if not (.Param "disableAnchoredHeadings") }}
-      {{- partial "anchored_headings.html" .Content -}}
-      {{- else }}{{ .Content }}{{ end }}
+      {{- partial "anchored_headings.html" ($body | safeHTML) -}}
+      {{- else }}{{ $body | safeHTML }}{{ end }}
     </div>
     {{- end }}
 
@@ -101,7 +141,7 @@
               {{- partial "knowledge_tree.html" (dict "page" $ "node" .) -}}
             {{- end }}
             {{- range $rootFiles }}
-            <a class="knowledge-nav-node knowledge-nav-file {{ if eq $.RelPermalink .RelPermalink }}is-current{{ end }}" href="{{ .RelPermalink }}">{{ .Title }}</a>
+            <a class="knowledge-nav-node knowledge-nav-file {{ if eq $.RelPermalink .RelPermalink }}is-current{{ end }}" href="{{ .RelPermalink }}">{{ partial "page-title.html" . }}</a>
             {{- end }}
             <a class="knowledge-nav-node" href="{{ "knowledge/updates/" | relURL }}">updates</a>
           </div>
@@ -114,7 +154,7 @@
   {{- if and $isKnowledge $hasHeaders }}
   <aside class="post-single-aside">
     <div class="reading-toc">
-      <div class="reading-toc-head"># {{ .Title }}</div>
+      <div class="reading-toc-head"># {{ partial "page-title.html" . }}</div>
       <div class="reading-toc-body">
         {{- $tocContent | safeHTML -}}
       </div>

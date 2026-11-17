@@ -1,0 +1,37 @@
+{{- /*
+  Resolve a page's real date.
+
+  Notes mounted from D:\wp\ctf carry no front matter and Hugo cannot stat files
+  outside the project, so `.Date` is the zero time for all of them. A build-time
+  script (scripts/New-NoteDates.ps1) records each note's file mtime into
+  data/notedates.json; this partial reads that table.
+
+  Precedence:
+    1. the note's own front matter date, when present
+    2. the recorded file mtime
+    3. the zero time, so callers can decide to render nothing
+
+  Returns a time.Time.
+
+  Call with: {{ partial "page-dates.html" . }}
+*/ -}}
+{{- $page := . -}}
+{{- $date := $page.Date -}}
+
+{{- if $date.IsZero -}}
+  {{- with $page.File -}}
+    {{- $key := replace .Path "\\" "/" -}}
+    {{- with hugo.Data.notedates -}}
+      {{- with index . $key -}}
+        {{- with .date -}}
+          {{- $parsed := time.AsTime . -}}
+          {{- if not $parsed.IsZero -}}
+            {{- $date = $parsed -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return $date -}}

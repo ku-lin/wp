@@ -1,24 +1,63 @@
+{{- /*
+  Image render hook.
+
+  Three cases occur in the vault notes:
+
+  1. Screenshots written as `./img/<hash>/<file>` by the Obsidian exporter. The
+     real files live under the vault's shared image tree, which hugo.yaml mounts
+     at static/knowledge-assets; scripts/New-ImageMap.ps1 indexes them by
+     "<hash>/<file>" and by bare filename, and the src is rewritten through it.
+
+  2. Ordinary Markdown images pointing at a page resource or asset path, handled
+     by the generic branch.
+
+  3. References whose file does not exist anywhere in the vault — the export kept
+     the link but never copied the image (29 such references at last count).
+     Painting those as `<img>` produced broken-image icons, so they render as a
+     visible placeholder that names the missing file. A reader can see that
+     something is absent and what it was called, which is more useful than a
+     broken icon or a silently empty gap.
+*/ -}}
 {{- $u := urls.Parse .Destination -}}
 {{- $src := $u.String -}}
+{{- $missing := false -}}
 {{- if not $u.IsAbs -}}
   {{- $path := strings.TrimPrefix "./" $u.Path -}}
-  {{- if strings.HasPrefix $path "img/" -}}
-    {{- with .Page.File -}}
-      {{- $dir := replace .Dir "\\" "/" -}}
-      {{- $src = printf "%s%s" $dir $path | relURL -}}
+  {{- $mapped := "" -}}
+  {{- with hugo.Data.imagemap -}}
+    {{- $key := cond (strings.HasPrefix $path "img/") (strings.TrimPrefix "img/" $path) $path -}}
+    {{- with index . $key -}}
+      {{- $mapped = . -}}
     {{- end -}}
-  {{- else -}}
-  {{- with or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
-    {{- $src = .RelPermalink -}}
-    {{- with $u.RawQuery -}}
-      {{- $src = printf "%s?%s" $src . -}}
-    {{- end -}}
-    {{- with $u.Fragment -}}
-      {{- $src = printf "%s#%s" $src . -}}
+    {{- if not $mapped -}}
+      {{- with index . (path.Base $path) -}}
+        {{- $mapped = . -}}
+      {{- end -}}
     {{- end -}}
   {{- end -}}
+  {{- if $mapped -}}
+    {{- $src = $mapped | relURL -}}
+  {{- else -}}
+    {{- $res := or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
+    {{- with $res -}}
+      {{- $src = .RelPermalink -}}
+    {{- else -}}
+      {{- /* Nothing served this path. Under the mounted vault there is no
+             published file next to the note, so this is a genuinely absent
+             image rather than a path that merely needs resolving. */ -}}
+      {{- $missing = true -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $u.RawQuery -}}
+    {{- $src = printf "%s?%s" $src . -}}
+  {{- end -}}
+  {{- with $u.Fragment -}}
+    {{- $src = printf "%s#%s" $src . -}}
   {{- end -}}
 {{- end -}}
+{{- if $missing -}}
+<span class="md-img-missing" title="{{ .Destination }}">图片缺失：{{ path.Base $u.Path }}</span>
+{{- else -}}
 {{- $attributes := merge .Attributes (dict "alt" .Text "src" $src "title" (.Title | transform.HTMLEscape) "loading" "lazy") -}}
 <img
   {{- range $k, $v := $attributes -}}
@@ -26,4 +65,5 @@
       {{- printf " %s=%q" $k $v | safeHTMLAttr -}}
     {{- end -}}
   {{- end -}}>
+{{- end -}}
 {{- /**/ -}}

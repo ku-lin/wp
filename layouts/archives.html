@@ -1,6 +1,6 @@
 {{- define "main" }}
 
-<header class="page-header">
+<header class="page-header archives-card">
   <h1>
     {{ .Title }}
     {{- if (.Param "ShowRssButtonInSectionTermList") }}
@@ -27,44 +27,97 @@
   {{- end }}
 </header>
 
-{{- $pages := site.RegularPages.ByLastmod.Reverse }}
+{{- /* Group by the note's real date.
 
-{{- range $pages.GroupByLastmod "2006" }}
-<div class="archive-year">
-  {{- $yearID := .Key }}
-  {{- $yearLabel := .Key }}
-  {{- $yearIsUndated := eq .Key "0001" }}
-  {{- if $yearIsUndated }}
+       `.GroupByLastmod` cannot be used here: notes mounted from the vault have no
+       front matter, so their Lastmod is the zero time and the whole archive
+       collapsed into a single "0001" bucket. Instead every page is paired with a
+       date resolved by page-dates.html (front matter, else the recorded file
+       mtime) and grouped in the template. */ -}}
+{{- $entries := slice -}}
+{{- range site.RegularPages -}}
+  {{- if eq .Kind "page" -}}
+    {{- $entries = $entries | append (dict "page" . "date" (partial "page-dates.html" .)) -}}
+  {{- end -}}
+{{- end -}}
+{{- $entries = sort $entries "date" "desc" -}}
+
+{{- /* Collect the years in order, keeping undated notes in their own bucket. */ -}}
+{{- $buckets := slice -}}
+{{- $seen := slice -}}
+{{- range $entries -}}
+  {{- $key := "undated" -}}
+  {{- if not .date.IsZero -}}{{- $key = .date.Format "2006" -}}{{- end -}}
+  {{- if not (in $seen $key) -}}
+    {{- $seen = $seen | append $key -}}
+    {{- $buckets = $buckets | append $key -}}
+  {{- end -}}
+{{- end -}}
+
+{{- range $buckets }}
+{{- $yearKey := . }}
+{{- $yearIsUndated := eq $yearKey "undated" }}
+{{- $yearID := $yearKey }}
+{{- $yearLabel := $yearKey }}
+{{- if $yearIsUndated }}
   {{- $yearID = "undated" }}
   {{- $yearLabel = "未标注时间" }}
-  {{- end }}
+{{- end }}
+{{- $yearEntries := slice -}}
+{{- range $entries -}}
+  {{- $k := "undated" -}}
+  {{- if not .date.IsZero -}}{{- $k = .date.Format "2006" -}}{{- end -}}
+  {{- if eq $k $yearKey -}}{{- $yearEntries = $yearEntries | append . -}}{{- end -}}
+{{- end }}
+<div class="archive-year archives-year-group">
   <h2 class="archive-year-header" id="{{ $yearID }}">
     <a class="archive-header-link" href="#{{ $yearID }}">
       {{- $yearLabel -}}
     </a>
-    <sup class="archive-count">&nbsp;{{ len .Pages }}</sup>
+    <sup class="archive-count">&nbsp;{{ len $yearEntries }}</sup>
   </h2>
-  {{- range .Pages.GroupByLastmod "January" }}
-  <div class="archive-month">
-    {{- $monthID := printf "%s-%s" $yearID .Key }}
-    {{- $monthLabel := .Key }}
-    {{- if $yearIsUndated }}
+
+  {{- /* Months within the year, grouped once so the count and the rows agree. */ -}}
+  {{- $monthGroups := slice -}}
+  {{- $monthKeys := slice -}}
+  {{- range $yearEntries -}}
+    {{- $mk := "undated" -}}
+    {{- if not .date.IsZero -}}{{- $mk = .date.Format "January" -}}{{- end -}}
+    {{- if not (in $monthKeys $mk) -}}{{- $monthKeys = $monthKeys | append $mk -}}{{- end -}}
+  {{- end -}}
+  {{- range $monthKeys -}}
+    {{- $mk := . -}}
+    {{- $rows := slice -}}
+    {{- range $yearEntries -}}
+      {{- $k := "undated" -}}
+      {{- if not .date.IsZero -}}{{- $k = .date.Format "January" -}}{{- end -}}
+      {{- if eq $k $mk -}}{{- $rows = $rows | append . -}}{{- end -}}
+    {{- end -}}
+    {{- $monthGroups = $monthGroups | append (dict "key" $mk "rows" $rows) -}}
+  {{- end -}}
+
+  {{- range $monthGroups }}
+  {{- $monthKey := .key }}
+  {{- $monthID := printf "%s-%s" $yearID $monthKey }}
+  {{- $monthLabel := $monthKey }}
+  {{- if $yearIsUndated }}
     {{- $monthID = printf "%s-month" $yearID }}
     {{- $monthLabel = "未标注月份" }}
-    {{- end }}
+  {{- end }}
+  <div class="archive-month">
     <h3 class="archive-month-header" id="{{ $monthID }}">
       <a class="archive-header-link" href="#{{ $monthID }}">
         {{- $monthLabel -}}
       </a>
-      <sup class="archive-count">&nbsp;{{ len .Pages }}</sup>
+      <sup class="archive-count">&nbsp;{{ len .rows }}</sup>
     </h3>
     <div class="archive-posts">
-      {{- range .Pages }}
-      {{- if eq .Kind "page" }}
+      {{- range .rows }}
+      {{- $p := .page }}
       <div class="archive-entry">
         <h3 class="archive-entry-title entry-hint-parent">
-          {{- .Title | markdownify }}
-          {{- if .Draft }}
+          {{- partial "page-title.html" $p | markdownify }}
+          {{- if $p.Draft }}
           <span class="entry-hint" title="Draft">
             <svg xmlns="http://www.w3.org/2000/svg" height="15" viewBox="0 -960 960 960" fill="currentColor">
               <path
@@ -74,11 +127,10 @@
           {{- end }}
         </h3>
         <div class="archive-meta">
-          {{- partial "post_meta.html" . -}}
+          {{- partial "post_meta.html" $p -}}
         </div>
-        <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+        <a class="entry-link" aria-label="post link to {{ partial "page-title.html" $p | plainify }}" href="{{ $p.Permalink }}"></a>
       </div>
-      {{- end }}
       {{- end }}
     </div>
   </div>

@@ -1,13 +1,21 @@
 {{- define "main" -}}
-{{- $pages := site.RegularPages.ByLastmod.Reverse -}}
+{{- /* Notes mounted from the vault have no front matter, so order by the resolved
+       date (front matter, else recorded file mtime) rather than the zero time. */ -}}
+{{- $entries := slice -}}
+{{- range site.RegularPages -}}
+  {{- $entries = $entries | append (dict "page" . "date" (partial "page-dates.html" .)) -}}
+{{- end -}}
+{{- $pages := sort $entries "date" "desc" -}}
 
 <header class="page-header">
   <h1>{{ .Title }}</h1>
 </header>
 
 {{- range $pages }}
+{{- $p := .page }}
+{{- $d := .date }}
 {{- $pathParts := slice -}}
-{{- range .Ancestors.Reverse }}
+{{- range $p.Ancestors.Reverse }}
   {{- if and (ne .Title "Home") (ne .Title "文章") }}
     {{- $pathParts = $pathParts | append .Title -}}
   {{- end -}}
@@ -15,17 +23,20 @@
 {{- $path := delimit ($pathParts | uniq) " / " -}}
 <article class="post-entry">
   <header class="entry-header">
-    <h2 class="entry-hint-parent">{{ .Title }}</h2>
+    <h2 class="entry-hint-parent">{{ partial "page-title.html" $p }}</h2>
   </header>
   <div class="entry-content">
-    <p>{{ .Summary | plainify | default .Description | default "打开查看正文。" | truncate 120 }}</p>
+    <p>{{ $p.Summary | plainify | replaceRE `!\[\[[^\]]*\]\]` "" | default $p.Description | default "打开查看正文。" | truncate 120 }}</p>
   </div>
   <footer class="entry-footer">
-    <span>{{ $path | default .Section }}</span>
+    <span>{{ $path | default $p.Section }}</span>
+    {{- /* Undated entries render no stamp rather than a zero timestamp. */ -}}
+    {{- if not $d.IsZero }}
     <span>&nbsp;·&nbsp;</span>
-    <time>{{ .Lastmod.Format "2006-01-02 15:04" }}</time>
+    <time>{{ $d.Format "2006-01-02 15:04" }}</time>
+    {{- end }}
   </footer>
-  <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .RelPermalink }}"></a>
+  <a class="entry-link" aria-label="post link to {{ partial "page-title.html" $p | plainify }}" href="{{ $p.RelPermalink }}"></a>
 </article>
 {{- end }}
 

@@ -1,0 +1,23 @@
+{{- /*
+  Page title with a filename fallback.
+
+  Pages mounted from the Obsidian vault arrive with no front matter, and Hugo
+  does not derive a title for them, so `.Title` is the empty string. That showed
+  up as article headings that rendered nothing, an empty `<title>`, and blank
+  rows in the folder tree.
+
+  Returning the content base name (e.g. `25fic决赛`) is a faithful stand-in: it is
+  exactly what Obsidian shows for the note, and it needs no change to the vault.
+
+  Call with: {{ partial "page-title.html" . }}
+*/ -}}
+{{- $title := .Title -}}
+{{- if not $title -}}
+  {{- with .File -}}
+    {{- $title = .ContentBaseName -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $title -}}
+  {{- $title = .Section -}}
+{{- end -}}
+{{- return $title -}}

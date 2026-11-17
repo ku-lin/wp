@@ -1,8 +1,3 @@
-﻿---
-title: "pwn"
-lastmod: 2026-06-15T15:46:23+08:00
-draft: false
----
 # pwn
 
 32位最短的shellcode为21字节，内容是
@@ -3421,6 +3416,7 @@ int sub_400A16()
   return puts("No you don't understand I say!");
 }
 ```
+沙盒
 seccomp_init(0)：创建一个 seccomp 过滤器，默认动作为 0
 这里的 0 一般就是 SCMP_ACT_KILL，也就是“默认不允许，直接杀进程”
 2147418112 = 0x7fff0000 = SCMP_ACT_ALLOW
@@ -6995,5 +6991,4 @@ node2的size不能溢出到不能使用字段，不能瞎写这个道题目里�
 然后在node里面直接输出指向的值
 但是我的输出自定义了got里面puts的位置，所以能直接输出puts的值
 通过这个直接进行libc偏移
-
 
