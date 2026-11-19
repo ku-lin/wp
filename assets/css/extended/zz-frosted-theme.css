@@ -927,6 +927,12 @@ body.single {
   color: var(--ice-bright);
 }
 
+/* Imported notes hard-code black in some headings; Hugo minifies rgb(0, 0, 0) to #000. */
+.md-content :is(h1, h2, h3, h4, h5, h6) font[style*="color:rgb(0, 0, 0)"],
+.md-content :is(h1, h2, h3, h4, h5, h6) font[style*="color:#000"] {
+  color: inherit !important;
+}
+
 /* PaperMod hides the heading anchor until hover, but its selector is
    `.md-content h2:hover .anchor` at (0,2,1) and the frosted background on the
    heading rule reset it to none on touch and keyboard focus. Restore it, and make
@@ -1635,10 +1641,16 @@ body.single {
   );
 }
 
+/* Inline code.
+
+   The previous chip used the same ice-blue tint for both the fill and the glyph
+   (fill rgba(143,196,239,.1), text #cfe4f8), so the wrapper read as part of the
+   text instead of behind it. The fill is now a neutral slate — a different hue
+   from the text — which separates the chip from both the glyphs and the pane. */
 .md-content code {
-  border-color: rgba(143, 196, 239, 0.16);
-  background: rgba(143, 196, 239, 0.1);
-  color: #cfe4f8;
+  border-color: rgba(203, 213, 225, 0.22);
+  background: rgba(203, 213, 225, 0.14);
+  color: #f2f7fd;
 }
 
 .md-content .highlight .chroma .lnt {
