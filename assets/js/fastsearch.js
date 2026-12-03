@@ -1,193 +1,111 @@
 import * as params from '@params';
 
-const resList = document.getElementById('searchResults');
-const sInput = document.getElementById('searchInput');
-const searchBox = document.getElementById('searchbox');
-
+const input = document.getElementById('searchInput');
+const list = document.getElementById('searchResults');
+const status = document.getElementById('search-status');
 let fuse;
-let currentElement = null;
-let firstResult = null;
-let lastResult = null;
+let timer;
 
-const defaultFuseOptions = {
-    distance: 120,
-    threshold: 0.34,
-    ignoreLocation: true,
-    includeMatches: true,
-    minMatchCharLength: 1,
-    keys: [
-        { name: 'title', weight: 0.35 },
-        { name: 'path', weight: 0.25 },
-        { name: 'summary', weight: 0.2 },
-        { name: 'content', weight: 0.2 }
-    ]
+const highlight = (element, text, query) => {
+    const value = String(text || '');
+    const position = value.toLocaleLowerCase().indexOf(query.toLocaleLowerCase());
+    if (position < 0) { element.textContent = value; return; }
+    const mark = document.createElement('mark');
+    mark.textContent = value.slice(position, position + query.length);
+    element.append(value.slice(0, position), mark, value.slice(position + query.length));
 };
 
-const buildFuseOptions = () => ({
-    ...defaultFuseOptions,
-    ...(params.fuseOpts || {}),
-    includeMatches: true
-});
-
-const debounce = (fn, delay) => {
-    let timeout;
-    return (...args) => {
-        clearTimeout(timeout);
-        timeout = window.setTimeout(() => fn(...args), delay);
-    };
+const snippet = (result) => {
+    const match = result.matches?.find(item => item.key === 'content');
+    const text = String(match?.value || result.item.summary || result.item.content || '').replace(/\s+/g, ' ').trim();
+    const start = Math.max(0, (match?.indices?.[0]?.[0] || 0) - 35);
+    return `${start ? '…' : ''}${text.slice(start, start + 150)}${text.length > start + 150 ? '…' : ''}`;
 };
 
-const reset = () => {
-    currentElement = null;
-    firstResult = null;
-    lastResult = null;
-    resList.innerHTML = '';
-    sInput.value = '';
-    sInput.focus();
-};
-
-const setActiveResult = (element) => {
-    document.querySelectorAll('.focus').forEach((item) => item.classList.remove('focus'));
-    if (!element) return;
-    element.focus();
-    element.parentElement?.classList.add('focus');
-    currentElement = element;
-};
-
-const escapeHtml = (value) => value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
-
-const normalizeSpace = (value = '') => value.replace(/\s+/g, ' ').trim();
-
-const getSnippet = (result, query) => {
-    const summary = normalizeSpace(result.item.summary || '');
-    const content = normalizeSpace(result.item.content || '');
-    const fallback = summary || content;
-    const contentMatch = result.matches?.find((match) => match.key === 'content' || match.key === 'summary');
-
-    if (!contentMatch || !contentMatch.indices?.length) {
-        return fallback.slice(0, 120);
-    }
-
-    const source = contentMatch.value || fallback;
-    const [startIndex] = contentMatch.indices[0];
-    const snippetStart = Math.max(0, startIndex - 28);
-    const snippetEnd = Math.min(source.length, startIndex + 72);
-    const prefix = snippetStart > 0 ? '...' : '';
-    const suffix = snippetEnd < source.length ? '...' : '';
-    return `${prefix}${source.slice(snippetStart, snippetEnd).trim()}${suffix}`;
-};
-
-const renderResults = (results, query) => {
-    if (!Array.isArray(results) || results.length === 0) {
-        resList.innerHTML = '';
-        firstResult = lastResult = currentElement = null;
-        return;
-    }
-
-    const fragment = document.createDocumentFragment();
-
-    for (const result of results) {
-        const li = document.createElement('li');
-        li.className = 'search-result-item';
-
-        const location = document.createElement('div');
-        location.className = 'search-result-meta';
-        location.textContent = `${result.item.path || result.item.section || '文章'} / ${result.item.title}`;
-
-        const preview = document.createElement('div');
-        preview.className = 'search-result-preview';
-        preview.innerHTML = escapeHtml(getSnippet(result)).replace(
-            new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'ig'),
-            '<mark>$1</mark>'
-        );
-
-        const link = document.createElement('a');
-        link.className = 'entry-link';
-        link.href = result.item.permalink;
-        link.setAttribute('aria-label', result.item.title);
-
-        li.appendChild(location);
-        li.appendChild(preview);
-        li.appendChild(link);        
-        fragment.appendChild(li);
-    }
-
-    resList.innerHTML = '';
-    resList.appendChild(fragment);
-    firstResult = resList.firstElementChild;
-    lastResult = resList.lastElementChild;
-};
-
-const performSearch = () => {
+const search = () => {
     if (!fuse) return;
-
-    const query = sInput.value.trim();
+    const query = input.value.trim();
+    const url = new URL(window.location.href);
+    if (query) url.searchParams.set('q', query);
+    else url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+    list.replaceChildren();
     if (!query) {
-        renderResults([], '');
+        status.textContent = `已收录 ${fuse.getIndex().size()} 篇笔记，输入关键词开始搜索。`;
         return;
     }
-
-    const searchOptions = params.fuseOpts?.limit ? { limit: params.fuseOpts.limit } : { limit: 18 };
-    const results = fuse.search(query, searchOptions);
-    renderResults(results, query);
+    const results = fuse.search(query, {limit: params.fuseOpts?.limit || 30});
+    const fragment = document.createDocumentFragment();
+    for (const result of results) {
+        const row = document.createElement('li');
+        row.className = 'search-result-item';
+        const title = document.createElement('h2');
+        title.className = 'search-result-title';
+        const link = document.createElement('a');
+        link.href = result.item.permalink;
+        highlight(link, result.item.title, query);
+        title.append(link);
+        const path = document.createElement('div');
+        path.className = 'search-result-meta';
+        path.textContent = result.item.path || '笔记';
+        const preview = document.createElement('p');
+        preview.className = 'search-result-preview';
+        highlight(preview, snippet(result), query);
+        row.append(path, title, preview);
+        fragment.append(row);
+    }
+    list.append(fragment);
+    status.textContent = results.length
+        ? `找到 ${results.length}${results.length === 30 ? '+' : ''} 条相关笔记。`
+        : `没有找到“${query}”相关笔记，试试缩短关键词或换一种说法。`;
 };
 
-const initSearch = async () => {
-    if (!sInput || !resList) return;
-
-    sInput.disabled = false;
-    sInput.focus();
-
+const init = async () => {
+    if (!input || !list) return;
+    input.value = new URLSearchParams(location.search).get('q')?.slice(0, 64) || '';
     try {
         const response = await fetch('../index.json');
-        if (!response.ok) throw new Error(`Search index load failed: ${response.status}`);
-        const data = await response.json();
-        if (data) fuse = new Fuse(data, buildFuseOptions());
+        if (!response.ok) throw new Error(`Search index: ${response.status}`);
+        fuse = new Fuse(await response.json(), {
+            distance: 120, threshold: 0.34, ignoreLocation: true,
+            ...params.fuseOpts, includeMatches: true,
+            keys: [{name: 'title', weight: 0.45}, {name: 'path', weight: 0.15},
+                {name: 'summary', weight: 0.15}, {name: 'content', weight: 0.25}]
+        });
+        input.disabled = false;
+        search();
+        input.focus();
     } catch (error) {
+        status.textContent = '搜索索引加载失败，请刷新重试，或从顶部导航进入知识库浏览。';
         console.error(error);
     }
 };
 
-window.addEventListener('load', initSearch);
-sInput?.addEventListener('input', debounce(performSearch, 120));
-sInput?.addEventListener('search', () => {
-    if (!sInput.value) reset();
+input?.addEventListener('input', event => {
+    clearTimeout(timer);
+    if (!event.isComposing) timer = setTimeout(search, 120);
 });
-
-document.addEventListener('keydown', (event) => {
-    const { key } = event;
+input?.addEventListener('compositionend', search);
+input?.addEventListener('search', search);
+document.addEventListener('keydown', event => {
+    const links = [...list.querySelectorAll('h2 a')];
     const active = document.activeElement;
-    const isInSearchBox = searchBox?.contains(active);
-
-    if (key === 'Escape') {
-        reset();
-        return;
-    }
-
-    if (!firstResult || !isInSearchBox) return;
-
-    if (key === 'ArrowDown') {
+    if (active !== input && !links.includes(active)) return;
+    if (event.key === 'Escape') {
+        input.value = '';
+        search();
+        input.focus();
+    } else if (event.key === 'ArrowDown') {
         event.preventDefault();
-        if (active === sInput) {
-            setActiveResult(firstResult.querySelector('.entry-link'));
-        } else if (active?.parentElement !== lastResult) {
-            setActiveResult(active?.parentElement?.nextElementSibling?.querySelector('.entry-link'));
-        }
-    } else if (key === 'ArrowUp') {
+        links[Math.min(links.indexOf(active) + 1, links.length - 1)]?.focus();
+    } else if (event.key === 'ArrowUp') {
         event.preventDefault();
-        if (active?.parentElement === firstResult) {
-            setActiveResult(sInput);
-        } else if (active !== sInput) {
-            setActiveResult(active?.parentElement?.previousElementSibling?.querySelector('.entry-link'));
-        }
-    } else if (key === 'ArrowRight' || key === 'Enter') {
-        if (active?.matches?.('.entry-link')) {
-            active.click();
-        }
+        (links[links.indexOf(active) - 1] || input).focus();
+    } else if (event.key === 'Enter' && active === input) {
+        clearTimeout(timer);
+        search();
+        list.querySelector('h2 a')?.click();
     }
 });
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once: true});
+else init();

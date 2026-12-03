@@ -8,8 +8,9 @@ from urllib.parse import quote
 from PIL import Image
 
 
-CONTENT_ROOT = Path(r"S:\wp\blog\content")
-STATIC_ROOT = Path(r"S:\wp\blog\static\knowledge\obsidian-img")
+SITE_ROOT = Path(__file__).resolve().parents[1]
+CONTENT_ROOT = SITE_ROOT / "content"
+STATIC_ROOT = SITE_ROOT / "static" / "knowledge" / "obsidian-img"
 SOURCE_IMG_ROOT = Path(r"D:\wp\img")
 SITE_IMAGE_PREFIX = "/wp/knowledge/obsidian-img"
 

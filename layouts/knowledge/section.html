@@ -1,7 +1,8 @@
 {{- define "main" -}}
-{{- $folders := .Sections.ByTitle -}}
+{{- $folders := .Sections.ByWeight -}}
 {{- $files := .RegularPages.ByTitle -}}
 {{- $ancestors := .Ancestors.Reverse -}}
+{{- $root := site.GetPage "/knowledge" -}}
 
 <section class="explorer-shell">
   <header class="explorer-header">
@@ -9,23 +10,23 @@
       <div class="explorer-crumbs">
         <span class="explorer-drive">wp</span>
         <span class="explorer-sep">/</span>
-        <a href="{{ "knowledge/" | relURL }}">knowledge</a>
+        <a href="{{ "knowledge/" | relURL }}">知识库</a>
         {{- range $ancestors }}
           {{- /* The home page is already represented by the "wp" drive label and
                  the knowledge link, so keep only real folders in the trail. */ -}}
-          {{- if and (not .IsHome) (ne .RelPermalink "/knowledge/") }}
+          {{- if and (not .IsHome) (ne .RelPermalink $root.RelPermalink) }}
           <span class="explorer-sep">/</span>
           <a href="{{ .RelPermalink }}">{{ partial "page-title.html" . }}</a>
           {{- end }}
         {{- end }}
-        {{- if ne .RelPermalink "/knowledge/" }}
+        {{- if ne .RelPermalink $root.RelPermalink }}
         <span class="explorer-sep">/</span>
         <strong>{{ partial "page-title.html" . }}</strong>
         {{- end }}
       </div>
       <div class="explorer-meta">
-        <span>{{ len $folders }} folders</span>
-        <span>{{ len $files }} files</span>
+        <span>{{ len $folders }} 个目录</span>
+        <span>{{ len .RegularPagesRecursive }} 篇笔记{{ if $folders }}（含子目录）{{ end }}</span>
       </div>
     </div>
     <div class="explorer-titlebar">
@@ -34,11 +35,17 @@
     </div>
   </header>
 
+  <div class="explorer-controls">
+    <label for="directory-filter">筛选当前目录</label>
+    <input id="directory-filter" type="search" placeholder="输入名称，快速定位…" autocomplete="off">
+    <span id="directory-status" role="status">{{ add (len $folders) (len $files) }} 个条目</span>
+  </div>
+
   <div class="explorer-table">
     <div class="explorer-head explorer-row">
-      <span>Name</span>
-      <span>Type</span>
-      <span>Count</span>
+      <span>名称</span>
+      <span>类型</span>
+      <span>笔记数</span>
     </div>
 
     {{- range $folders }}
@@ -47,7 +54,7 @@
         <span class="explorer-icon explorer-icon-folder" aria-hidden="true"></span>
         <span>{{ partial "page-title.html" . }}</span>
       </span>
-      <span class="explorer-type">Folder</span>
+      <span class="explorer-type">目录</span>
       <span class="explorer-count">{{ len .RegularPagesRecursive }}</span>
     </a>
     {{- end }}
@@ -58,10 +65,11 @@
         <span class="explorer-icon explorer-icon-file" aria-hidden="true"></span>
         <span>{{ partial "page-title.html" . }}</span>
       </span>
-      <span class="explorer-type">Markdown</span>
+      <span class="explorer-type">笔记</span>
       <span class="explorer-count">1</span>
     </a>
     {{- end }}
   </div>
+  <p class="directory-empty" hidden>当前目录没有匹配的条目，试试更短的关键词，或使用<a href="{{ "search/" | relURL }}">全站搜索</a>。</p>
 </section>
 {{- end -}}

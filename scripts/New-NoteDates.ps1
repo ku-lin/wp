@@ -31,6 +31,13 @@ if (-not (Test-Path -LiteralPath $Source)) {
 
 $notes = Get-ChildItem -LiteralPath $Source -Recurse -File -Filter *.md |
   Where-Object { $_.FullName -notmatch '[\\/]\.' }
+$rootsFile = Join-Path $PSScriptRoot '..\data\publish-roots.json'
+if (Test-Path -LiteralPath $rootsFile) {
+  $roots = @(Get-Content -LiteralPath $rootsFile -Raw -Encoding UTF8 | ConvertFrom-Json)
+  $notes = @($notes | Where-Object {
+    ($_.FullName.Substring($Source.Length).TrimStart('\', '/') -split '[\\/]')[0] -in $roots
+  })
+}
 
 $map = @{}
 

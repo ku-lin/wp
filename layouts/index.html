@@ -4,7 +4,7 @@
 {{- /* Top-level knowledge folders, used for the topic grid. */ -}}
 {{- $topics := slice -}}
 {{- with site.GetPage "/knowledge" -}}
-  {{- $topics = .Sections.ByTitle -}}
+  {{- $topics = .Sections.ByWeight -}}
 {{- end -}}
 
 {{- /* Notes come in with no front matter, so Hugo's own Lastmod sort would order
@@ -28,13 +28,19 @@
 
 <section class="portal-hero portal-cover">
   <div class="portal-hero-copy">
-    <span class="portal-kicker">ku-lin workspace</span>
-    <h1>{{ site.Params.description }}</h1>
-    <p>CTF 题解、电子取证、Kali 与 Windows 工具手册、课程笔记——都收在这里。</p>
+    <span class="portal-kicker">ku-lin / security notebook</span>
+    <h1>把每一次探索，<br>变成下一次的起点。</h1>
+    <p>记录 CTF 解题思路、电子取证与攻防实践。<br>从一个问题出发，找到一份能用上的笔记。</p>
+    <form class="portal-search" action="{{ "search/" | relURL }}" role="search">
+      <label class="visually-hidden" for="home-search">搜索知识库</label>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+      <input id="home-search" name="q" type="search" placeholder="搜索笔记、命令或解题思路…" maxlength="64" required>
+      <button type="submit" aria-label="搜索知识库">搜索 <span aria-hidden="true">↗</span></button>
+    </form>
     <div class="portal-actions">
       <a class="portal-btn portal-btn-primary" href="{{ "knowledge/" | relLangURL }}">进入知识库</a>
       <a class="portal-btn" href="{{ "archives/" | relLangURL }}">归档</a>
-      <a class="portal-btn" href="{{ "search/" | relLangURL }}">搜索</a>
+      <a class="portal-btn" href="#topics">浏览专题</a>
     </div>
   </div>
 
@@ -60,19 +66,20 @@
 </section>
 
 {{- if $topics }}
-<section class="portal-section">
+<section class="portal-section" id="topics">
   <div class="portal-section-heading">
-    <h2>专题</h2>
+    <h2>按方向探索 <span class="section-caption">EXPLORE</span></h2>
     <a href="{{ "knowledge/" | relLangURL }}">全部目录 →</a>
   </div>
   <div class="portal-grid">
-    {{- range $topics }}
+    {{- range $i, $topic := $topics }}
     {{- /* The generated section index pages carry a placeholder body
            ("<name> 目录。"), so a child listing is a far more useful preview
            than the summary. */ -}}
     {{- $children := first 4 (.Pages.ByTitle) -}}
     <a class="portal-card tone-blue" href="{{ .RelPermalink }}">
       <div>
+        <span class="topic-number" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
         <h3>{{ partial "page-title.html" . }}</h3>
         <p class="portal-card-meta">
           {{- range $i, $child := $children -}}

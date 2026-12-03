@@ -34,7 +34,10 @@ if (-not (Test-Path -LiteralPath $Vault)) {
 # Collect every embedded filename referenced by the notes.
 $names = New-Object System.Collections.Generic.HashSet[string]
 
-Get-ChildItem -LiteralPath $Vault -Recurse -File -Filter *.md | ForEach-Object {
+$published = Join-Path $PSScriptRoot '..\content\knowledge'
+$noteSource = $Vault
+if (Test-Path -LiteralPath $published) { $noteSource = $published }
+Get-ChildItem -LiteralPath $noteSource -Recurse -File -Filter *.md | ForEach-Object {
   $text = [System.IO.File]::ReadAllText($_.FullName, [System.Text.Encoding]::UTF8)
   foreach ($m in [regex]::Matches($text, '!\[\[([^\]\|#]+)')) {
     [void]$names.Add($m.Groups[1].Value.Trim())
@@ -43,12 +46,26 @@ Get-ChildItem -LiteralPath $Vault -Recurse -File -Filter *.md | ForEach-Object {
 
 $map = @{}
 $missing = New-Object System.Collections.Generic.List[string]
+$files = @()
+foreach ($root in @(@{ Path = $ImageRoot; Url = $UrlPrefix }, @{ Path = (Join-Path $Vault 'assets\img'); Url = '/wp/knowledge-assets' })) {
+  if (Test-Path -LiteralPath $root.Path) {
+    $rootPath = [IO.Path]::GetFullPath($root.Path).TrimEnd('\', '/')
+    Get-ChildItem -LiteralPath $rootPath -Recurse -File | ForEach-Object {
+      $relative = $_.FullName.Substring($rootPath.Length).TrimStart('\', '/').Replace('\', '/')
+      $files += @{ Name = $_.Name; Relative = $relative; Url = $root.Url + '/' + $relative }
+    }
+  }
+}
 
 foreach ($name in $names) {
-  # Embedded images are stored flat in the vault image folder.
-  $candidate = Join-Path $ImageRoot $name
-  if (Test-Path -LiteralPath $candidate) {
-    $map[$name] = "$UrlPrefix/$name"
+  $normalized = $name.Replace('\', '/')
+  $matches = @($files | Where-Object { $_.Relative -eq $normalized })
+  if ($matches.Count -eq 0) {
+    $matches = @($files | Where-Object { $_.Name -eq $normalized })
+  }
+  # Ambiguous basenames need a path in the note; never silently select an image.
+  if ($matches.Count -eq 1) {
+    $map[$name] = $matches[0].Url
   }
   else {
     $missing.Add($name)

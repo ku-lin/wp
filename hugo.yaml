@@ -1,5 +1,6 @@
 baseURL: https://ku-lin.github.io/wp/
 locale: zh-CN
+defaultContentLanguage: zh
 title: ku-lin's blog
 theme:
   - PaperMod

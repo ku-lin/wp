@@ -25,27 +25,42 @@
 param(
   [string]$Vault = 'D:\wp\ctf',
   [string]$VaultImages = 'D:\wp\assets\img\ctf',
+  [string[]]$PublishRoots = @(),
   [string]$Site = (Split-Path -Parent $PSScriptRoot)
 )
 
 $ErrorActionPreference = 'Stop'
 
+$Site = [System.IO.Path]::GetFullPath($Site).TrimEnd('\', '/')
+$Vault = [System.IO.Path]::GetFullPath($Vault).TrimEnd('\', '/')
+if (-not (Test-Path -LiteralPath (Join-Path $Site 'hugo.yaml'))) {
+  throw "Not a Hugo site: $Site"
+}
+if ($Vault.StartsWith($Site + '\', [StringComparison]::OrdinalIgnoreCase) -or
+    $Site.StartsWith($Vault + '\', [StringComparison]::OrdinalIgnoreCase) -or $Site -eq $Vault) {
+  throw 'The vault and site must be separate directories.'
+}
+
 if (-not (Test-Path -LiteralPath $Vault)) {
   throw "Vault not found: $Vault"
 }
 
-$contentDir = Join-Path $Site 'content\knowledge'
-$assetDir   = Join-Path $Site 'static\knowledge-assets'
-$wikiImgDir = Join-Path $Site 'static\img'
-
-# Start from a clean copy so renamed or deleted notes do not linger in the repo.
-foreach ($dir in @($contentDir, $assetDir, $wikiImgDir)) {
-  if (Test-Path -LiteralPath $dir) { Remove-Item -LiteralPath $dir -Recurse -Force }
-  New-Item -ItemType Directory -Path $dir -Force | Out-Null
-}
+$stage = Join-Path $Site ('.generated\sync-' + [guid]::NewGuid().ToString('N'))
+$contentDir = Join-Path $stage 'content\knowledge'
+$assetDir   = Join-Path $stage 'static\knowledge-assets'
+$wikiImgDir = Join-Path $stage 'static\img'
 
 # Folders that hold no notes and must not become content sections.
 $skipSegments = @('assets', 'img')
+$rulesFile = Join-Path $Site 'data\publish-roots.json'
+if (-not $PublishRoots.Count -and (Test-Path -LiteralPath $rulesFile)) {
+  $PublishRoots = @(Get-Content -LiteralPath $rulesFile -Raw -Encoding UTF8 | ConvertFrom-Json)
+}
+$aliasesFile = Join-Path $Site 'data\notealiases.json'
+$noteAliases = $null
+if (Test-Path -LiteralPath $aliasesFile) {
+  $noteAliases = Get-Content -LiteralPath $aliasesFile -Raw -Encoding UTF8 | ConvertFrom-Json
+}
 
 function Get-DisplayName {
   param([string]$Name)
@@ -54,12 +69,32 @@ function Get-DisplayName {
   return $clean
 }
 
+function Copy-ImageTree {
+  param([string]$Source, [string]$Destination)
+  Get-ChildItem -LiteralPath $Source -Recurse -File | Where-Object {
+    $_.Extension -match '^\.(png|jpe?g|gif|webp|svg|bmp|avif|ico)$'
+  } | ForEach-Object {
+    $relative = $_.FullName.Substring($Source.Length).TrimStart('\', '/')
+    $target = Join-Path $Destination $relative
+    New-Item -ItemType Directory -Path (Split-Path -Parent $target) -Force | Out-Null
+    Copy-Item -LiteralPath $_.FullName -Destination $target
+  }
+}
+
 $notes = Get-ChildItem -LiteralPath $Vault -Recurse -File -Filter *.md |
   Where-Object {
     if ($_.FullName -match '[\\/]\.') { return $false }
     $rel = $_.FullName.Substring($Vault.Length).TrimStart('\', '/')
+    if ($PublishRoots.Count -and ($rel -split '[\\/]')[0] -notin $PublishRoots) { return $false }
     -not (($rel -split '[\\/]') | Where-Object { $_ -in $skipSegments })
   }
+
+if (@($notes).Count -eq 0) { throw 'No notes found; existing site content was preserved.' }
+
+# Prepare a complete copy before touching the published content.
+foreach ($dir in @($contentDir, $assetDir, $wikiImgDir)) {
+  New-Item -ItemType Directory -Path $dir -Force | Out-Null
+}
 
 $copied = 0
 foreach ($note in $notes) {
@@ -70,27 +105,34 @@ foreach ($note in $notes) {
     New-Item -ItemType Directory -Path $destDir -Force | Out-Null
   }
   Copy-Item -LiteralPath $note.FullName -Destination $dest -Force
+  $aliasKey = $rel -replace '\\', '/'
+  if ($noteAliases -and $noteAliases.PSObject.Properties[$aliasKey]) {
+    $text = [IO.File]::ReadAllText($dest)
+    if ($text -notmatch '^---\r?\n') {
+      $aliasLines = @($noteAliases.PSObject.Properties[$aliasKey].Value | ForEach-Object { '  - ' + ($_ | ConvertTo-Json -Compress) })
+      $text = "---`naliases:`n" + ($aliasLines -join "`n") + "`n---`n" + $text
+      [IO.File]::WriteAllText($dest, $text, (New-Object System.Text.UTF8Encoding $false))
+    }
+  }
   $copied++
 }
 
 # Hugo only auto-creates a section for the top level of a content root; every
 # nested folder needs its own `_index.md` before /knowledge/<folder>/ resolves.
-$dirs = Get-ChildItem -LiteralPath $Vault -Recurse -Directory -Force |
-  Where-Object {
-    if ($_.FullName -match '[\\/]\.') { return $false }
-    $rel = $_.FullName.Substring($Vault.Length).TrimStart('\', '/')
-    -not (($rel -split '[\\/]') | Where-Object { $_ -in $skipSegments })
-  }
+$dirs = Get-ChildItem -LiteralPath $contentDir -Recurse -Directory
 
 $sections = 0
 foreach ($dir in $dirs) {
-  $rel = $dir.FullName.Substring($Vault.Length).TrimStart('\', '/')
+  $rel = $dir.FullName.Substring($contentDir.Length).TrimStart('\', '/')
   $target = Join-Path $contentDir $rel
   New-Item -ItemType Directory -Path $target -Force | Out-Null
 
   $title = Get-DisplayName $dir.Name
   $weight = 0
-  if ($dir.Name -match '^(\d+)') { $weight = [int]$Matches[1] }
+  if ($dir.Name -match '^(\d+)') { $weight = [int]$Matches[1] + 1 }
+  if ($rel -notmatch '[\\/]' -and $dir.Name -in $PublishRoots) {
+    $weight = [array]::IndexOf($PublishRoots, $dir.Name) + 1
+  }
 
   $body = @(
     '---'
@@ -114,7 +156,7 @@ if (Test-Path -LiteralPath $imgSrc) {
   # The *contents* are copied, not the folder itself. Copying the folder would
   # nest it as /knowledge-assets/img/... and every URL in data/imagemap.json
   # (which points at /knowledge-assets/assets/...) would 404.
-  Get-ChildItem -LiteralPath $imgSrc -Force | Copy-Item -Destination $assetDir -Recurse -Force
+  Copy-ImageTree -Source $imgSrc -Destination $assetDir
 }
 
 # Images embedded as `![[file.png]]` live in the vault image folder. Copied
@@ -122,7 +164,39 @@ if (Test-Path -LiteralPath $imgSrc) {
 # whose screenshots are referenced by notes through the ImageMap, and a flat copy
 # would leave those URLs dead.
 if (Test-Path -LiteralPath $VaultImages) {
-  Get-ChildItem -LiteralPath $VaultImages -Force | Copy-Item -Destination $wikiImgDir -Recurse -Force
+  Copy-ImageTree -Source $VaultImages -Destination $wikiImgDir
 }
 
-Write-Host "Synced $copied notes, $sections sections -> $contentDir"
+# Only these three known destinations can be replaced. Keep the previous copy
+# until every move succeeds, and restore it if publishing the staged copy fails.
+$moved = @()
+try {
+  foreach ($relative in @('content\knowledge', 'static\knowledge-assets', 'static\img')) {
+    $target = [IO.Path]::GetFullPath((Join-Path $Site $relative))
+    $backup = [IO.Path]::GetFullPath((Join-Path $stage ('backup\' + $relative)))
+    if (-not $target.StartsWith($Site + '\', [StringComparison]::OrdinalIgnoreCase) -or
+        -not $backup.StartsWith($stage + '\', [StringComparison]::OrdinalIgnoreCase)) {
+      throw 'Sync destination escaped the site directory.'
+    }
+    New-Item -ItemType Directory -Path (Split-Path -Parent $backup) -Force | Out-Null
+    New-Item -ItemType Directory -Path (Split-Path -Parent $target) -Force | Out-Null
+    $hadTarget = Test-Path -LiteralPath $target
+    if ($hadTarget) { Move-Item -LiteralPath $target -Destination $backup }
+    $moved += @{ Target = $target; Backup = $backup; HadTarget = $hadTarget }
+    Move-Item -LiteralPath (Join-Path $stage $relative) -Destination $target
+  }
+} catch {
+  for ($i = $moved.Count - 1; $i -ge 0; $i--) {
+    $entry = $moved[$i]
+    if (Test-Path -LiteralPath $entry.Target) {
+      Move-Item -LiteralPath $entry.Target -Destination (Join-Path $stage ('failed-' + $i))
+    }
+    if ($entry.HadTarget) { Move-Item -LiteralPath $entry.Backup -Destination $entry.Target }
+  }
+  throw
+}
+if (-not ([IO.Path]::GetFullPath($stage)).StartsWith($Site + '\.generated\sync-', [StringComparison]::OrdinalIgnoreCase)) {
+  throw 'Invalid staging cleanup path.'
+}
+Remove-Item -LiteralPath $stage -Recurse -Force
+Write-Host "Synced $copied notes, $sections sections -> $Site\content\knowledge"

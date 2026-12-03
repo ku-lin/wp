@@ -1,0 +1,1007 @@
+{
+  "渗透/Web/基础/Web渗透与利用.md": [
+    "/knowledge/00-handbook/01-web/web%E6%B8%97%E9%80%8F%E4%B8%8E%E5%88%A9%E7%94%A8/"
+  ],
+  "CTF/Pwn/基础/Pwn利用与调试.md": [
+    "/knowledge/00-handbook/02-pwn/pwn%E5%88%A9%E7%94%A8%E4%B8%8E%E8%B0%83%E8%AF%95/"
+  ],
+  "CTF/Reverse/基础/Reverse逆向分析.md": [
+    "/knowledge/00-handbook/03-reverse/reverse%E9%80%86%E5%90%91%E5%88%86%E6%9E%90/"
+  ],
+  "取证/综合/基础/Forensics取证分析.md": [
+    "/knowledge/00-handbook/04-forensics/forensics%E5%8F%96%E8%AF%81%E5%88%86%E6%9E%90/"
+  ],
+  "渗透/内网/基础/AD与内网渗透.md": [
+    "/knowledge/00-handbook/05-ad-%E5%86%85%E7%BD%91/ad%E4%B8%8E%E5%86%85%E7%BD%91%E6%B8%97%E9%80%8F/"
+  ],
+  "AWDP/综合/基础/AWDP流量与加固.md": [
+    "/knowledge/00-handbook/06-awdp-%E6%B5%81%E9%87%8F%E4%B8%8E%E5%8A%A0%E5%9B%BA/awdp%E6%B5%81%E9%87%8F%E4%B8%8E%E5%8A%A0%E5%9B%BA/"
+  ],
+  "CTF/Crypto/基础/Crypto与口令.md": [
+    "/knowledge/00-handbook/07-crypto-%E5%8F%A3%E4%BB%A4/crypto%E4%B8%8E%E5%8F%A3%E4%BB%A4/"
+  ],
+  "渗透/移动安全/基础/Mobile分析.md": [
+    "/knowledge/00-handbook/08-mobile/mobile%E5%88%86%E6%9E%90/"
+  ],
+  "AWDP/Pwn/AWD加固/awd-pwn-patch-guide.md": [
+    "/knowledge/00-handbook/09-awd/awd-pwn-patch-guide/"
+  ],
+  "AWDP/Pwn/AWD加固/AWD-Pwn-改题速成.md": [
+    "/knowledge/00-handbook/09-awd/awd-pwn-%E6%94%B9%E9%A2%98%E9%80%9F%E6%88%90/"
+  ],
+  "AWDP/Web/AWD加固/AWD-Web-漏洞修补速成.md": [
+    "/knowledge/00-handbook/09-awd/awd-web-%E6%BC%8F%E6%B4%9E%E4%BF%AE%E8%A1%A5%E9%80%9F%E6%88%90/"
+  ],
+  "工具/Reverse/手册/adb.md": [
+    "/knowledge/00-handbook/tool/adb/"
+  ],
+  "工具/Reverse/手册/apktool.md": [
+    "/knowledge/00-handbook/tool/apktool/"
+  ],
+  "工具/Pwn/手册/AwdPwnPatcher.md": [
+    "/knowledge/00-handbook/tool/awdpwnpatcher/"
+  ],
+  "工具/Pwn/手册/AwdPwnPatcherREADME.md": [
+    "/knowledge/00-handbook/tool/awdpwnpatcherreadme/"
+  ],
+  "工具/取证/手册/binwalk.md": [
+    "/knowledge/00-handbook/tool/binwalk/"
+  ],
+  "工具/内网与网络/手册/bloodhound.md": [
+    "/knowledge/00-handbook/tool/bloodhound/"
+  ],
+  "工具/Web/手册/burpsuite.md": [
+    "/knowledge/00-handbook/tool/burpsuite/"
+  ],
+  "工具/Pwn/手册/checksec.md": [
+    "/knowledge/00-handbook/tool/checksec/"
+  ],
+  "工具/Web/手册/curl.md": [
+    "/knowledge/00-handbook/tool/curl/"
+  ],
+  "工具/Web/手册/dirsearch.md": [
+    "/knowledge/00-handbook/tool/dirsearch/"
+  ],
+  "工具/Reverse/手册/Exeinfo_PE_中文使用说明.md": [
+    "/knowledge/00-handbook/tool/exeinfo_pe_%E4%B8%AD%E6%96%87%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/"
+  ],
+  "工具/Web/手册/feroxbuster.md": [
+    "/knowledge/00-handbook/tool/feroxbuster/"
+  ],
+  "工具/Web/手册/ffuf.md": [
+    "/knowledge/00-handbook/tool/ffuf/"
+  ],
+  "工具/Reverse/手册/file.md": [
+    "/knowledge/00-handbook/tool/file/"
+  ],
+  "工具/取证/手册/foremost.md": [
+    "/knowledge/00-handbook/tool/foremost/"
+  ],
+  "工具/Pwn/手册/gdb-multiarch.md": [
+    "/knowledge/00-handbook/tool/gdb-multiarch/"
+  ],
+  "工具/Pwn/手册/gdb.md": [
+    "/knowledge/00-handbook/tool/gdb/"
+  ],
+  "工具/Reverse/手册/ghidra.md": [
+    "/knowledge/00-handbook/tool/ghidra/"
+  ],
+  "工具/Pwn/手册/glibc-all-in-one.md": [
+    "/knowledge/00-handbook/tool/glibc-all-in-one/"
+  ],
+  "工具/Web/手册/gobuster.md": [
+    "/knowledge/00-handbook/tool/gobuster/"
+  ],
+  "工具/密码学与口令/手册/hash-identifier.md": [
+    "/knowledge/00-handbook/tool/hash-identifier/"
+  ],
+  "工具/密码学与口令/手册/hashcat.md": [
+    "/knowledge/00-handbook/tool/hashcat/"
+  ],
+  "工具/密码学与口令/手册/hashid.md": [
+    "/knowledge/00-handbook/tool/hashid/"
+  ],
+  "工具/Web/手册/httpie.md": [
+    "/knowledge/00-handbook/tool/httpie/"
+  ],
+  "工具/密码学与口令/手册/hydra.md": [
+    "/knowledge/00-handbook/tool/hydra/"
+  ],
+  "工具/内网与网络/手册/impacket-scripts.md": [
+    "/knowledge/00-handbook/tool/impacket-scripts/"
+  ],
+  "工具/Reverse/手册/jadx.md": [
+    "/knowledge/00-handbook/tool/jadx/"
+  ],
+  "工具/密码学与口令/手册/john.md": [
+    "/knowledge/00-handbook/tool/john/"
+  ],
+  "工具/取证/手册/journalctl.md": [
+    "/knowledge/00-handbook/tool/journalctl/"
+  ],
+  "工具/内网与网络/手册/ldapsearch.md": [
+    "/knowledge/00-handbook/tool/ldapsearch/"
+  ],
+  "工具/取证/手册/libimage-exiftool-perl.md": [
+    "/knowledge/00-handbook/tool/libimage-exiftool-perl/"
+  ],
+  "工具/内网与网络/手册/netexec.md": [
+    "/knowledge/00-handbook/tool/netexec/"
+  ],
+  "工具/Web/手册/nikto.md": [
+    "/knowledge/00-handbook/tool/nikto/"
+  ],
+  "工具/内网与网络/手册/nmap.md": [
+    "/knowledge/00-handbook/tool/nmap/"
+  ],
+  "工具/Pwn/手册/objdump.md": [
+    "/knowledge/00-handbook/tool/objdump/"
+  ],
+  "工具/密码学与口令/手册/openssl.md": [
+    "/knowledge/00-handbook/tool/openssl/"
+  ],
+  "工具/内网与网络/手册/openvpn.md": [
+    "/knowledge/00-handbook/tool/openvpn/"
+  ],
+  "工具/Pwn/手册/patchelf.md": [
+    "/knowledge/00-handbook/tool/patchelf/"
+  ],
+  "工具/Reverse/手册/PEiD_DIE_交叉检测壳.md": [
+    "/knowledge/00-handbook/tool/peid_die_%E4%BA%A4%E5%8F%89%E6%A3%80%E6%B5%8B%E5%A3%B3/"
+  ],
+  "工具/Reverse/手册/PEiD_中文使用文档.md": [
+    "/knowledge/00-handbook/tool/peid_%E4%B8%AD%E6%96%87%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3/"
+  ],
+  "工具/Reverse/手册/pyinstxtractor.md": [
+    "/knowledge/00-handbook/tool/pyinstxtractor/"
+  ],
+  "工具/Reverse/手册/PyLingual.md": [
+    "/knowledge/00-handbook/tool/pylingual/"
+  ],
+  "工具/Pwn/手册/python3-pwntools.md": [
+    "/knowledge/00-handbook/tool/python3-pwntools/"
+  ],
+  "工具/系统与环境/手册/python3.md": [
+    "/knowledge/00-handbook/tool/python3/"
+  ],
+  "工具/Reverse/手册/radare2.md": [
+    "/knowledge/00-handbook/tool/radare2/"
+  ],
+  "工具/Pwn/手册/readelf.md": [
+    "/knowledge/00-handbook/tool/readelf/"
+  ],
+  "工具/内网与网络/手册/responder.md": [
+    "/knowledge/00-handbook/tool/responder/"
+  ],
+  "工具/Pwn/手册/rlwrap.md": [
+    "/knowledge/00-handbook/tool/rlwrap/"
+  ],
+  "工具/Pwn/手册/ROPgadget.md": [
+    "/knowledge/00-handbook/tool/ropgadget/"
+  ],
+  "工具/Pwn/手册/seccomp-tools.md": [
+    "/knowledge/00-handbook/tool/seccomp-tools/"
+  ],
+  "工具/字典与资源/手册/seclists.md": [
+    "/knowledge/00-handbook/tool/seclists/"
+  ],
+  "工具/取证/手册/sleuthkit.md": [
+    "/knowledge/00-handbook/tool/sleuthkit/"
+  ],
+  "工具/内网与网络/手册/smbclient.md": [
+    "/knowledge/00-handbook/tool/smbclient/"
+  ],
+  "工具/内网与网络/手册/socat.md": [
+    "/knowledge/00-handbook/tool/socat/"
+  ],
+  "工具/Web/手册/sqlmap.md": [
+    "/knowledge/00-handbook/tool/sqlmap/"
+  ],
+  "工具/内网与网络/手册/ss.md": [
+    "/knowledge/00-handbook/tool/ss/"
+  ],
+  "工具/Reverse/手册/strings.md": [
+    "/knowledge/00-handbook/tool/strings/"
+  ],
+  "工具/系统与环境/手册/systemctl.md": [
+    "/knowledge/00-handbook/tool/systemctl/"
+  ],
+  "工具/取证/手册/tcpdump.md": [
+    "/knowledge/00-handbook/tool/tcpdump/"
+  ],
+  "工具/取证/手册/testdisk.md": [
+    "/knowledge/00-handbook/tool/testdisk/"
+  ],
+  "工具/取证/手册/tshark.md": [
+    "/knowledge/00-handbook/tool/tshark/"
+  ],
+  "工具/Web/手册/wfuzz.md": [
+    "/knowledge/00-handbook/tool/wfuzz/"
+  ],
+  "工具/内网与网络/手册/wireguard-tools.md": [
+    "/knowledge/00-handbook/tool/wireguard-tools/"
+  ],
+  "工具/取证/手册/wireshark.md": [
+    "/knowledge/00-handbook/tool/wireshark/"
+  ],
+  "工具/字典与资源/手册/wordlists.md": [
+    "/knowledge/00-handbook/tool/wordlists/"
+  ],
+  "工具/Reverse/手册/xxd.md": [
+    "/knowledge/00-handbook/tool/xxd/"
+  ],
+  "工具/取证/手册/yara.md": [
+    "/knowledge/00-handbook/tool/yara/"
+  ],
+  "CTF/综合/基础/比赛环境总览.md": [
+    "/knowledge/00-handbook/%E6%AF%94%E8%B5%9B%E7%8E%AF%E5%A2%83%E6%80%BB%E8%A7%88/"
+  ],
+  "大数据/智能警务/比赛/big-data.md": [
+    "/knowledge/01-competition/big-data/big-data/"
+  ],
+  "大数据/智能警务/比赛/第二届大数据智能警务挑战赛.md": [
+    "/knowledge/01-competition/big-data/%E7%AC%AC%E4%BA%8C%E5%B1%8A%E5%A4%A7%E6%95%B0%E6%8D%AE%E6%99%BA%E8%83%BD%E8%AD%A6%E5%8A%A1%E6%8C%91%E6%88%98%E8%B5%9B/"
+  ],
+  "CTF/综合/比赛/2025上公ctf.md": [
+    "/knowledge/01-competition/competitions/ctf/2025%E4%B8%8A%E5%85%ACctf/"
+  ],
+  "CTF/综合/比赛/2026黄鹤杯.md": [
+    "/knowledge/01-competition/competitions/ctf/2026%E9%BB%84%E9%B9%A4%E6%9D%AF/"
+  ],
+  "CTF/综合/比赛/26iscc.md": [
+    "/knowledge/01-competition/competitions/ctf/26iscc/"
+  ],
+  "CTF/综合/比赛/26黄河流域.md": [
+    "/knowledge/01-competition/competitions/ctf/26%E9%BB%84%E6%B2%B3%E6%B5%81%E5%9F%9F/"
+  ],
+  "CTF/综合/比赛/ctf.md": [
+    "/knowledge/01-competition/competitions/ctf/ctf/"
+  ],
+  "CTF/综合/比赛/isctf.md": [
+    "/knowledge/01-competition/competitions/ctf/isctf/"
+  ],
+  "CTF/Web/比赛/lilacCTF2026.md": [
+    "/knowledge/01-competition/competitions/ctf/lilacctf2026/"
+  ],
+  "CTF/Pwn/比赛/polaris.md": [
+    "/knowledge/01-competition/competitions/ctf/polaris/"
+  ],
+  "取证/应急响应/比赛/solar应急响应26.3月赛.md": [
+    "/knowledge/01-competition/competitions/ctf/solar%E5%BA%94%E6%80%A5%E5%93%8D%E5%BA%9426.3%E6%9C%88%E8%B5%9B/"
+  ],
+  "CTF/Web/比赛/Unictf2026.md": [
+    "/knowledge/01-competition/competitions/ctf/unictf2026/"
+  ],
+  "CTF/综合/比赛/VNCTF2026.md": [
+    "/knowledge/01-competition/competitions/ctf/vnctf2026/"
+  ],
+  "CTF/Pwn/比赛/星芒.md": [
+    "/knowledge/01-competition/competitions/ctf/%E6%98%9F%E8%8A%92/"
+  ],
+  "CTF/综合/比赛/青少年CTF2026S1.md": [
+    "/knowledge/01-competition/competitions/ctf/%E9%9D%92%E5%B0%91%E5%B9%B4ctf2026s1/"
+  ],
+  "CTF/Crypto/比赛/香港ai.md": [
+    "/knowledge/01-competition/competitions/ctf/%E9%A6%99%E6%B8%AFai/"
+  ],
+  "取证/综合/比赛/2026平航杯.md": [
+    "/knowledge/01-competition/competitions/forensics/2026%E5%B9%B3%E8%88%AA%E6%9D%AF/"
+  ],
+  "取证/综合/比赛/25fic决赛.md": [
+    "/knowledge/01-competition/competitions/forensics/25fic%E5%86%B3%E8%B5%9B/"
+  ],
+  "取证/综合/比赛/25上公决赛.md": [
+    "/knowledge/01-competition/competitions/forensics/25%E4%B8%8A%E5%85%AC%E5%86%B3%E8%B5%9B/"
+  ],
+  "取证/综合/比赛/25数证初赛.md": [
+    "/knowledge/01-competition/competitions/forensics/25%E6%95%B0%E8%AF%81%E5%88%9D%E8%B5%9B/"
+  ],
+  "取证/综合/比赛/25盘古石取证初赛.md": [
+    "/knowledge/01-competition/competitions/forensics/25%E7%9B%98%E5%8F%A4%E7%9F%B3%E5%8F%96%E8%AF%81%E5%88%9D%E8%B5%9B/"
+  ],
+  "取证/综合/比赛/25美亚资格赛.md": [
+    "/knowledge/01-competition/competitions/forensics/25%E7%BE%8E%E4%BA%9A%E8%B5%84%E6%A0%BC%E8%B5%9B/"
+  ],
+  "工具/系统与环境/手册/Docker使用速查.md": [
+    "/knowledge/01-competition/competitions/forensics/docker%E4%BD%BF%E7%94%A8%E9%80%9F%E6%9F%A5/"
+  ],
+  "取证/恶意样本/基础/exe取证总结.md": [
+    "/knowledge/01-competition/competitions/forensics/exe%E5%8F%96%E8%AF%81%E6%80%BB%E7%BB%93/"
+  ],
+  "取证/综合/基础/forensics.md": [
+    "/knowledge/01-competition/competitions/forensics/forensics/"
+  ],
+  "工具/系统与环境/手册/GRUB说明.md": [
+    "/knowledge/01-competition/competitions/forensics/grub%E8%AF%B4%E6%98%8E/"
+  ],
+  "工具/系统与环境/手册/K8s集群搭建与运维指南.md": [
+    "/knowledge/01-competition/competitions/forensics/k8s%E9%9B%86%E7%BE%A4%E6%90%AD%E5%BB%BA%E4%B8%8E%E8%BF%90%E7%BB%B4%E6%8C%87%E5%8D%97/"
+  ],
+  "取证/综合/比赛/MeiyaCup2025Group_questions.md": [
+    "/knowledge/01-competition/competitions/forensics/meiyacup2025group_questions/"
+  ],
+  "取证/服务器/比赛/PGS2025初赛服务器取证数据位置.md": [
+    "/knowledge/01-competition/competitions/forensics/pgs2025%E5%88%9D%E8%B5%9B%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%8F%96%E8%AF%81%E6%95%B0%E6%8D%AE%E4%BD%8D%E7%BD%AE/"
+  ],
+  "工具/内网与网络/手册/ssh.md": [
+    "/knowledge/01-competition/competitions/forensics/ssh/"
+  ],
+  "取证/综合/比赛/XD_Forensics_writeups题目合集.md": [
+    "/knowledge/01-competition/competitions/forensics/xd_forensics_writeups%E9%A2%98%E7%9B%AE%E5%90%88%E9%9B%86/"
+  ],
+  "取证/综合/比赛/平航24个人.md": [
+    "/knowledge/01-competition/competitions/forensics/%E5%B9%B3%E8%88%AA24%E4%B8%AA%E4%BA%BA/"
+  ],
+  "取证/服务器/基础/服务器取证总结.md": [
+    "/knowledge/01-competition/competitions/forensics/%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%8F%96%E8%AF%81%E6%80%BB%E7%BB%93/"
+  ],
+  "取证/综合/比赛/美亚20个人.md": [
+    "/knowledge/01-competition/competitions/forensics/%E7%BE%8E%E4%BA%9A20%E4%B8%AA%E4%BA%BA/"
+  ],
+  "取证/综合/比赛/美亚21个人.md": [
+    "/knowledge/01-competition/competitions/forensics/%E7%BE%8E%E4%BA%9A21%E4%B8%AA%E4%BA%BA/"
+  ],
+  "取证/综合/比赛/美亚21团体.md": [
+    "/knowledge/01-competition/competitions/forensics/%E7%BE%8E%E4%BA%9A21%E5%9B%A2%E4%BD%93/"
+  ],
+  "取证/综合/比赛/美亚22团体.md": [
+    "/knowledge/01-competition/competitions/forensics/%E7%BE%8E%E4%BA%9A22%E5%9B%A2%E4%BD%93/"
+  ],
+  "取证/综合/比赛/美亚23个人.md": [
+    "/knowledge/01-competition/competitions/forensics/%E7%BE%8E%E4%BA%9A23%E4%B8%AA%E4%BA%BA/"
+  ],
+  "取证/邮件/基础/邮件取证.md": [
+    "/knowledge/01-competition/competitions/forensics/%E9%82%AE%E4%BB%B6%E5%8F%96%E8%AF%81/"
+  ],
+  "CTF/综合/题库/ctf-plus/ctf-plus.md": [
+    "/knowledge/01-competition/practice/pwn/ctf-plus/ctf-plus/"
+  ],
+  "CTF/Misc/题库/ctf-plus/misc.md": [
+    "/knowledge/01-competition/practice/pwn/ctf-plus/misc/"
+  ],
+  "CTF/Web/基础/Java反序列化/java-deserialization-lab.md": [
+    "/knowledge/01-competition/practice/web/java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/java-deserialization-lab/"
+  ],
+  "CTF/Web/基础/Java反序列化/java反序列化.md": [
+    "/knowledge/01-competition/practice/web/java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/"
+  ],
+  "CTF/Web/题库/Java反序列化/java反序列化配套题WP.md": [
+    "/knowledge/01-competition/practice/web/java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E9%85%8D%E5%A5%97%E9%A2%98wp/"
+  ],
+  "CTF/综合/题库/newstar/newstar.md": [
+    "/knowledge/01-competition/practice/web/newstar/newstar/"
+  ],
+  "CTF/Web/题库/newstar/web.md": [
+    "/knowledge/01-competition/practice/web/newstar/web/"
+  ],
+  "渗透/Web/漏洞研究/NSSCTF/CVE.md": [
+    "/knowledge/01-competition/practice/web/nssctf/cve/"
+  ],
+  "CTF/综合/题库/nssctf/nssctf.md": [
+    "/knowledge/01-competition/practice/web/nssctf/nssctf/"
+  ],
+  "CTF/Pwn/题库/nssctf/pwn.md": [
+    "/knowledge/01-competition/practice/web/nssctf/pwn/"
+  ],
+  "工具/Pwn/手册/pwntools 常用命令速查表.md": [
+    "/knowledge/01-competition/practice/web/nssctf/pwntools-%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5%E8%A1%A8/"
+  ],
+  "CTF/Web/题库/nssctf/web.md": [
+    "/knowledge/01-competition/practice/web/nssctf/web/"
+  ],
+  "AWDP/综合/基础/02-awdp.md": [
+    "/knowledge/02-awdp/02-awdp/"
+  ],
+  "AWDP/Pwn/基础/awdp-pwn.md": [
+    "/knowledge/02-awdp/awdp-pwn/"
+  ],
+  "AWDP/Web/基础/AWDPweb课程讲义.md": [
+    "/knowledge/02-awdp/awdpweb%E8%AF%BE%E7%A8%8B%E8%AE%B2%E4%B9%89/"
+  ],
+  "AWDP/Reverse/基础/ida还原proto文件.md": [
+    "/knowledge/02-awdp/ida%E8%BF%98%E5%8E%9Fproto%E6%96%87%E4%BB%B6/"
+  ],
+  "渗透/Web/漏洞研究/CVE.md": [
+    "/knowledge/03-knowledge/cve/"
+  ],
+  "大数据/数据分析/基础/pandas使用方法.md": [
+    "/knowledge/03-knowledge/pandas%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/"
+  ],
+  "取证/流量分析/题库/流量分析.md": [
+    "/knowledge/03-knowledge/%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90/"
+  ],
+  "渗透/综合/基础/网络攻防技术.md": [
+    "/knowledge/03-knowledge/%E7%BD%91%E7%BB%9C%E6%94%BB%E9%98%B2%E6%8A%80%E6%9C%AF/"
+  ],
+  "工具/Reverse/Kali/adb.md": [
+    "/knowledge/04-tools-systems/kali/adb/"
+  ],
+  "工具/Reverse/Kali/apktool.md": [
+    "/knowledge/04-tools-systems/kali/apktool/"
+  ],
+  "工具/取证/Kali/binwalk.md": [
+    "/knowledge/04-tools-systems/kali/binwalk/"
+  ],
+  "工具/内网与网络/Kali/bloodhound.md": [
+    "/knowledge/04-tools-systems/kali/bloodhound/"
+  ],
+  "工具/Web/Kali/burpsuite.md": [
+    "/knowledge/04-tools-systems/kali/burpsuite/"
+  ],
+  "工具/Pwn/Kali/checksec.md": [
+    "/knowledge/04-tools-systems/kali/checksec/"
+  ],
+  "工具/Web/Kali/curl.md": [
+    "/knowledge/04-tools-systems/kali/curl/"
+  ],
+  "工具/Web/Kali/dirsearch.md": [
+    "/knowledge/04-tools-systems/kali/dirsearch/"
+  ],
+  "工具/Web/Kali/feroxbuster.md": [
+    "/knowledge/04-tools-systems/kali/feroxbuster/"
+  ],
+  "工具/Web/Kali/ffuf.md": [
+    "/knowledge/04-tools-systems/kali/ffuf/"
+  ],
+  "工具/Reverse/Kali/file.md": [
+    "/knowledge/04-tools-systems/kali/file/"
+  ],
+  "工具/取证/Kali/foremost.md": [
+    "/knowledge/04-tools-systems/kali/foremost/"
+  ],
+  "工具/Pwn/Kali/gdb-multiarch.md": [
+    "/knowledge/04-tools-systems/kali/gdb-multiarch/"
+  ],
+  "工具/Pwn/Kali/gdb.md": [
+    "/knowledge/04-tools-systems/kali/gdb/"
+  ],
+  "工具/Reverse/Kali/ghidra.md": [
+    "/knowledge/04-tools-systems/kali/ghidra/"
+  ],
+  "工具/Pwn/Kali/glibc-all-in-one.md": [
+    "/knowledge/04-tools-systems/kali/glibc-all-in-one/"
+  ],
+  "工具/Web/Kali/gobuster.md": [
+    "/knowledge/04-tools-systems/kali/gobuster/"
+  ],
+  "工具/密码学与口令/Kali/hash-identifier.md": [
+    "/knowledge/04-tools-systems/kali/hash-identifier/"
+  ],
+  "工具/密码学与口令/Kali/hashcat.md": [
+    "/knowledge/04-tools-systems/kali/hashcat/"
+  ],
+  "工具/密码学与口令/Kali/hashid.md": [
+    "/knowledge/04-tools-systems/kali/hashid/"
+  ],
+  "工具/Web/Kali/httpie.md": [
+    "/knowledge/04-tools-systems/kali/httpie/"
+  ],
+  "工具/密码学与口令/Kali/hydra.md": [
+    "/knowledge/04-tools-systems/kali/hydra/"
+  ],
+  "工具/内网与网络/Kali/impacket-scripts.md": [
+    "/knowledge/04-tools-systems/kali/impacket-scripts/"
+  ],
+  "工具/Reverse/Kali/jadx.md": [
+    "/knowledge/04-tools-systems/kali/jadx/"
+  ],
+  "工具/密码学与口令/Kali/john.md": [
+    "/knowledge/04-tools-systems/kali/john/"
+  ],
+  "工具/取证/Kali/journalctl.md": [
+    "/knowledge/04-tools-systems/kali/journalctl/"
+  ],
+  "工具/内网与网络/Kali/ldapsearch.md": [
+    "/knowledge/04-tools-systems/kali/ldapsearch/"
+  ],
+  "工具/Pwn/Kali/libc-database使用说明.md": [
+    "/knowledge/04-tools-systems/kali/libc-database%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/"
+  ],
+  "工具/取证/Kali/libimage-exiftool-perl.md": [
+    "/knowledge/04-tools-systems/kali/libimage-exiftool-perl/"
+  ],
+  "工具/内网与网络/Kali/netexec.md": [
+    "/knowledge/04-tools-systems/kali/netexec/"
+  ],
+  "工具/Web/Kali/nikto.md": [
+    "/knowledge/04-tools-systems/kali/nikto/"
+  ],
+  "工具/内网与网络/Kali/nmap.md": [
+    "/knowledge/04-tools-systems/kali/nmap/"
+  ],
+  "工具/Pwn/Kali/objdump.md": [
+    "/knowledge/04-tools-systems/kali/objdump/"
+  ],
+  "工具/Pwn/Kali/one_gadget.md": [
+    "/knowledge/04-tools-systems/kali/one_gadget/"
+  ],
+  "工具/密码学与口令/Kali/openssl.md": [
+    "/knowledge/04-tools-systems/kali/openssl/"
+  ],
+  "工具/内网与网络/Kali/openvpn.md": [
+    "/knowledge/04-tools-systems/kali/openvpn/"
+  ],
+  "工具/Pwn/Kali/patchelf.md": [
+    "/knowledge/04-tools-systems/kali/patchelf/"
+  ],
+  "工具/Pwn/Kali/python3-pwntools.md": [
+    "/knowledge/04-tools-systems/kali/python3-pwntools/"
+  ],
+  "工具/系统与环境/Kali/python3.md": [
+    "/knowledge/04-tools-systems/kali/python3/"
+  ],
+  "工具/Reverse/Kali/radare2.md": [
+    "/knowledge/04-tools-systems/kali/radare2/"
+  ],
+  "工具/Pwn/Kali/readelf.md": [
+    "/knowledge/04-tools-systems/kali/readelf/"
+  ],
+  "工具/内网与网络/Kali/responder.md": [
+    "/knowledge/04-tools-systems/kali/responder/"
+  ],
+  "工具/Pwn/Kali/rlwrap.md": [
+    "/knowledge/04-tools-systems/kali/rlwrap/"
+  ],
+  "工具/Pwn/Kali/ROPgadget 1.md": [
+    "/knowledge/04-tools-systems/kali/ropgadget-1/"
+  ],
+  "工具/Pwn/Kali/seccomp-tools.md": [
+    "/knowledge/04-tools-systems/kali/seccomp-tools/"
+  ],
+  "工具/字典与资源/Kali/seclists.md": [
+    "/knowledge/04-tools-systems/kali/seclists/"
+  ],
+  "工具/取证/Kali/sleuthkit.md": [
+    "/knowledge/04-tools-systems/kali/sleuthkit/"
+  ],
+  "工具/内网与网络/Kali/smbclient.md": [
+    "/knowledge/04-tools-systems/kali/smbclient/"
+  ],
+  "工具/内网与网络/Kali/socat.md": [
+    "/knowledge/04-tools-systems/kali/socat/"
+  ],
+  "工具/Web/Kali/sqlmap.md": [
+    "/knowledge/04-tools-systems/kali/sqlmap/"
+  ],
+  "工具/内网与网络/Kali/ss.md": [
+    "/knowledge/04-tools-systems/kali/ss/"
+  ],
+  "工具/Reverse/Kali/strings.md": [
+    "/knowledge/04-tools-systems/kali/strings/"
+  ],
+  "工具/系统与环境/Kali/systemctl.md": [
+    "/knowledge/04-tools-systems/kali/systemctl/"
+  ],
+  "工具/取证/Kali/tcpdump.md": [
+    "/knowledge/04-tools-systems/kali/tcpdump/"
+  ],
+  "工具/取证/Kali/testdisk.md": [
+    "/knowledge/04-tools-systems/kali/testdisk/"
+  ],
+  "工具/取证/Kali/tshark.md": [
+    "/knowledge/04-tools-systems/kali/tshark/"
+  ],
+  "工具/Web/Kali/wfuzz.md": [
+    "/knowledge/04-tools-systems/kali/wfuzz/"
+  ],
+  "工具/内网与网络/Kali/wireguard-tools.md": [
+    "/knowledge/04-tools-systems/kali/wireguard-tools/"
+  ],
+  "工具/取证/Kali/wireshark.md": [
+    "/knowledge/04-tools-systems/kali/wireshark/"
+  ],
+  "工具/字典与资源/Kali/wordlists.md": [
+    "/knowledge/04-tools-systems/kali/wordlists/"
+  ],
+  "工具/Reverse/Kali/xxd.md": [
+    "/knowledge/04-tools-systems/kali/xxd/"
+  ],
+  "工具/取证/Kali/yara.md": [
+    "/knowledge/04-tools-systems/kali/yara/"
+  ],
+  "工具/系统与环境/Kali/总结.md": [
+    "/knowledge/04-tools-systems/kali/%E6%80%BB%E7%BB%93/"
+  ],
+  "工具/系统与环境/分类手册/总结.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/00-%E6%80%BB%E8%A7%88%E4%B8%8E%E7%8E%AF%E5%A2%83/%E6%80%BB%E7%BB%93/"
+  ],
+  "工具/系统与环境/分类手册/环境变量挂载.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/00-%E6%80%BB%E8%A7%88%E4%B8%8E%E7%8E%AF%E5%A2%83/%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E6%8C%82%E8%BD%BD/"
+  ],
+  "工具/Web/分类手册/burpsuite.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/01-web%E6%B8%97%E9%80%8F%E4%B8%8E%E6%8E%A5%E5%8F%A3%E6%B5%8B%E8%AF%95/burpsuite/"
+  ],
+  "工具/Web/分类手册/curl.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/01-web%E6%B8%97%E9%80%8F%E4%B8%8E%E6%8E%A5%E5%8F%A3%E6%B5%8B%E8%AF%95/curl/"
+  ],
+  "工具/Web/分类手册/dirsearch.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/01-web%E6%B8%97%E9%80%8F%E4%B8%8E%E6%8E%A5%E5%8F%A3%E6%B5%8B%E8%AF%95/dirsearch/"
+  ],
+  "工具/Web/分类手册/feroxbuster.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/01-web%E6%B8%97%E9%80%8F%E4%B8%8E%E6%8E%A5%E5%8F%A3%E6%B5%8B%E8%AF%95/feroxbuster/"
+  ],
+  "工具/Web/分类手册/ffuf.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/01-web%E6%B8%97%E9%80%8F%E4%B8%8E%E6%8E%A5%E5%8F%A3%E6%B5%8B%E8%AF%95/ffuf/"
+  ],
+  "工具/Web/分类手册/gobuster.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/01-web%E6%B8%97%E9%80%8F%E4%B8%8E%E6%8E%A5%E5%8F%A3%E6%B5%8B%E8%AF%95/gobuster/"
+  ],
+  "工具/Web/分类手册/httpie.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/01-web%E6%B8%97%E9%80%8F%E4%B8%8E%E6%8E%A5%E5%8F%A3%E6%B5%8B%E8%AF%95/httpie/"
+  ],
+  "工具/Web/分类手册/nikto.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/01-web%E6%B8%97%E9%80%8F%E4%B8%8E%E6%8E%A5%E5%8F%A3%E6%B5%8B%E8%AF%95/nikto/"
+  ],
+  "工具/Web/分类手册/sqlmap.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/01-web%E6%B8%97%E9%80%8F%E4%B8%8E%E6%8E%A5%E5%8F%A3%E6%B5%8B%E8%AF%95/sqlmap/"
+  ],
+  "工具/Web/分类手册/wfuzz.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/01-web%E6%B8%97%E9%80%8F%E4%B8%8E%E6%8E%A5%E5%8F%A3%E6%B5%8B%E8%AF%95/wfuzz/"
+  ],
+  "工具/内网与网络/分类手册/bloodhound.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/02-%E5%86%85%E7%BD%91%E4%B8%8Ead/bloodhound/"
+  ],
+  "工具/内网与网络/分类手册/impacket-scripts.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/02-%E5%86%85%E7%BD%91%E4%B8%8Ead/impacket-scripts/"
+  ],
+  "工具/内网与网络/分类手册/ldapsearch.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/02-%E5%86%85%E7%BD%91%E4%B8%8Ead/ldapsearch/"
+  ],
+  "工具/内网与网络/分类手册/netexec.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/02-%E5%86%85%E7%BD%91%E4%B8%8Ead/netexec/"
+  ],
+  "工具/内网与网络/分类手册/responder.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/02-%E5%86%85%E7%BD%91%E4%B8%8Ead/responder/"
+  ],
+  "工具/内网与网络/分类手册/smbclient.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/02-%E5%86%85%E7%BD%91%E4%B8%8Ead/smbclient/"
+  ],
+  "工具/内网与网络/分类手册/nmap.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/03-%E7%BD%91%E7%BB%9C%E6%89%AB%E6%8F%8F%E4%B8%8E%E9%9A%A7%E9%81%93vpn/nmap/"
+  ],
+  "工具/内网与网络/分类手册/Nmap_详细使用手册.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/03-%E7%BD%91%E7%BB%9C%E6%89%AB%E6%8F%8F%E4%B8%8E%E9%9A%A7%E9%81%93vpn/nmap_%E8%AF%A6%E7%BB%86%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C/"
+  ],
+  "工具/内网与网络/分类手册/openvpn.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/03-%E7%BD%91%E7%BB%9C%E6%89%AB%E6%8F%8F%E4%B8%8E%E9%9A%A7%E9%81%93vpn/openvpn/"
+  ],
+  "工具/内网与网络/分类手册/socat.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/03-%E7%BD%91%E7%BB%9C%E6%89%AB%E6%8F%8F%E4%B8%8E%E9%9A%A7%E9%81%93vpn/socat/"
+  ],
+  "工具/内网与网络/分类手册/ss.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/03-%E7%BD%91%E7%BB%9C%E6%89%AB%E6%8F%8F%E4%B8%8E%E9%9A%A7%E9%81%93vpn/ss/"
+  ],
+  "工具/内网与网络/分类手册/wireguard-tools.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/03-%E7%BD%91%E7%BB%9C%E6%89%AB%E6%8F%8F%E4%B8%8E%E9%9A%A7%E9%81%93vpn/wireguard-tools/"
+  ],
+  "工具/Pwn/分类手册/checksec.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/04-pwn%E4%B8%8E%E4%BA%8C%E8%BF%9B%E5%88%B6%E5%88%A9%E7%94%A8/checksec/"
+  ],
+  "工具/Pwn/分类手册/gdb-multiarch.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/04-pwn%E4%B8%8E%E4%BA%8C%E8%BF%9B%E5%88%B6%E5%88%A9%E7%94%A8/gdb-multiarch/"
+  ],
+  "工具/Pwn/分类手册/gdb.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/04-pwn%E4%B8%8E%E4%BA%8C%E8%BF%9B%E5%88%B6%E5%88%A9%E7%94%A8/gdb/"
+  ],
+  "工具/Pwn/分类手册/glibc-all-in-one.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/04-pwn%E4%B8%8E%E4%BA%8C%E8%BF%9B%E5%88%B6%E5%88%A9%E7%94%A8/glibc-all-in-one/"
+  ],
+  "工具/Pwn/分类手册/libc-database.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/04-pwn%E4%B8%8E%E4%BA%8C%E8%BF%9B%E5%88%B6%E5%88%A9%E7%94%A8/libc-database/"
+  ],
+  "工具/Pwn/分类手册/objdump.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/04-pwn%E4%B8%8E%E4%BA%8C%E8%BF%9B%E5%88%B6%E5%88%A9%E7%94%A8/objdump/"
+  ],
+  "工具/Pwn/分类手册/one-gadget.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/04-pwn%E4%B8%8E%E4%BA%8C%E8%BF%9B%E5%88%B6%E5%88%A9%E7%94%A8/one-gadget/"
+  ],
+  "工具/Pwn/分类手册/patchelf.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/04-pwn%E4%B8%8E%E4%BA%8C%E8%BF%9B%E5%88%B6%E5%88%A9%E7%94%A8/patchelf/"
+  ],
+  "工具/Pwn/分类手册/pwntools.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/04-pwn%E4%B8%8E%E4%BA%8C%E8%BF%9B%E5%88%B6%E5%88%A9%E7%94%A8/pwntools/"
+  ],
+  "工具/Pwn/分类手册/readelf.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/04-pwn%E4%B8%8E%E4%BA%8C%E8%BF%9B%E5%88%B6%E5%88%A9%E7%94%A8/readelf/"
+  ],
+  "工具/Pwn/分类手册/rlwrap.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/04-pwn%E4%B8%8E%E4%BA%8C%E8%BF%9B%E5%88%B6%E5%88%A9%E7%94%A8/rlwrap/"
+  ],
+  "工具/Pwn/分类手册/ropgadget.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/04-pwn%E4%B8%8E%E4%BA%8C%E8%BF%9B%E5%88%B6%E5%88%A9%E7%94%A8/ropgadget/"
+  ],
+  "工具/Pwn/分类手册/seccomp-tools.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/04-pwn%E4%B8%8E%E4%BA%8C%E8%BF%9B%E5%88%B6%E5%88%A9%E7%94%A8/seccomp-tools/"
+  ],
+  "工具/Reverse/分类手册/adb.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/05-%E9%80%86%E5%90%91%E4%B8%8E%E7%A7%BB%E5%8A%A8%E5%AE%89%E5%85%A8/adb/"
+  ],
+  "工具/Reverse/分类手册/apktool.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/05-%E9%80%86%E5%90%91%E4%B8%8E%E7%A7%BB%E5%8A%A8%E5%AE%89%E5%85%A8/apktool/"
+  ],
+  "工具/Reverse/分类手册/file.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/05-%E9%80%86%E5%90%91%E4%B8%8E%E7%A7%BB%E5%8A%A8%E5%AE%89%E5%85%A8/file/"
+  ],
+  "工具/Reverse/分类手册/ghidra.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/05-%E9%80%86%E5%90%91%E4%B8%8E%E7%A7%BB%E5%8A%A8%E5%AE%89%E5%85%A8/ghidra/"
+  ],
+  "工具/Reverse/分类手册/jadx.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/05-%E9%80%86%E5%90%91%E4%B8%8E%E7%A7%BB%E5%8A%A8%E5%AE%89%E5%85%A8/jadx/"
+  ],
+  "工具/Reverse/分类手册/radare2.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/05-%E9%80%86%E5%90%91%E4%B8%8E%E7%A7%BB%E5%8A%A8%E5%AE%89%E5%85%A8/radare2/"
+  ],
+  "工具/Reverse/分类手册/strings.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/05-%E9%80%86%E5%90%91%E4%B8%8E%E7%A7%BB%E5%8A%A8%E5%AE%89%E5%85%A8/strings/"
+  ],
+  "工具/Reverse/分类手册/xxd.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/05-%E9%80%86%E5%90%91%E4%B8%8E%E7%A7%BB%E5%8A%A8%E5%AE%89%E5%85%A8/xxd/"
+  ],
+  "工具/取证/分类手册/binwalk.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/06-%E5%8F%96%E8%AF%81%E4%B8%8E%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90/binwalk/"
+  ],
+  "工具/取证/分类手册/exiftool.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/06-%E5%8F%96%E8%AF%81%E4%B8%8E%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90/exiftool/"
+  ],
+  "工具/取证/分类手册/foremost.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/06-%E5%8F%96%E8%AF%81%E4%B8%8E%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90/foremost/"
+  ],
+  "工具/取证/分类手册/journalctl.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/06-%E5%8F%96%E8%AF%81%E4%B8%8E%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90/journalctl/"
+  ],
+  "工具/取证/分类手册/pdfid.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/06-%E5%8F%96%E8%AF%81%E4%B8%8E%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90/pdfid/"
+  ],
+  "工具/取证/分类手册/tcpdump.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/06-%E5%8F%96%E8%AF%81%E4%B8%8E%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90/tcpdump/"
+  ],
+  "工具/取证/分类手册/testdisk.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/06-%E5%8F%96%E8%AF%81%E4%B8%8E%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90/testdisk/"
+  ],
+  "工具/取证/分类手册/the-sleuth-kit.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/06-%E5%8F%96%E8%AF%81%E4%B8%8E%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90/the-sleuth-kit/"
+  ],
+  "工具/取证/分类手册/tshark.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/06-%E5%8F%96%E8%AF%81%E4%B8%8E%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90/tshark/"
+  ],
+  "工具/取证/分类手册/wireshark.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/06-%E5%8F%96%E8%AF%81%E4%B8%8E%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90/wireshark/"
+  ],
+  "工具/取证/分类手册/yara.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/06-%E5%8F%96%E8%AF%81%E4%B8%8E%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90/yara/"
+  ],
+  "工具/密码学与口令/分类手册/hash-identifier.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/07-%E5%AF%86%E7%A0%81%E5%AD%A6%E4%B8%8E%E5%8F%A3%E4%BB%A4%E6%94%BB%E5%87%BB/hash-identifier/"
+  ],
+  "工具/密码学与口令/分类手册/hashcat.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/07-%E5%AF%86%E7%A0%81%E5%AD%A6%E4%B8%8E%E5%8F%A3%E4%BB%A4%E6%94%BB%E5%87%BB/hashcat/"
+  ],
+  "工具/密码学与口令/分类手册/hashid.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/07-%E5%AF%86%E7%A0%81%E5%AD%A6%E4%B8%8E%E5%8F%A3%E4%BB%A4%E6%94%BB%E5%87%BB/hashid/"
+  ],
+  "工具/密码学与口令/分类手册/hydra.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/07-%E5%AF%86%E7%A0%81%E5%AD%A6%E4%B8%8E%E5%8F%A3%E4%BB%A4%E6%94%BB%E5%87%BB/hydra/"
+  ],
+  "工具/密码学与口令/分类手册/john-the-ripper.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/07-%E5%AF%86%E7%A0%81%E5%AD%A6%E4%B8%8E%E5%8F%A3%E4%BB%A4%E6%94%BB%E5%87%BB/john-the-ripper/"
+  ],
+  "工具/密码学与口令/分类手册/openssl.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/07-%E5%AF%86%E7%A0%81%E5%AD%A6%E4%B8%8E%E5%8F%A3%E4%BB%A4%E6%94%BB%E5%87%BB/openssl/"
+  ],
+  "工具/系统与环境/分类手册/python3.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/08-%E9%80%9A%E7%94%A8%E8%84%9A%E6%9C%AC%E4%B8%8E%E7%B3%BB%E7%BB%9F%E8%BF%90%E7%BB%B4/python3/"
+  ],
+  "工具/系统与环境/分类手册/systemctl.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/08-%E9%80%9A%E7%94%A8%E8%84%9A%E6%9C%AC%E4%B8%8E%E7%B3%BB%E7%BB%9F%E8%BF%90%E7%BB%B4/systemctl/"
+  ],
+  "工具/字典与资源/分类手册/seclists.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/09-%E5%AD%97%E5%85%B8%E4%B8%8E%E8%B5%84%E6%BA%90%E5%BA%93/seclists/"
+  ],
+  "工具/字典与资源/分类手册/wordlists.md": [
+    "/knowledge/04-tools-systems/kali/%E6%8C%89%E4%BD%BF%E7%94%A8%E9%A2%86%E5%9F%9F%E6%95%B4%E7%90%86/09-%E5%AD%97%E5%85%B8%E4%B8%8E%E8%B5%84%E6%BA%90%E5%BA%93/wordlists/"
+  ],
+  "工具/系统与环境/Kali/环境变量挂载.md": [
+    "/knowledge/04-tools-systems/kali/%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E6%8C%82%E8%BD%BD/"
+  ],
+  "工具/系统与环境/Windows/7zr.md": [
+    "/knowledge/04-tools-systems/windows/7zr/"
+  ],
+  "工具/取证/Windows/AIM_diff.md": [
+    "/knowledge/04-tools-systems/windows/aim_diff/"
+  ],
+  "工具/取证/Windows/Arsenal-Image-Mounter.md": [
+    "/knowledge/04-tools-systems/windows/arsenal-image-mounter/"
+  ],
+  "工具/内网与网络/Windows/awdp-user-vpnfile1-30.md": [
+    "/knowledge/04-tools-systems/windows/awdp-user-vpnfile1-30/"
+  ],
+  "工具/Pwn/Windows/AwdPwnPatcher.md": [
+    "/knowledge/04-tools-systems/windows/awdpwnpatcher/"
+  ],
+  "工具/取证/Windows/binwalk.md": [
+    "/knowledge/04-tools-systems/windows/binwalk/"
+  ],
+  "工具/取证/Windows/browser_dbs.md": [
+    "/knowledge/04-tools-systems/windows/browser_dbs/"
+  ],
+  "工具/Web/Windows/commix.md": [
+    "/knowledge/04-tools-systems/windows/commix/"
+  ],
+  "工具/取证/Windows/D_Safe.md": [
+    "/knowledge/04-tools-systems/windows/d_safe/"
+  ],
+  "工具/Web/Windows/dalfox.md": [
+    "/knowledge/04-tools-systems/windows/dalfox/"
+  ],
+  "工具/Reverse/Windows/Detect-It-Easy.md": [
+    "/knowledge/04-tools-systems/windows/detect-it-easy/"
+  ],
+  "工具/Reverse/Windows/DIE.md": [
+    "/knowledge/04-tools-systems/windows/die/"
+  ],
+  "工具/取证/Windows/Dokany.md": [
+    "/knowledge/04-tools-systems/windows/dokany/"
+  ],
+  "工具/Web/Windows/ffuf.md": [
+    "/knowledge/04-tools-systems/windows/ffuf/"
+  ],
+  "工具/Web/Windows/Gopherus.md": [
+    "/knowledge/04-tools-systems/windows/gopherus/"
+  ],
+  "工具/密码学与口令/Windows/hashcat.md": [
+    "/knowledge/04-tools-systems/windows/hashcat/"
+  ],
+  "工具/系统与环境/Windows/Hello_CTF-Shell.md": [
+    "/knowledge/04-tools-systems/windows/hello_ctf-shell/"
+  ],
+  "工具/Reverse/Windows/IDA-Pro.md": [
+    "/knowledge/04-tools-systems/windows/ida-pro/"
+  ],
+  "工具/Pwn/Windows/libc-offset-utools-plugin.md": [
+    "/knowledge/04-tools-systems/windows/libc-offset-utools-plugin/"
+  ],
+  "工具/Reverse/Windows/malcat.md": [
+    "/knowledge/04-tools-systems/windows/malcat/"
+  ],
+  "工具/取证/Windows/MemProcFS.md": [
+    "/knowledge/04-tools-systems/windows/memprocfs/"
+  ],
+  "工具/内网与网络/Windows/ngrok.md": [
+    "/knowledge/04-tools-systems/windows/ngrok/"
+  ],
+  "工具/Web/Windows/nuclei.md": [
+    "/knowledge/04-tools-systems/windows/nuclei/"
+  ],
+  "工具/内网与网络/Windows/OpenVPN-Connect.md": [
+    "/knowledge/04-tools-systems/windows/openvpn-connect/"
+  ],
+  "工具/Reverse/Windows/PEiD.md": [
+    "/knowledge/04-tools-systems/windows/peid/"
+  ],
+  "工具/Pwn/Windows/pwn-asm-utools-plugin.md": [
+    "/knowledge/04-tools-systems/windows/pwn-asm-utools-plugin/"
+  ],
+  "工具/Reverse/Windows/pyinstxtractor.md": [
+    "/knowledge/04-tools-systems/windows/pyinstxtractor/"
+  ],
+  "工具/Reverse/Windows/PyLingual.md": [
+    "/knowledge/04-tools-systems/windows/pylingual/"
+  ],
+  "工具/取证/Windows/Realm-Studio.md": [
+    "/knowledge/04-tools-systems/windows/realm-studio/"
+  ],
+  "工具/取证/Windows/Sandboxie-Plus.md": [
+    "/knowledge/04-tools-systems/windows/sandboxie-plus/"
+  ],
+  "工具/取证/Windows/sleuthkit.md": [
+    "/knowledge/04-tools-systems/windows/sleuthkit/"
+  ],
+  "工具/Web/Windows/sqlmap-dev.md": [
+    "/knowledge/04-tools-systems/windows/sqlmap-dev/"
+  ],
+  "工具/Web/Windows/SSH-Terrapin-Attack.md": [
+    "/knowledge/04-tools-systems/windows/ssh-terrapin-attack/"
+  ],
+  "工具/Web/Windows/Struts2-Scan.md": [
+    "/knowledge/04-tools-systems/windows/struts2-scan/"
+  ],
+  "工具/Web/Windows/Struts2扫描.md": [
+    "/knowledge/04-tools-systems/windows/struts2%E6%89%AB%E6%8F%8F/"
+  ],
+  "工具/Reverse/Windows/upx.md": [
+    "/knowledge/04-tools-systems/windows/upx/"
+  ],
+  "工具/系统与环境/Windows/总结.md": [
+    "/knowledge/04-tools-systems/windows/%E6%80%BB%E7%BB%93/"
+  ],
+  "工具/取证/Windows/焚靖.md": [
+    "/knowledge/04-tools-systems/windows/%E7%84%9A%E9%9D%96/"
+  ],
+  "工具/系统与环境/Windows/环境变量挂载.md": [
+    "/knowledge/04-tools-systems/windows/%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E6%8C%82%E8%BD%BD/"
+  ],
+  "工具/取证/Windows/血瞳插件.md": [
+    "/knowledge/04-tools-systems/windows/%E8%A1%80%E7%9E%B3%E6%8F%92%E4%BB%B6/"
+  ],
+  "CTF/Pwn/题库/MOECTF2025/动态/00-入门指北-hellopwn.md": [
+    "/knowledge/class/1_2025moe/%E5%8A%A8%E6%80%81/00-%E5%85%A5%E9%97%A8%E6%8C%87%E5%8C%97-hellopwn/"
+  ],
+  "CTF/Pwn/题库/MOECTF2025/动态/01-ez_u64.md": [
+    "/knowledge/class/1_2025moe/%E5%8A%A8%E6%80%81/01-ez_u64/"
+  ],
+  "CTF/Pwn/题库/MOECTF2025/动态/02-find_it.md": [
+    "/knowledge/class/1_2025moe/%E5%8A%A8%E6%80%81/02-find_it/"
+  ],
+  "CTF/Pwn/题库/MOECTF2025/动态/03-EZtext.md": [
+    "/knowledge/class/1_2025moe/%E5%8A%A8%E6%80%81/03-eztext/"
+  ],
+  "CTF/Pwn/题库/MOECTF2025/动态/04-ezshellcode.md": [
+    "/knowledge/class/1_2025moe/%E5%8A%A8%E6%80%81/04-ezshellcode/"
+  ],
+  "CTF/Pwn/题库/MOECTF2025/动态/05-认识libc.md": [
+    "/knowledge/class/1_2025moe/%E5%8A%A8%E6%80%81/05-%E8%AE%A4%E8%AF%86libc/"
+  ],
+  "CTF/Pwn/题库/MOECTF2025/静态/1_MOEctf.md": [
+    "/knowledge/class/1_2025moe/%E9%9D%99%E6%80%81/1_moectf/"
+  ],
+  "CTF/Crypto/题库/CTFshow/crypto.md": [
+    "/knowledge/ctfshow/crypto/"
+  ],
+  "CTF/综合/基础/CTFshow/CTF_靶场通用解题流程.md": [
+    "/knowledge/ctfshow/ctf_%E9%9D%B6%E5%9C%BA%E9%80%9A%E7%94%A8%E8%A7%A3%E9%A2%98%E6%B5%81%E7%A8%8B/"
+  ],
+  "CTF/综合/题库/CTFshow/ctfshow.md": [
+    "/knowledge/ctfshow/ctfshow/"
+  ],
+  "CTF/Pwn/基础/CTFshow/C-反编译对应.md": [
+    "/knowledge/ctfshow/pwn/c-%E5%8F%8D%E7%BC%96%E8%AF%91%E5%AF%B9%E5%BA%94/"
+  ],
+  "CTF/Pwn/基础/CTFshow/GDB常用命令.md": [
+    "/knowledge/ctfshow/pwn/gdb%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4/"
+  ],
+  "CTF/Pwn/基础/CTFshow/IDA反编译失败情况总结.md": [
+    "/knowledge/ctfshow/pwn/ida%E5%8F%8D%E7%BC%96%E8%AF%91%E5%A4%B1%E8%B4%A5%E6%83%85%E5%86%B5%E6%80%BB%E7%BB%93/"
+  ],
+  "CTF/Pwn/题库/CTFshow/pwn.md": [
+    "/knowledge/ctfshow/pwn/pwn/"
+  ],
+  "CTF/Pwn/基础/CTFshow/pwn_stack_overflow_python_notes.md": [
+    "/knowledge/ctfshow/pwn/pwn_stack_overflow_python_notes/"
+  ],
+  "CTF/Pwn/基础/CTFshow/pwn基础知识.md": [
+    "/knowledge/ctfshow/pwn/pwn%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/"
+  ],
+  "CTF/Pwn/基础/CTFshow/pwn学习.md": [
+    "/knowledge/ctfshow/pwn/pwn%E5%AD%A6%E4%B9%A0/"
+  ],
+  "CTF/Pwn/基础/CTFshow/pwn小端序与payload顺序.md": [
+    "/knowledge/ctfshow/pwn/pwn%E5%B0%8F%E7%AB%AF%E5%BA%8F%E4%B8%8Epayload%E9%A1%BA%E5%BA%8F/"
+  ],
+  "CTF/Pwn/基础/CTFshow/pwn常用系统调用.md": [
+    "/knowledge/ctfshow/pwn/pwn%E5%B8%B8%E7%94%A8%E7%B3%BB%E7%BB%9F%E8%B0%83%E7%94%A8/"
+  ],
+  "CTF/Pwn/基础/CTFshow/pwn栈溢出题型模板.md": [
+    "/knowledge/ctfshow/pwn/pwn%E6%A0%88%E6%BA%A2%E5%87%BA%E9%A2%98%E5%9E%8B%E6%A8%A1%E6%9D%BF/"
+  ],
+  "CTF/Pwn/基础/CTFshow/ROPgadget.md": [
+    "/knowledge/ctfshow/pwn/ropgadget/"
+  ],
+  "CTF/Pwn/基础/CTFshow/常用命令.md": [
+    "/knowledge/ctfshow/pwn/%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4/"
+  ],
+  "CTF/Pwn/基础/CTFshow/文件标识符fd和FILE结构体.md": [
+    "/knowledge/ctfshow/pwn/%E6%96%87%E4%BB%B6%E6%A0%87%E8%AF%86%E7%AC%A6fd%E5%92%8Cfile%E7%BB%93%E6%9E%84%E4%BD%93/"
+  ],
+  "CTF/Misc/题库/CTFshow/stega.md": [
+    "/knowledge/ctfshow/stega/"
+  ],
+  "CTF/Web/题库/CTFshow/WEB.md": [
+    "/knowledge/ctfshow/web/web/"
+  ],
+  "CTF/Web/基础/CTFshow/web入门.md": [
+    "/knowledge/ctfshow/web/web%E5%85%A5%E9%97%A8/"
+  ],
+  "CTF/Web/题库/CTFshow/XSS学习靶场1.md": [
+    "/knowledge/ctfshow/web/xss%E5%AD%A6%E4%B9%A0%E9%9D%B6%E5%9C%BA1/"
+  ]
+}

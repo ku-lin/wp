@@ -18,7 +18,7 @@
   Usage:
       powershell -File scripts\Build-Site.ps1              # one-off build into public/
       powershell -File scripts\Build-Site.ps1 -Serve       # dev server on :1420
-      powershell -File scripts\Build-Site.ps1 -SkipSync    # metadata only, no vault copy
+      powershell -File scripts\Build-Site.ps1 -SkipSync    # build repository snapshot only
 #>
 [CmdletBinding()]
 param(
@@ -29,7 +29,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $site = Split-Path -Parent $PSScriptRoot
-$hugo = 'S:\wp\tools\hugo\hugo.exe'
+$hugo = Join-Path (Split-Path -Parent $site) 'tools\hugo\hugo.exe'
 
 if (-not (Test-Path -LiteralPath $hugo)) {
   # Windows PowerShell 5.1 has no null-conditional operator, so this stays verbose.
@@ -42,10 +42,10 @@ if (-not (Test-Path -LiteralPath $hugo)) {
 
 if (-not $SkipSync) {
   & (Join-Path $PSScriptRoot 'Sync-Vault.ps1')
+  & (Join-Path $PSScriptRoot 'New-ImageMap.ps1')
+  & (Join-Path $PSScriptRoot 'New-WikiMap.ps1')
+  & (Join-Path $PSScriptRoot 'New-NoteDates.ps1')
 }
-& (Join-Path $PSScriptRoot 'New-ImageMap.ps1')
-& (Join-Path $PSScriptRoot 'New-WikiMap.ps1')
-& (Join-Path $PSScriptRoot 'New-NoteDates.ps1')
 
 $env:HUGO_CACHEDIR = Join-Path $site '.hugo-cache'
 
@@ -58,3 +58,4 @@ if ($Serve) {
 else {
   & $hugo --source $site --destination (Join-Path $site 'public') --gc --minify
 }
+if ($LASTEXITCODE -ne 0) { throw "Hugo exited with code $LASTEXITCODE" }

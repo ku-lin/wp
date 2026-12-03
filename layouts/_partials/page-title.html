@@ -12,6 +12,12 @@
   Call with: {{ partial "page-title.html" . }}
 */ -}}
 {{- $title := .Title -}}
+{{- if .IsSection -}}
+  {{- with .File -}}
+    {{- $folder := path.Base (strings.TrimSuffix "/" .Dir) -}}
+    {{- with index hugo.Data.topics $folder -}}{{- $title = . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
 {{- if not $title -}}
   {{- with .File -}}
     {{- $title = .ContentBaseName -}}

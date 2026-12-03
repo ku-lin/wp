@@ -1,0 +1,173 @@
+{{- define "main" }}
+{{- $isKnowledge := eq .Section "knowledge" -}}
+{{- $headers := findRE "(?s)<h[1-6][^>]*>.*?</h[1-6]>" .Content -}}
+{{- $hasHeaders := ge (len $headers) 1 -}}
+{{- $tocHTML := .TableOfContents -}}
+{{- $tocContent := "" -}}
+{{- if $hasHeaders -}}
+  {{- $flat := slice -}}
+  {{- range findRE "(?s)<h[1-4][^>]*>.*?</h[1-4]>" .Content -}}
+    {{- if findRE " id=" . -}}
+      {{- $level := int (replaceRE "(?s)^<h([1-4]).*$" "$1" .) -}}
+      {{- $id := replaceRE "(?s)^<h[1-4][^>]*? id=\"([^\"]+)\".*$" "$1" . -}}
+      {{- $text := . -}}
+      {{- $text = replaceRE "(?s)^.*?<h[1-4][^>]*>" "" $text -}}
+      {{- $text = replaceRE "(?s)<a [^>]*class=.?anchor.*$" "" $text -}}
+      {{- $text = replaceRE "(?s)</h[1-4]>.*$" "" $text -}}
+      {{- $text = replaceRE "<[^>]+>" "" $text -}}
+      {{- $text = replaceRE "&nbsp;" " " $text -}}
+      {{- $text = trim $text " " -}}
+      {{- $isNumeric := findRE "^[0-9]+$" $text -}}
+      {{- if and $text (not $isNumeric) -}}
+        {{- $flat = $flat | append (dict "level" $level "id" $id "text" $text) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $flat -}}
+    {{- $out := slice -}}
+    {{- $open := slice -}}
+    {{- $prev := 0 -}}
+    {{- range $flat -}}
+      {{- $lvl := .level -}}
+      {{- $link := printf "<li><a href=\"#%s\">%s</a>" .id .text -}}
+      {{- if eq $prev 0 -}}
+        {{- $out = $out | append (printf "<ul>%s" $link) -}}
+        {{- $open = slice $lvl -}}
+      {{- else if gt $lvl $prev -}}
+        {{- $out = $out | append (printf "<ul>%s" $link) -}}
+        {{- $open = $open | append $lvl -}}
+      {{- else if eq $lvl $prev -}}
+        {{- $out = $out | append (printf "</li>%s" $link) -}}
+      {{- else -}}
+        {{- range $open -}}
+          {{- if gt . $lvl -}}{{- $out = $out | append "</li></ul>" -}}{{- end -}}
+        {{- end -}}
+        {{- $kept := slice -}}
+        {{- range $open -}}{{- if le . $lvl -}}{{- $kept = $kept | append . -}}{{- end -}}{{- end -}}
+        {{- $open = $kept -}}
+        {{- $out = $out | append (printf "</li>%s" $link) -}}
+      {{- end -}}
+      {{- $prev = $lvl -}}
+    {{- end -}}
+    {{- $tocContent = printf "<nav id=\"TableOfContents\">%s</li></ul></nav>" (delimit $out "") -}}
+  {{- end -}}
+{{- end -}}
+{{- $root := site.GetPage "/knowledge" -}}
+{{- $rootFolders := slice -}}
+{{- $rootFiles := slice -}}
+{{- with $root -}}
+  {{- $rootFolders = .Sections.ByWeight -}}
+  {{- $rootFiles = .RegularPages.ByTitle -}}
+{{- end -}}
+
+<article class="post-single{{ if $isKnowledge }} post-single-knowledge{{ end }}{{ if and $isKnowledge $hasHeaders }} post-single-has-toc{{ end }}">
+  <div class="post-single-main">
+    <header class="post-header">
+      {{ partial "breadcrumbs.html" . }}
+      <h1 class="post-title entry-hint-parent">
+        {{ partial "page-title.html" . }}
+        {{- if .Draft }}
+        <span class="entry-hint" title="Draft">
+          <svg xmlns="http://www.w3.org/2000/svg" height="35" viewBox="0 -960 960 960" fill="currentColor">
+            <path
+              d="M160-410v-60h300v60H160Zm0-165v-60h470v60H160Zm0-165v-60h470v60H160Zm360 580v-123l221-220q9-9 20-13t22-4q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5T862.09-380L643-160H520Zm300-263-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z" />
+          </svg>
+        </span>
+        {{- end }}
+      </h1>
+      {{- if .Description }}
+      <div class="post-description">
+        {{ .Description }}
+      </div>
+      {{- end }}
+      {{- if not (.Param "hideMeta") }}
+      <div class="post-meta">
+        {{- partial "post_meta.html" . -}}
+        {{- partial "translation_list.html" . -}}
+        {{- partial "edit_post.html" . -}}
+        {{- partial "post_canonical.html" . -}}
+      </div>
+      {{- end }}
+    </header>
+
+    {{- if and $isKnowledge $hasHeaders }}
+    <details class="mobile-toc">
+      <summary>本篇目录 <span aria-hidden="true">＋</span></summary>
+      {{ replace $tocContent "id=\"TableOfContents\"" "aria-label=\"本篇目录\"" | safeHTML }}
+    </details>
+    {{- end }}
+
+    {{- $isHidden := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}
+    {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $isHidden) }}
+
+    {{- if .Content }}
+    {{- /* Obsidian image embeds are rewritten to HTML by the wiki-embeds partial;
+           doing it there (rather than inline) keeps the string substitution
+           scoped correctly. */ -}}
+    {{- $body := partial "wiki-embeds.html" (dict "body" .Content) -}}
+    <div class="post-content md-content">
+      {{- if not (.Param "disableAnchoredHeadings") }}
+      {{- partial "anchored_headings.html" ($body | safeHTML) -}}
+      {{- else }}{{ $body | safeHTML }}{{ end }}
+    </div>
+    {{- end }}
+
+    {{- partial "extend_post_content.html" . }}
+
+    <footer class="post-footer">
+      {{- $tags := .Language.Params.Taxonomies.tag | default "tags" }}
+      <ul class="post-tags">
+        {{- range ($.GetTerms $tags) }}
+        <li><a href="{{ .Permalink }}">{{ .LinkTitle }}</a></li>
+        {{- end }}
+      </ul>
+      {{- if (.Param "ShowPostNavLinks") }}
+      {{- partial "post_nav_links.html" . }}
+      {{- end }}
+      {{- if (and site.Params.ShowShareButtons (ne .Params.disableShare true)) }}
+      {{- partial "share_icons.html" . -}}
+      {{- end }}
+    </footer>
+
+    {{- if (.Param "comments") }}
+    {{- partial "comments.html" . }}
+    {{- end }}
+  </div>
+
+  {{- if $isKnowledge }}
+  <aside class="knowledge-nav">
+    <button class="knowledge-nav-toggle" type="button" aria-expanded="false" aria-controls="knowledge-nav-panel">浏览知识库目录 <span aria-hidden="true">＋</span></button>
+    <div class="knowledge-nav-panel" id="knowledge-nav-panel">
+      <div class="knowledge-nav-root">知识库目录</div>
+      <div class="knowledge-nav-branch">
+        <details class="knowledge-tree-group" open>
+          <summary class="knowledge-tree-summary">
+            <a class="knowledge-nav-node {{ if eq .CurrentSection $root }}is-active{{ end }}" href="{{ "knowledge/" | relURL }}">全部笔记</a>
+          </summary>
+          <div class="knowledge-nav-children">
+            {{- range $rootFolders }}
+              {{- partial "knowledge_tree.html" (dict "page" $ "node" .) -}}
+            {{- end }}
+            {{- range $rootFiles }}
+            <a class="knowledge-nav-node knowledge-nav-file {{ if eq $.RelPermalink .RelPermalink }}is-current{{ end }}" href="{{ .RelPermalink }}">{{ partial "page-title.html" . }}</a>
+            {{- end }}
+          </div>
+        </details>
+      </div>
+    </div>
+  </aside>
+  {{- end }}
+
+  {{- if and $isKnowledge $hasHeaders }}
+  <aside class="post-single-aside">
+    <div class="reading-toc">
+      <div class="reading-toc-head"># {{ partial "page-title.html" . }}</div>
+      <div class="reading-toc-body">
+        {{- $tocContent | safeHTML -}}
+      </div>
+    </div>
+  </aside>
+  {{- end }}
+</article>
+
+{{- end }}{{/* end main */}}

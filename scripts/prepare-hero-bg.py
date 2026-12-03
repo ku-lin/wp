@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image, ImageEnhance, ImageFilter
 
 SOURCE = Path(r"C:\Users\zuziyi\Pictures\downloaded-image.png")
-STATIC_IMG = Path(r"S:\wp\blog\static\images")
+STATIC_IMG = Path(__file__).resolve().parents[1] / "static" / "images"
 
 # (name, width, quality) - two sizes so phones do not download the wide one.
 VARIANTS = (
