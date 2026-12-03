@@ -83,6 +83,8 @@ function Copy-ImageTree {
 
 $notes = Get-ChildItem -LiteralPath $Vault -Recurse -File -Filter *.md |
   Where-Object {
+    # Keep empty source placeholders in the vault without publishing blank pages.
+    if ($_.Length -eq 0) { return $false }
     if ($_.FullName -match '[\\/]\.') { return $false }
     $rel = $_.FullName.Substring($Vault.Length).TrimStart('\', '/')
     if ($PublishRoots.Count -and ($rel -split '[\\/]')[0] -notin $PublishRoots) { return $false }

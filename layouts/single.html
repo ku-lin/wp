@@ -17,8 +17,7 @@
       {{- $text = replaceRE "<[^>]+>" "" $text -}}
       {{- $text = replaceRE "&nbsp;" " " $text -}}
       {{- $text = trim $text " " -}}
-      {{- $isNumeric := findRE "^[0-9]+$" $text -}}
-      {{- if and $text (not $isNumeric) -}}
+      {{- if $text -}}
         {{- $flat = $flat | append (dict "level" $level "id" $id "text" $text) -}}
       {{- end -}}
     {{- end -}}
