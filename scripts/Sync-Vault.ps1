@@ -54,7 +54,11 @@ $wikiImgDir = Join-Path $stage 'static\img'
 $skipSegments = @('assets', 'img')
 $rulesFile = Join-Path $Site 'data\publish-roots.json'
 if (-not $PublishRoots.Count -and (Test-Path -LiteralPath $rulesFile)) {
-  $PublishRoots = @(Get-Content -LiteralPath $rulesFile -Raw -Encoding UTF8 | ConvertFrom-Json)
+  # Windows PowerShell 5.1 emits a top-level JSON array as one pipeline object,
+  # so assigning the pipeline result directly to @() leaves it nested. Read the
+  # JSON first and expand that value explicitly so every root remains a string.
+  $publishRootsData = Get-Content -LiteralPath $rulesFile -Raw -Encoding UTF8 | ConvertFrom-Json
+  $PublishRoots = @($publishRootsData)
 }
 $aliasesFile = Join-Path $Site 'data\notealiases.json'
 $noteAliases = $null
