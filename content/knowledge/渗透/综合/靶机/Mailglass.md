@@ -6,7 +6,7 @@
 
 # user
 先扫描一下
-nmap显示只开了80端口，但是dirsearch直接扫描出来一个/it有重定向
+nmap显示只开了22、80端口，但是dirsearch直接扫描出来一个/it有重定向
 直接导航到这个/it查看
 ```
 - **2026-10-18** — Legacy webmail front-end (Roundcube 1.6.x) set read-only for all migrated staff accounts. The shared _demo_ mailbox is retained for the external audit team until 2026-12-31.
